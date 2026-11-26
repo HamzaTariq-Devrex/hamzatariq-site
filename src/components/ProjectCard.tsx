@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IMAGE_BASE, type Project } from "@/data/projects";
+import { projectImage, type Project } from "@/data/projects";
 import "./styles/ProjectCard.css";
 
 type Props = {
@@ -15,7 +15,7 @@ const ProjectCard = ({ project, index, fullReload = false, priority = false }: P
     <>
       <div className="project-card-media">
         <Image
-          src={IMAGE_BASE + project.image}
+          src={projectImage(project.image)}
           alt={`${project.title} website homepage`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 420px"

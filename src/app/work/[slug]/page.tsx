@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import SiteShell from "@/components/site/SiteShell";
 import ReviewStory from "@/components/site/ReviewStory";
 import ProjectCard from "@/components/ProjectCard";
-import { IMAGE_BASE, PROJECTS, isStoreProject, isThinProject } from "@/data/projects";
+import { projectImage, PROJECTS, isStoreProject, isThinProject } from "@/data/projects";
 import { SITE } from "@/lib/site";
 import { REVIEW_LABEL, brandLinkLabel, getProjectReview } from "@/lib/testimonials";
 import { jsonLd, projectDescription, projectTitle } from "@/lib/seo";
@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: Params) {
         name: `${project.title} website`,
         description: project.description,
         url: pageUrl,
-        image: IMAGE_BASE + project.image,
+        image: projectImage(project.image),
         genre: project.label,
         creator: { "@id": `${SITE.url}/#person` },
         publisher: { "@type": "Organization", name: SITE.agency.name, url: SITE.agency.url },
@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Params) {
             <em>{project.domain}</em>
           </div>
           <Image
-            src={IMAGE_BASE + project.image}
+            src={projectImage(project.image)}
             alt={`${project.title} website on desktop`}
             width={1440}
             height={1200}
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: Params) {
         {project.mobileImage && (
           <figure className="project-phone">
             <Image
-              src={IMAGE_BASE + project.mobileImage}
+              src={projectImage(project.mobileImage)}
               alt={`${project.title} website on mobile`}
               width={390}
               height={844}

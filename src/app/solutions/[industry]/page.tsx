@@ -13,7 +13,7 @@ import ReviewStrip from "@/components/site/ReviewStrip";
 import { Laptop, Phone } from "@/components/site/ds/Mockups";
 import { renderMdx } from "@/components/blog/mdx";
 import { SERVICES, formatPrice } from "@/data/services";
-import { IMAGE_BASE, PROJECTS } from "@/data/projects";
+import { projectImage, PROJECTS } from "@/data/projects";
 import { getSolution, getSolutions } from "@/lib/solutions";
 import { SITE } from "@/lib/site";
 import { reviewsForPage } from "@/lib/testimonials";
@@ -149,10 +149,10 @@ export default async function SolutionPage({ params }: Props) {
             {projects.map((p) => (
               <Link key={p.slug} href={`/work/${p.slug}`} className="x-work-item" data-reveal>
                 <div className="x-work-visual">
-                  <Laptop src={`${IMAGE_BASE}${p.image}`} alt={`${p.title}, desktop`} width={1440} height={1200} sizes="(max-width: 760px) 86vw, 380px" />
+                  <Laptop src={projectImage(p.image)} alt={`${p.title}, desktop`} width={1440} height={1200} sizes="(max-width: 760px) 86vw, 380px" />
                   {p.mobileImage && (
                     <div className="x-work-phone">
-                      <Phone src={`${IMAGE_BASE}${p.mobileImage}`} alt={`${p.title}, mobile`} width={780} height={2100} sizes="110px" />
+                      <Phone src={projectImage(p.mobileImage)} alt={`${p.title}, mobile`} width={780} height={2100} sizes="110px" />
                     </div>
                   )}
                 </div>

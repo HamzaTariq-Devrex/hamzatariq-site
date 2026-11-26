@@ -14,7 +14,7 @@ import Icon, { type IconName } from "@/components/site/ds/Icon";
 import HeroVisual from "@/components/site/ds/HeroVisual";
 import { Laptop, Phone } from "@/components/site/ds/Mockups";
 import { SERVICES, PRICE_NOTE, PROJECT_TERMS, formatPrice, getService } from "@/data/services";
-import { IMAGE_BASE, PROJECTS } from "@/data/projects";
+import { projectImage, PROJECTS } from "@/data/projects";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { SITE, isProductionSite } from "@/lib/site";
 import { reviewsForPage } from "@/lib/testimonials";
@@ -95,8 +95,8 @@ export default async function ServicePage({ params }: Params) {
       title: p.title,
       label: `${p.label} · Built at ${SITE.agency.name}`,
       text: p.description,
-      desktop: { src: `${IMAGE_BASE}${p.image}`, width: 1440, height: 1200 },
-      mobile: p.mobileImage ? { src: `${IMAGE_BASE}${p.mobileImage}`, width: 780, height: 2100 } : null,
+      desktop: { src: projectImage(p.image), width: 1440, height: 1200 },
+      mobile: p.mobileImage ? { src: projectImage(p.mobileImage), width: 780, height: 2100 } : null,
       cta: "See the project",
     })),
   ];

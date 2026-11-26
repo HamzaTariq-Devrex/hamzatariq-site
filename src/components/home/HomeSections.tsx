@@ -11,7 +11,7 @@ import { DotPattern } from "@/components/ui/Patterns";
 import Timeline from "@/components/ui/Timeline";
 import HorizontalWork from "./HorizontalWork";
 import { PROCESS } from "@/data/services";
-import { IMAGE_BASE, PROJECTS } from "@/data/projects";
+import { projectImage, PROJECTS } from "@/data/projects";
 import { TOOLS } from "@/data/tools";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { getPosts } from "@/lib/blog";
@@ -117,7 +117,7 @@ export const SelectedWork = () => (
               </span>
               {/* Hover scrolls the screenshot by the part hidden below the 16:10 frame. */}
               <span className="work-card-screen" style={{ "--work-shift": `${Math.max(0, (1 - (SHOTS[p.slug][0] * 10) / 16 / SHOTS[p.slug][1]) * 100).toFixed(1)}%` } as React.CSSProperties}>
-                <Image src={`${IMAGE_BASE}${p.image}`} alt={`${p.title} website`} width={SHOTS[p.slug][0]} height={SHOTS[p.slug][1]} sizes="(max-width: 1023px) 92vw, 560px" />
+                <Image src={projectImage(p.image)} alt={`${p.title} website`} width={SHOTS[p.slug][0]} height={SHOTS[p.slug][1]} sizes="(max-width: 1023px) 92vw, 560px" />
               </span>
             </CardItem>
             <CardItem translateZ={30} className="work-card-text">

@@ -6,7 +6,7 @@ import SiteShell from "@/components/site/SiteShell";
 import BookCall from "@/components/site/BookCall";
 import { ScoreRing } from "@/components/tools/AuditReportView";
 import { SEO_AUDIT_TOOL } from "@/data/tools";
-import { IMAGE_BASE } from "@/data/projects";
+import { projectImage } from "@/data/projects";
 import { ox } from "@/lib/outreach/db";
 import { contentService, relatedProject } from "@/lib/outreach/compose";
 import { findings } from "@/lib/outreach/problems";
@@ -140,7 +140,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
           <section className="audit-group report-project">
             <h2>A recent project</h2>
             <Link href={`/work/${project.slug}`} className="report-project-card x-card">
-              <Image src={`${IMAGE_BASE}${project.mobileImage ?? project.image}`} alt={`${project.title} website on a phone`} width={160} height={320} sizes="160px" />
+              <Image src={projectImage(project.mobileImage ?? project.image)} alt={`${project.title} website on a phone`} width={160} height={320} sizes="160px" />
               <span>
                 <strong>{project.title}</strong>
                 <small>{project.label} · Built at Devrex Digital</small>

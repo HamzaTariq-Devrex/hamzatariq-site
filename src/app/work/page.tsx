@@ -3,7 +3,7 @@ import SiteShell from "@/components/site/SiteShell";
 import WorkBrowser from "@/components/site/WorkBrowser";
 import CaseStudyCard from "@/components/site/CaseStudyCard";
 import { CASE_STUDIES } from "@/data/caseStudies";
-import { IMAGE_BASE, PROJECTS } from "@/data/projects";
+import { projectImage, PROJECTS } from "@/data/projects";
 import { SITE } from "@/lib/site";
 import { jsonLd } from "@/lib/seo";
 
@@ -37,7 +37,7 @@ const structuredData = {
           position: i + 1,
           url: `${SITE.url}/work/${p.slug}`,
           name: p.title,
-          image: IMAGE_BASE + p.image,
+          image: projectImage(p.image),
         })),
       },
     },
