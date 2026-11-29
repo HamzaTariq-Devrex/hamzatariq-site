@@ -912,8 +912,9 @@
         "how do i check an offshore developer's work?"
       ],
       "angle": "A checklist for US founders: overlap hours, code ownership, accounts, handover, using my own terms as the example.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "offshore-react-developer-for-us-startup",
+      "published": "2026-11-29"
     },
     {
       "keyword": "react developer interview questions for non technical founders",
