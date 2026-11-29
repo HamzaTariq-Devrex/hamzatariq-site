@@ -867,8 +867,8 @@
       "published": "2026-11-27"
     },
     {
-      "keyword": "order management system for small business",
-      "title": "Order Management System for a Small Business",
+      "keyword": "small business order management system",
+      "title": "Small Business Order Management System: Cost",
       "cluster": "dashboards",
       "pillar": "custom-web-app-for-small-business",
       "role": "supporting",
@@ -887,8 +887,9 @@
         "can i build my own order system?"
       ],
       "angle": "The screens and statuses a small team actually uses, from order dashboards built at Devrex Digital.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "small-business-order-management-system",
+      "published": "2026-11-29"
     },
     {
       "keyword": "offshore react developer for us startup",
