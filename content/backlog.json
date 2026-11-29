@@ -917,8 +917,8 @@
       "published": "2026-11-29"
     },
     {
-      "keyword": "react developer interview questions for non technical founders",
-      "title": "React Developer Interview Questions for Non-Technical Founders",
+      "keyword": "how to interview a react developer",
+      "title": "How to Interview a React Developer When You Can't Code",
       "cluster": "hire-developer",
       "pillar": "hire-nextjs-developer",
       "role": "supporting",
@@ -936,9 +936,10 @@
         "how do i interview a developer if i can't code?",
         "what should a react developer be able to explain?"
       ],
-      "angle": "Questions a founder can ask and judge without reading code: ask them to explain rendering, metadata and handover in plain words. Model answers come from how I build this site.",
-      "status": "queued",
-      "publishedSlug": null
+      "angle": "Questions a founder can ask and judge without reading code: ask them to explain rendering, metadata and handover in plain words. Model answers come from how I scope client projects at Devrex Digital.",
+      "status": "published",
+      "publishedSlug": "how-to-interview-a-react-developer",
+      "published": "2026-11-29"
     },
     {
       "keyword": "sitemap and robots.txt for next.js app router",
