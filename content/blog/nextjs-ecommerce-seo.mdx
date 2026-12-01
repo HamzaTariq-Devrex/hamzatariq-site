@@ -1,0 +1,212 @@
+---
+title: "Next.js Ecommerce SEO: Product Pages That Rank"
+seoTitle: "Next.js Ecommerce SEO: Product Page Fixes"
+description: "Next.js ecommerce SEO fixes for product and category pages: copyable metadata, Product and breadcrumb JSON-LD, filter URLs, and what to do with sold-out items."
+keyword: "next.js ecommerce seo"
+category: nextjs-websites
+cluster: ecommerce
+role: supporting
+intent: fix
+funnel: consideration
+secondary: ["product page seo", "product schema next.js", "category page seo"]
+trust: "I've shipped 40+ live production websites in React and Next.js as the sole frontend developer on each build, including custom online stores at Devrex Digital, and I built the free SEO audit tool that reads pages the way a crawler does."
+tags: [next.js, ecommerce, seo, structured data, product pages]
+published: 2026-12-01
+faq:
+  - q: "Is Next.js good for ecommerce SEO?"
+    a: "Yes, when the product and category pages are rendered on the server or at build time. Google then gets the name, price, description and links in the first HTML, and each page can have its own title, canonical and structured data."
+  - q: "Should sold-out products be removed from the site?"
+    a: "Not if they're coming back. Keep the page live, show that it's sold out, and set the availability in the structured data to out of stock. Remove or redirect a product only when it's gone for good."
+  - q: "Do product reviews need to be in the structured data?"
+    a: "Only real reviews that shoppers can read on the page. Never add a rating to the markup that isn't on the page; it breaks Google's rules and can cost you the rich result."
+  - q: "How long until product pages show up in Google?"
+    a: "There's no fixed time. New pages are found faster when they're linked from a category page and listed in the sitemap, and you can request indexing for a few key pages in Search Console."
+  - q: "What does an SEO fix for a Next.js store cost?"
+    a: "With me, an SEO audit with a prioritized fix list starts at $150 and a technical SEO setup for React/Next.js starts at $500. A new custom ecommerce store with admin dashboard starts at $1,000, with SEO set up at launch."
+---
+
+The **Next.js ecommerce SEO** fix starts on the product page: render it on the server so the name, price and description are in the first HTML, give it its own title, description and canonical URL from `generateMetadata`, and add Product and BreadcrumbList JSON-LD built from the same data as the price shoppers see. Then make category pages real landing pages with their own text, and point every filter and sort URL back to the clean category address.
+
+In the order I fix them on a store:
+
+1. **Server-rendered product and category pages.** If "View page source" shows no product name, nothing else matters yet.
+2. **A unique title, description and canonical** on every product and category.
+3. **Product and BreadcrumbList structured data** that matches the visible page.
+4. **Category pages with text and real links** to every product.
+5. **Clear rules for filters, sort, pagination, variants and sold-out items.**
+
+## Next.js ecommerce SEO starts with product page SEO
+
+Open a product page, right-click, choose "View page source" and search for the product name and price. If they're there, the page is rendered correctly and you can move on. If the source is a near-empty `<div>` and a script, the store renders in the browser and Google sees far less than shoppers do. My [React vs Next.js for SEO comparison](/blog/react-vs-nextjs-for-seo) shows that difference side by side.
+
+With rendering fixed, product page SEO comes down to three things per page: a title shoppers would search for, a description that says why this product, and one canonical address. In the App Router they come from `generateMetadata`:
+
+```tsx
+// app/products/[slug]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getProduct } from "@/lib/products";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProduct(slug);
+  if (!product) return {};
+  return {
+    title: `${product.name} | ${product.collection.name}`, // the layout's template adds the store name
+    description: product.seoDescription ?? product.summary,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: { images: [product.images[0].url] },
+  };
+}
+```
+
+The canonical goes under `alternates.canonical`. A `canonical` key at the top level of the object, which I've seen copied from tutorials, does nothing. Set `metadataBase` once in the root layout so the relative path becomes a full URL.
+
+## How do I rank product pages?
+
+The code gets a page indexed. Ranking needs a page worth showing, and that's where most stores lose to bigger ones.
+
+- **Write your own description.** A supplier's text appears on every store that sells the item, so Google has no reason to pick yours. Two or three sentences in your words, with the material, size and who it's for, beat a pasted paragraph.
+- **Name the product the way people search.** "Hand-painted canvas tote bag" tells Google and the shopper more than "The Aria".
+- **Give images real alt text.** Say what the photo shows: colour, material, angle.
+- **Link to it.** Every product should be one or two clicks from a category page, through a normal `<a href>` link. A product reachable only through search or a filter is the last one Google finds.
+- **Keep it fast on phones.** Product photos are the heaviest part of a store. `next/image` with a width and height, and `priority` only on the main photo, keeps the page from jumping as it loads.
+
+Descriptions, names and alt text are all edited in the store's admin, so check it has a field for each; my list of [ecommerce admin dashboard features](/blog/ecommerce-admin-dashboard-features) covers what the admin side should include.
+
+## Does product schema help SEO?
+
+Not as a ranking boost on its own. What it does is make the page eligible for richer results: price, availability and ratings shown with your listing, and a place in Google's shopping-style results. Google's guide to [product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) splits it into product snippets and merchant listings and lists the fields each one needs. A store's product page is a merchant listing page, because people can buy there.
+
+The rule that catches stores out: the markup has to match what's on the page. A JSON-LD price typed in once and a sale price changed later in the admin give Google two different answers. So I build the product schema in Next.js from the same values the page displays:
+
+```tsx
+// app/products/[slug]/page.tsx (continued)
+const SITE = "https://example.com";
+const jsonLd = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const product = await getProduct(slug);
+  if (!product) notFound();
+
+  const price = product.salePrice ?? product.price; // the same value the page shows
+  const inStock = product.stock > 0;
+
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.summary,
+    image: product.images.map((i) => i.url),
+    sku: product.sku,
+    brand: { "@type": "Brand", name: "Example Store" },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE}/products/${product.slug}`,
+      price,
+      priceCurrency: product.currency,
+      availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: product.collection.name, item: `${SITE}/collections/${product.collection.slug}` },
+      { "@type": "ListItem", position: 3, name: product.name },
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd)} />
+      <ProductView product={product} price={price} inStock={inStock} />
+    </>
+  );
+}
+```
+
+Three details in it. The `.replace(/</g, …)` escapes the `<` character, as the [Next.js JSON-LD guide](https://nextjs.org/docs/app/guides/json-ld) recommends, so a product name containing `</script>` can't break the page. `price` and `inStock` are passed to the visible component too, so a sale or a sold-out item changes both at once. And there's no `aggregateRating`: add one only when real reviews are shown on that page.
+
+## Category page SEO: where the broad searches land
+
+Shoppers who don't know your products yet search for a type, such as "crochet bags", and that search lands on a category page. Most stores treat categories as a grid of photos with a heading, which gives Google little to rank. Good category page SEO looks like this:
+
+- **Its own title and description**, written for the category, not "Shop all".
+- **A short intro of your own**, two to four sentences above or below the grid: what's in the collection, what it's made of, who it suits.
+- **Every product as a real link**, with its name as text, not only an image.
+- **Pagination as real URLs**, such as `?page=2`, linked with normal links rather than only a "Load more" button. Google's guide to [pagination and incremental page loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading) explains why each page needs its own link.
+
+The bigger problem is filters and sort. One category with colour, size and price filters and four sort orders can produce hundreds of URLs that show the same products. These are the rules I use:
+
+| URL type | Example | Canonical | In the sitemap? |
+| --- | --- | --- | --- |
+| Clean category | `/collections/crochet-bags` | Itself | Yes |
+| Page of results | `/collections/crochet-bags?page=2` | Itself, not page one | No |
+| Sort order | `?sort=price-asc` | The clean category | No |
+| Filter | `?colour=red&size=small` | The clean category | No |
+| A filter people search for | "red crochet bags" | Make it a real category page instead | Yes |
+
+In code, the category's `generateMetadata` reads `searchParams`, keeps `page` and drops everything else from the canonical. What else to keep out of the sitemap is in my guide to the [Next.js sitemap and robots.txt](/blog/nextjs-sitemap-and-robots-txt).
+
+<FromMyWork title="Collections, custom orders and sale prices on one store">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/auraluxebags.webp"
+  alt="AuraLuxe Bags online store home page with handcrafted bag collections"
+  width={1440}
+  height={1307}
+  caption="AuraLuxe Bags: handcrafted collections, customized bags and sale campaigns, built at Devrex Digital."
+/>
+
+[The AuraLuxe Bags handcrafted bag store](/work/auraluxebags), built at Devrex Digital, sells hand-knit and crochet bags, hand-painted and embroidered totes, and takes custom orders, with sale campaigns and a brand story page.
+
+That mix shows why the rules above exist. Each collection, crochet or hand-painted, is a search on its own, so each one is a category page with its own title and words, not a filter. Sale campaigns change prices across many products at once, which is exactly when hard-coded structured data goes wrong; reading the price from one place keeps the page and the markup in step. And custom orders aren't products with a fixed price, so they belong on their own page, not in Product markup.
+</FromMyWork>
+
+## What do I do with sold-out, deleted and variant products?
+
+These decisions decide whether a store slowly fills with dead URLs.
+
+- **Sold out, coming back.** Keep the page, show "Sold out" clearly, set `availability` to `OutOfStock` and keep it in the sitemap. The page keeps the links and history it has built.
+- **Gone for good, with a close replacement.** Redirect permanently (`308` in Next.js, which works like `301`) to the replacement or its category.
+- **Gone for good, nothing similar.** Let it return `404`. Redirecting every old product to the home page sends shoppers somewhere they didn't ask for.
+- **Variants** (colour, size). If they share photos and a description, use one product URL with the choice in a parameter such as `?colour=red`, and keep the canonical on the clean product URL. Give a variant its own page only when it looks different and people search for it by name.
+
+My guide to an [ecommerce site with customer accounts](/blog/ecommerce-site-with-customer-accounts) covers the pages that should never be indexed: account, orders and checkout.
+
+## How do I check product rich results are working?
+
+Check one URL of each type, not just the home page:
+
+- [ ] "View page source" on a product shows its name, price and description
+- [ ] The product, a category and a filtered URL each have the canonical you expect
+- [ ] Google's Rich Results Test finds the Product and BreadcrumbList markup with no errors
+- [ ] The JSON-LD price matches the price on the page, including during a sale
+- [ ] A sold-out product still loads and its markup says out of stock
+- [ ] Search Console's enhancement reports for products and breadcrumbs show valid items after a few days
+
+My [free SEO audit tool](/tools/free-seo-audit) helps with the first two: it reads the raw HTML of a page the way a crawler does and flags a missing title, description, canonical or structured data.
+
+<MyTake>
+Fix categories before products. On a small or medium store, the searches you can win early are usually for types of product, and those land on collection pages, because people search that way before they know your product names. Write real text for your top categories, make sure every product is linked from one, and get the canonical rules right for filters. Structured data comes next: it's quick to add with the code above, and it only pays off once Google is already ranking the page.
+</MyTake>
+
+## What does it cost to fix SEO on a Next.js store?
+
+These are my real starting prices; each is quoted after a free call.
+
+| Your situation | What I do | From |
+| --- | --- | --- |
+| Not sure what's holding the store back | SEO audit: report and prioritized fix list | $150, 2–3 days |
+| Store already on Next.js, pages or markup wrong | Technical SEO setup for React/Next.js | $500 |
+| Store renders in the browser (Vite or CRA) | React (Vite/CRA) to Next.js migration for SEO | $800 |
+| New store | Ecommerce store with admin dashboard, SEO set up at launch | $1,000, 2–3 weeks |
+
+The full picture of a custom build, from features to timeline, is in my [custom ecommerce website guide](/blog/custom-ecommerce-website-guide). If you want a store built with these pages right from day one, the [Next.js website development service](/services/nextjs-websites) has the details.

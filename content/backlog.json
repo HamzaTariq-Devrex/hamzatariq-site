@@ -1013,8 +1013,9 @@
         "does product schema help seo?"
       ],
       "angle": "Copyable product and breadcrumb JSON-LD plus metadata code for App Router stores.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "nextjs-ecommerce-seo",
+      "published": "2026-12-01"
     },
     {
       "keyword": "mvp web app development cost",
