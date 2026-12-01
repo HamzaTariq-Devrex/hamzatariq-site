@@ -942,8 +942,8 @@
       "published": "2026-11-29"
     },
     {
-      "keyword": "sitemap and robots.txt for next.js app router",
-      "title": "Sitemap and robots.txt for the Next.js App Router",
+      "keyword": "next.js sitemap and robots.txt",
+      "title": "Next.js Sitemap and robots.txt for the App Router",
       "cluster": "react-seo",
       "pillar": "react-seo-guide",
       "role": "supporting",
@@ -963,8 +963,9 @@
         "where does robots.txt go in next.js?"
       ],
       "angle": "Working sitemap.ts and robots.ts from this site, including scheduled blog posts and how IndexNow runs after each deploy.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "nextjs-sitemap-and-robots-txt",
+      "published": "2026-12-01"
     },
     {
       "keyword": "ai chatbot that captures leads",

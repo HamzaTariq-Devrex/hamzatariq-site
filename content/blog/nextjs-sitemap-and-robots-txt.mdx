@@ -1,0 +1,210 @@
+---
+title: "Next.js Sitemap and robots.txt for the App Router"
+seoTitle: "Next.js Sitemap and robots.txt: Code and Fixes"
+description: "Next.js sitemap and robots.txt for the App Router: working sitemap.ts and robots.ts code, what to leave out, scheduled posts, and the mistakes that hide pages."
+keyword: "next.js sitemap and robots.txt"
+category: react-nextjs-seo
+cluster: react-seo
+role: supporting
+intent: learn
+funnel: consideration
+secondary: ["next.js sitemap.ts", "next.js robots.ts", "dynamic sitemap next.js", "submit sitemap search console"]
+trust: "I've shipped 40+ live production websites in React and Next.js as the sole frontend developer on each build, and I built the free SEO audit tool that fetches pages the way a crawler does."
+tags: [next.js, sitemap, robots.txt, technical seo, app router]
+published: 2026-12-01
+faq:
+  - q: "Do I need next-sitemap with the App Router?"
+    a: "No. The built-in sitemap.ts and robots.ts files do the same job, read the same data as your pages and need no extra package or postbuild step. next-sitemap still makes sense on an older Pages Router site that already uses it."
+  - q: "Why does my sitemap still show an old list of pages?"
+    a: "sitemap.ts is built once and cached by default, so it only changes on the next deploy. Add a revalidate time to the file, or call revalidatePath for the sitemap when content changes, and new pages appear without a deploy."
+  - q: "Does the sitemap help my pages rank?"
+    a: "Not directly. It helps Google find pages and notice changes sooner. Ranking still depends on the page itself: its content, its title and how well it answers the search."
+  - q: "Should priority and changeFrequency be set?"
+    a: "You can leave them out. Google says it ignores both values. Spend the effort on correct URLs and honest lastModified dates instead."
+  - q: "What does it cost to have this set up?"
+    a: "With me, a technical SEO setup for React/Next.js starts at $500 and includes the sitemap, robots rules, metadata and Search Console. An SEO audit with a prioritized fix list starts at $150."
+---
+
+A **Next.js sitemap and robots.txt** on the App Router are two small files in the `app` folder: `app/sitemap.ts` returns the list of URLs you want indexed and Next.js serves it at `/sitemap.xml`, and `app/robots.ts` returns your crawl rules and serves them at `/robots.txt`. Build the sitemap from the same data as your pages, leave out drafts, redirects and noindex pages, point robots.txt at the sitemap, and submit the sitemap once in Google Search Console.
+
+Here's what goes where:
+
+| File | Lives in | Served at | Job |
+| --- | --- | --- | --- |
+| `sitemap.ts` | `app/` | `/sitemap.xml` | Lists every public page you want in Google |
+| `robots.ts` | `app/` | `/robots.txt` | Says what crawlers may fetch and where the sitemap is |
+| `robots.txt` (static) | `app/` or `public/` | `/robots.txt` | Same job, for rules that never change |
+
+## How do I create a sitemap in Next.js?
+
+Add a file called `sitemap.ts` to the root of the `app` folder and export a function that returns an array of URLs. Next.js turns the array into XML. The [Next.js sitemap file convention](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap) lists every field, including images, videos and language versions.
+
+The short version in most tutorials lists every row from the database with today's date. That's the part I change. This next.js sitemap.ts is what I'd ship for a site with products and a blog:
+
+```ts
+// app/sitemap.ts
+import type { MetadataRoute } from "next";
+import { getProducts } from "@/lib/products";
+import { getPosts } from "@/lib/blog";
+
+const BASE = "https://example.com";
+
+// Rebuild the sitemap at most once an hour, so new pages appear without a deploy.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
+  const [products, posts] = await Promise.all([getProducts(), getPosts()]);
+
+  const live = posts.filter((p) => !p.draft && !p.noindex && new Date(p.published) <= now);
+  const forSale = products.filter((p) => p.status === "active");
+
+  return [
+    { url: BASE, lastModified: live[0]?.updated ?? live[0]?.published },
+    { url: `${BASE}/blog` },
+    ...live.map((p) => ({
+      url: `${BASE}/blog/${p.slug}`,
+      lastModified: p.updated ?? p.published,
+    })),
+    ...forSale.map((p) => ({
+      url: `${BASE}/products/${p.slug}`,
+      lastModified: p.updatedAt,
+    })),
+  ];
+}
+```
+
+Three things in it matter more than they look.
+
+- **It reads the same functions as the pages.** A new product or post shows up in the sitemap because the page itself exists, not because someone remembered to add it.
+- **The dates are real.** Each URL carries the date its content last changed. Google's guide to [building and submitting a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says it uses `lastmod` only when it's consistently accurate. Stamping every URL with today's date teaches Google to ignore the field.
+- **It filters.** Drafts, future-dated posts, noindex pages and archived products never reach the list.
+
+Open `/sitemap.xml` in the browser after the build. You should see full `https://` addresses, one per page, and no page you wouldn't want a stranger to find.
+
+## Why is a new page missing from my dynamic sitemap in Next.js?
+
+Because the sitemap was built once. The Next.js docs say `sitemap.ts` is a special route that is cached by default unless it uses request-time data or a dynamic setting. In practice the XML is written during `next build` and served unchanged until the next deploy.
+
+That's fine for a site that only changes when you deploy. It breaks a **dynamic sitemap in Next.js** in two common cases:
+
+1. **Content from a database or CMS.** The shop owner adds a product in the admin dashboard. The product page works straight away, but the sitemap still holds the list from the last build.
+2. **Scheduled posts.** A post dated for next Tuesday is filtered out at build time, correctly. On Tuesday nobody rebuilds, so it stays out.
+
+The fix is the `revalidate` line in the code above. With it, Next.js rebuilds the sitemap in the background at most once per interval, and the date filter runs again. If you already run a job when content changes, such as a publish webhook or a daily cron, call `revalidatePath("/sitemap.xml")` from it instead, and the change shows up at once.
+
+I check this with a test page: publish it, wait for the interval, reload `/sitemap.xml`. If the page isn't there, the file is still static, usually because something in the import chain forced it to build once.
+
+## Which pages should stay out of the sitemap?
+
+A sitemap is a list of the pages you want Google to index, not a list of every route in the app. Each URL in it should return a `200` status, be its own canonical address and allow indexing.
+
+| Leave it in | Leave it out | Why |
+| --- | --- | --- |
+| Live products, posts, service pages | Drafts and future-dated posts | They aren't public yet |
+| The canonical address of each page | `www` or `http` copies, trailing-slash twins, URLs with `?ref=` or filters | Google sees duplicates and wastes crawls on them |
+| Pages that return `200` | Old URLs that redirect | Google wants the final address, not the hop |
+| Indexable pages | Pages with `noindex`, tag archives you've set to noindex | The sitemap and the page would contradict each other |
+| Public pages | `/admin`, `/account`, checkout, `/api` routes | Nothing there for a searcher |
+
+The quickest way to catch mistakes is to check that every sitemap URL matches the canonical tag on its own page, letter for letter. A sitemap that says `https://www.example.com/shop/` while the page says `https://example.com/shop` sends Google two signals for one page. My [Next.js SEO checklist](/blog/nextjs-seo-checklist) covers the canonical tag and the other per-page items.
+
+## Where does robots.txt go in Next.js?
+
+In the `app` folder. You have two options:
+
+- **`app/robots.txt`**, a plain text file, for rules that never change.
+- **`app/robots.ts`**, a function that returns the rules, when they depend on something, such as the environment.
+
+A `robots.txt` in `public/` also works, because Next.js serves that folder as is. Keep only one. When a project has a leftover `public/robots.txt` from an old setup and a new `app/robots.ts`, sooner or later someone edits the wrong one.
+
+Here's the next.js robots.ts I start from:
+
+```ts
+// app/robots.ts
+import type { MetadataRoute } from "next";
+
+const BASE = "https://example.com";
+
+export default function robots(): MetadataRoute.Robots {
+  // Preview and staging deploys: keep every crawler out.
+  if (process.env.VERCEL_ENV !== "production") {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/checkout"] },
+    sitemap: `${BASE}/sitemap.xml`,
+  };
+}
+```
+
+Two details to check on your own site. Never block `/_next/`: that folder holds the JavaScript and CSS Google needs to render the page. And if you use middleware for logins or languages, make sure its `matcher` skips `/robots.txt` and `/sitemap.xml`. A middleware that redirects every visitor without a session to a login page does the same to Googlebot, and the files it gets back aren't a sitemap.
+
+## Should robots.txt block pages I don't want on Google?
+
+No, and this is the mistake I see most. Robots.txt controls crawling, not indexing. Google's [introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro) says plainly that it isn't a way to keep a page out of search results. A blocked URL can still show up in Google if other pages link to it, just without a description.
+
+It gets worse when both are used together. Say a thank-you page has a `noindex` tag and you also add `Disallow: /thank-you` to robots.txt. Google is now not allowed to fetch the page, so it never sees the `noindex` tag, and the URL can stay in the index.
+
+The rule I follow:
+
+- **To keep a page out of Google**, let it be crawled and add `robots: { index: false }` to that page's metadata.
+- **To save crawling on pages with no search value**, such as `/api` routes or the cart, use robots.txt.
+- **For private pages**, use a login. Neither file protects anything; robots.txt is public and lists exactly the paths you'd rather hide.
+
+If pages you do want in Google are missing, the cause is rarely the sitemap alone. My guide to fixing a [React site not indexed by Google](/blog/react-site-not-indexed-by-google-fix) walks through the Search Console statuses one by one.
+
+<FromMyWork title="Planning the sitemap for a site with three kinds of pages">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/trekkerz.webp"
+  alt="The Trekkerz Pakistan tour agency website with domestic tour packages and destinations"
+  width={1440}
+  height={1657}
+  caption="The Trekkerz Pakistan: tour packages, destinations and a blog, three page types a sitemap has to cover."
+/>
+
+[The Trekkerz Pakistan tour agency website](/work/the-trekkerz-pakistan), built at Devrex Digital, presents domestic tour packages, destinations across Pakistan and a blog, with a trip designer and Call and WhatsApp booking. Each of those page types is something travellers search for, and each grows on its own schedule: a new tour, a new destination, a new post.
+
+That's how I plan a sitemap for a site like this. One entry per page type, each read from the same source as its pages, so a new tour appears in the list the moment its page exists. The trip designer and booking flow are tools, not search pages, so they stay out. When a client brings me a site to check, I start with my [free SEO audit tool](/tools/free-seo-audit), which reads one URL the way a crawler does.
+</FromMyWork>
+
+## How do I submit a sitemap in Search Console?
+
+You submit it once. After that, Google comes back to it on its own.
+
+1. Open Google Search Console and pick your property (add and verify the domain first if it isn't there).
+2. Go to **Indexing → Sitemaps**.
+3. Type `sitemap.xml` after your domain and press Submit.
+4. Wait for the status. "Success" with a count of discovered pages means Google read it. "Couldn't fetch" usually means the URL returned a login page, a redirect or an error, so open it in a private window and look.
+5. Do the same in Bing Webmaster Tools, which can also import your sites from Search Console.
+
+The `sitemap` line in robots.txt tells every crawler where the file is, so engines you never submitted to still find it. If you want Bing and the other engines that support IndexNow to hear about changes right after a deploy, add an IndexNow submission to your deploy pipeline; Google doesn't use IndexNow, so for Google the sitemap and its dates do that job.
+
+You only need to submit the sitemap in Search Console again when its address changes. Re-submitting the same file after every deploy does nothing extra.
+
+## Next.js sitemap and robots.txt on a large site
+
+A single sitemap file has limits: Google's sitemap guide puts them at `50,000` URLs or `50 MB` uncompressed. A blog never gets near that. A store with many products and variants might.
+
+For that, Next.js has `generateSitemaps`. Put a `sitemap.ts` in a route folder, such as `app/products/sitemap.ts`, export `generateSitemaps` returning a list of ids, and the default function receives an `id` and returns one slice of the URLs. The files are served at addresses like `/products/sitemap/0.xml`.
+
+Next.js doesn't write an index file that lists those parts. So add each one to the `sitemap` field in `robots.ts` (it accepts an array) or submit each in Search Console. Then check the Sitemaps report shows every part.
+
+Before launch, I run through this for both files:
+
+- [ ] `/sitemap.xml` opens on the live domain and shows full `https://` URLs
+- [ ] Every URL in it returns `200` and matches its page's canonical tag
+- [ ] No drafts, future-dated posts, redirects, noindex pages or admin routes in it
+- [ ] `lastModified` comes from the content, not from today's date
+- [ ] A page published after the build appears after the revalidate interval
+- [ ] `/robots.txt` allows public pages, doesn't block `/_next/` and lists the sitemap
+- [ ] `/robots.txt` on a preview deploy says `Disallow: /`
+- [ ] Middleware lets both files through without a login or redirect
+- [ ] Only one robots source exists in the project
+- [ ] The sitemap shows "Success" in Search Console
+
+<MyTake>
+I don't add next-sitemap to App Router projects. It runs after the build, so it only knows the pages that existed then, and it's one more package to keep updated. A `sitemap.ts` that calls the same data functions as the pages can't drift from the site, and a `revalidate` line keeps it current. I also leave out `priority` and `changeFrequency`: Google ignores them, and an honest `lastModified` on each URL tells it far more.
+</MyTake>
+
+If your site is still a client-rendered React app, a sitemap won't fix the bigger problem: the pages it lists send Google an empty shell. The [React SEO guide for React and Next.js sites](/blog/react-seo-guide) explains that first. If you'd like me to set up the sitemap, robots rules and the rest of the technical SEO for you, the [React and Next.js SEO services page](/services/react-nextjs-seo) has the details and prices.
