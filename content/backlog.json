@@ -988,8 +988,9 @@
         "where do chatbot leads go?"
       ],
       "angle": "The exact lead fields, emails and dashboard my bot uses, and what I'd leave out so visitors don't drop off.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "ai-chatbot-that-captures-leads",
+      "published": "2026-12-01"
     },
     {
       "keyword": "next.js ecommerce seo",

@@ -1,0 +1,144 @@
+---
+title: "An AI Chatbot That Captures Leads: What It Needs"
+seoTitle: "AI Chatbot That Captures Leads: Cost and Setup"
+description: "An AI chatbot that captures leads: the fields to ask for, where each lead goes, how to block spam, and what it costs to build one, from $350 in 3–5 days."
+keyword: "ai chatbot that captures leads"
+category: ai-chatbots
+cluster: ai-chatbots
+role: supporting
+intent: buy
+funnel: decision
+secondary: ["chatbot lead generation", "lead capture chatbot", "chatbot crm integration"]
+trust: "I built and run an AI assistant with its own lead form, lead emails and admin dashboard, hold a BS in Artificial Intelligence, and build custom chatbots for clients at Devrex Digital."
+tags: [ai chatbot, lead capture, lead generation, small business]
+published: 2026-12-01
+faq:
+  - q: "Can a chatbot send leads to my CRM?"
+    a: "Yes. A lead is saved first, then it can be pushed to a CRM such as HubSpot or Pipedrive through the CRM's own API. Most small businesses I talk to don't have a CRM yet, so an email per lead and a simple dashboard often do the job; a CRM connection is quoted with the build."
+  - q: "Will visitors leave if the chatbot asks for their email?"
+    a: "Some will if it asks too early. Ask only after the visitor shows they want something, such as a price or a call, keep the form to name, email and one or two choices, and always let them answer questions without giving any details."
+  - q: "Does chatbot lead generation work at night?"
+    a: "That's when it helps most. The bot answers from your content while you're offline, saves the details of anyone ready to buy and sends them an automatic reply, so you start the next day with the leads and their questions."
+  - q: "Do I need permission to store chatbot leads?"
+    a: "Tell visitors what you'll do with their details and only use them to answer their enquiry. Privacy rules differ by country, so check what applies to your business; I'm not a lawyer, and this isn't legal advice."
+  - q: "How long does it take to add a lead capture chatbot?"
+    a: "My AI chatbot usually takes 3–5 days, from collecting your content to testing the bot and the lead flow on your site. It starts at $350 and is quoted after a free call."
+---
+
+An **AI chatbot that captures leads** answers visitors' questions from your own content, notices when someone is ready to buy, and asks for a few details at that moment: name, email and what they need. The lead is saved with the chat, you get an email you can answer straight away, and the visitor gets a confirmation. My AI chatbot starts at $350 and usually takes 3–5 days to build, with handover to WhatsApp or email included.
+
+What it needs, in order of importance:
+
+1. **A clear moment to ask.** The form appears when the visitor asks for a price, a quote or a call, not when the chat opens.
+2. **Few fields.** Name and email are required; everything else is optional or a single tap.
+3. **A saved record.** Every lead is stored with the chat transcript and the page it came from.
+4. **Two emails.** One to you with the details, one to the visitor confirming you got them.
+5. **Spam protection.** Bots and junk enquiries are filtered before they reach your inbox.
+6. **A fallback.** If the AI is down, the form and WhatsApp still work.
+
+## What an AI chatbot that captures leads asks, and when
+
+Timing matters more than the wording. A chat window that opens with "What's your email?" feels like a gate, and many visitors close it. A bot that answers three questions and then says "Want me to pass this to Hamza? Leave your details below" feels like service.
+
+The assistant I built does it this way. The AI answers from the site's own pages, and when a question shows buying intent (a quote, a price, availability, how to hire) it adds a hidden marker to its reply. The visitor never sees the marker; the chat window does, and opens the lead form under the answer. So the form only appears for people who have just asked for something it can help with.
+
+Visitors who want a person straight away aren't made to wait for that moment. After the first message, "Get a quote", WhatsApp and Email buttons sit under the chat. How the WhatsApp side works is in my post on a [website chatbot with WhatsApp handoff](/blog/website-chatbot-with-whatsapp-handoff).
+
+## Which fields should a lead capture chatbot ask for?
+
+As few as you need to reply well. Every extra required field loses some people, and a lead you can't reply to is worth nothing, so the email is the one field that must be right.
+
+This is the form in my assistant, field by field:
+
+| Field | Required? | Why it's there |
+| --- | --- | --- |
+| Name | Yes | So the reply starts with their name |
+| Email | Yes | The one way to reply that always works; checked before sending |
+| WhatsApp number | Optional | For people who'd rather chat; checked for a real number of digits |
+| Project type | One tap from a list | Tells you which offer to reply with |
+| Budget | One tap from a list, including "Not sure yet" | Tells you how to scope the reply |
+| Anything to add | Optional | Most visitors skip it, because the chat already says what they want |
+
+And what I leave out:
+
+- **Phone as a required field.** Many visitors won't give a number to a chatbot. Optional WhatsApp gets you the ones who want to chat.
+- **Company name, job title and company size.** That's sales qualification for big B2B teams. A small business can read it from the chat.
+- **Address, date of birth or anything sensitive.** You don't need it to reply, and storing it only adds risk.
+- **Long questions in the chat itself.** Asking for details one message at a time feels like an interrogation; a short form under the answer is faster.
+
+Name and email fields should also use the right `autocomplete` values, so phones fill them in with one tap. The [HTML autocomplete attribute on MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete) lists them.
+
+## Where do chatbot leads go?
+
+To four places at once, and it's worth asking any developer or tool about each one before you buy.
+
+1. **A database, with the chat.** The lead is saved with its source (chat, contact form or a tool), the page it came from and the session, so the full transcript is one click away. On my builds that's a Supabase Postgres table with [row level security](https://supabase.com/docs/guides/database/postgres/row-level-security), so only the owner's login can read it.
+2. **Your inbox.** An email titled with the lead's name and project type, listing every field, the page and a link to the lead in the dashboard. Its reply-to is the visitor, so pressing Reply answers them directly.
+3. **The visitor's inbox.** An automatic reply thanks them by first name, confirms the details arrived, says when you'll reply and offers WhatsApp if they want to talk sooner.
+4. **A dashboard.** A list of leads you can search, filter by source or service, export as CSV and mark New, Replied, Won or Lost, with private notes and buttons to answer by Gmail or WhatsApp.
+
+If you already use a CRM, a chatbot CRM integration adds a fifth step: the saved lead is pushed to HubSpot, Pipedrive or similar through the CRM's own API. Save it in your own database first, though. If the CRM is down or the connection breaks, the lead still exists.
+
+The emails are sent after the lead is saved, so a slow email service never makes the visitor wait or loses the record.
+
+<FromMyWork title="What a store would collect from a chatbot lead">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/dulhahouse.webp"
+  alt="Dulhahouse groom-wear store home page with sherwani and prince coat collections"
+  width={1440}
+  height={1299}
+  caption="Dulhahouse: ceremonial collections presented like lookbooks, with made-to-order requests and WhatsApp ordering."
+/>
+
+[The Dulhahouse groom-wear store](/work/dulhahouse), built at Devrex Digital, sells sherwanis, prince coats and waistcoats, takes made-to-order requests and lets customers order or message the team on WhatsApp. A store like this gets two kinds of chat: quick questions (shipping, fabric, which collection) and real orders that need a conversation.
+
+That's how I'd set the lead fields for a store like this. The bot answers the quick questions from the store's own pages. When someone asks about a made-to-order outfit, the form asks only for name, email or WhatsApp and the outfit they're after, and the chat itself carries the rest. The project-type list on a store becomes a product-type list; the rule of one tap per field stays the same.
+</FromMyWork>
+
+## How do you stop spam leads from a chatbot?
+
+Any public form gets spam, and a chatbot form is a public form. These four checks cost nothing to run:
+
+- **A honeypot field.** The form has one extra field hidden from people and screen readers. Spam bots fill in every field they find, so anything that arrives with it filled is dropped.
+- **Email and number checks.** The email must look like a real address before the form sends, and an optional WhatsApp number must have a sensible number of digits. A typo gets a friendly "Please enter a valid email address" instead of a lead you can't answer.
+- **A limit per visitor.** My lead form accepts 5 submissions per hour from one IP address, which stops a script from flooding your inbox without bothering real people.
+- **No leads from off-topic chats.** Coding help, trivia, jokes and homework get one line: "I can only help with questions about Hamza's services and projects." Those conversations never turn into lead forms, so your list stays real.
+
+## What if the AI is down when a lead arrives?
+
+This is where many off-the-shelf bots lose leads. AI services have outages and free-tier limits, and a bot that just shows an error at that moment loses the visitor.
+
+Mine doesn't depend on the AI for leads. If Gemini fails, is out of quota or doesn't start replying within 7 seconds, the reply comes from 30 saved answers instead. A question none of them matches gets: "Hamza will answer this personally", with the lead form, WhatsApp and email right under it. The form talks to the database, not to the AI, so it keeps working either way.
+
+Ask any chatbot seller the same question. If the answer is "it shows an error", your busiest hour could also be your quietest for leads. My guide to an [AI chatbot trained on website content](/blog/ai-chatbot-trained-on-website-content) explains how the bot decides what it knows.
+
+## What does a lead capture chatbot cost?
+
+These are my real terms for a custom chatbot.
+
+| What | Detail |
+| --- | --- |
+| Price | From $350, quoted after a free call |
+| Delivery | Usually 3–5 days |
+| Included | Answers only from your content, says when it doesn't know, collects visitor details, handover to WhatsApp or email, custom look, full-screen chat on mobile |
+| Payment | 50% upfront, 50% on delivery |
+| After launch | 2 free revision rounds and 30 days of free bug fixes |
+
+A dashboard of leads, a CRM connection or extra flows are quoted by features on the same call. What you pay to run it afterwards, mostly the AI provider, is broken down in my [AI chatbot for website cost guide](/blog/ai-chatbot-for-website-cost). Monthly chatbot platforms are the other route: cheaper to start, but you pay every month for as long as you use them.
+
+Before launch, I test every lead path like a customer would:
+
+- [ ] Asking for a price or a quote opens the form under the answer
+- [ ] The form sends with only name and email filled in
+- [ ] A wrong email or number gets a clear message, not an error
+- [ ] The notification email arrives with every field, and Reply goes to the visitor
+- [ ] The visitor gets the automatic reply, and it isn't in spam
+- [ ] The lead appears in the dashboard with its transcript and page
+- [ ] An off-topic question gets the one-line reply and no form
+- [ ] With the AI switched off, the saved answers and the form still work
+
+<MyTake>
+Ask for less and reply faster. A chatbot with two required fields and a reply the same day beats a long qualification flow every time for a small business, because the chat already tells you most of what those extra fields would. Skip the CRM until you have a real pipeline to manage; an email per lead and a list with four statuses is enough for most owners. And whoever builds your bot, make sure leads are saved somewhere you control before they go anywhere else.
+</MyTake>
+
+The bigger picture, from what to automate to how to measure it, is in my complete guide to [AI chatbots for small business](/blog/ai-chatbot-for-small-business). If you'd like a chatbot that answers from your content and sends you real leads, my [AI chatbot service](/services/ai-chatbots) has the details.
