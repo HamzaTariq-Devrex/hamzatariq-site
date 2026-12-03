@@ -1088,8 +1088,9 @@
         "how do i write a website brief?"
       ],
       "angle": "A copyable brief template with the exact fields I ask clients for on the first call, and which missing item delays a project the most.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "what-to-prepare-before-hiring-a-web-developer",
+      "published": "2026-12-03"
     },
     {
       "keyword": "add json-ld structured data to next.js",
