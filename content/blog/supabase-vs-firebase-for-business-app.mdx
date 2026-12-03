@@ -138,7 +138,7 @@ Firebase does the same job with Security Rules, written in their own language an
 
 Leaving Supabase is a normal database move. Supabase is open source and the data is plain Postgres, so a developer can export it with standard tools and run it elsewhere: another host, your own server, or a self-hosted Supabase. The access rules come along, because they're part of the database.
 
-Leaving Firebase is a migration project. Firestore documents have to be reshaped into tables, the Security Rules rewritten, and every part of the app that reads data changed. It's done often, but it costs a build's worth of time. If there's a chance you'll outgrow the platform, choose the portable one up front.
+Leaving Firebase is a migration project. Firestore documents have to be reshaped into tables, the Security Rules rewritten, and every part of the app that reads data changed. It's done often, but it costs a build's worth of time. If there's a chance you'll outgrow the platform, choose the portable one up front. That matters most for a first version of a new product, where the [cost of an MVP web app](/blog/mvp-web-app-development-cost) should go into features, not a later move.
 
 ## What should you ask your developer before the build?
 

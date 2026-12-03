@@ -1038,8 +1038,9 @@
         "what should an mvp include?"
       ],
       "angle": "A cut-list of what to leave out of version one, priced against my real web app package.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "mvp-web-app-development-cost",
+      "published": "2026-12-03"
     },
     {
       "keyword": "affordable next.js developer for us startups",
