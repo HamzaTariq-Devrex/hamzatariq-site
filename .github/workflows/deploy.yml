@@ -1,0 +1,26 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip git metadata
+        run: rm -rf .git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+      # Builds on Vercel: sensitive env vars can't be pulled into this runner.
+      - name: Deploy
+        run: vercel deploy --prod --yes --build-env COMMIT_SHA=${{ github.sha }} --token=${{ secrets.VERCEL_TOKEN }}
