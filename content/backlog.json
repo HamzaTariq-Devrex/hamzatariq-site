@@ -1140,7 +1140,8 @@
       ],
       "angle": "How the bot on this site handles Roman Urdu, including the saved answers with Roman Urdu phrasings, and what to test before launch.",
       "status": "queued",
-      "publishedSlug": null
+      "publishedSlug": null,
+      "blockedBy": "TODO(owner): whether you build chatbots that reply in Urdu / Roman Urdu for clients, and at what price; see OWNER_TODO.md"
     },
     {
       "keyword": "ecommerce website launch checklist",
