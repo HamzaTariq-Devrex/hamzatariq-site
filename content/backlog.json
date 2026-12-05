@@ -1164,8 +1164,9 @@
         "how do i test checkout?"
       ],
       "angle": "The pre-launch checklist I run on every store, as a copyable task list, including what the 30 days of free fixes cover.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "ecommerce-website-launch-checklist",
+      "published": "2026-12-05"
     },
     {
       "keyword": "role based access control dashboard",

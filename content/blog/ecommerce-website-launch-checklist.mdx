@@ -1,0 +1,162 @@
+---
+title: "Ecommerce Website Launch Checklist (Copy and Use)"
+seoTitle: "Ecommerce Website Launch Checklist to Copy"
+description: "An ecommerce website launch checklist to copy: checkout tests most lists skip (declines, refunds, COD), order emails, redirects and a launch-day running order."
+keyword: "ecommerce website launch checklist"
+category: nextjs-websites
+cluster: ecommerce
+role: supporting
+intent: learn
+funnel: decision
+secondary: ["online store launch", "ecommerce pre launch checklist", "store go live checklist"]
+trust: "I've built ecommerce stores with admin dashboards for fashion, jewellery and homeware brands at Devrex Digital, and every project I deliver comes with 30 days of free bug fixes after launch."
+tags: [ecommerce, launch, checklist, online store, testing]
+published: 2026-12-05
+faq:
+  - q: "How long before launch should testing start?"
+    a: "Start the full checklist as soon as the store is feature-complete on a preview link, not on launch day. With me, testing is part of the delivery time: an ecommerce store with an admin dashboard takes 2–3 weeks, and the last part of that is testing with your real products and settings."
+  - q: "Should I launch quietly first or with a big announcement?"
+    a: "Quietly first. Open the store to a small group, take a few real orders, fix what you find, then announce. A problem found by ten customers is cheaper than one found by everyone at once."
+  - q: "Do I need to test on real phones?"
+    a: "Yes. Desktop browsers can imitate a phone screen, but not a real keyboard, a slow connection or a payment app opening. Test checkout on at least one iPhone and one Android phone."
+  - q: "What happens if something breaks after launch?"
+    a: "Every project I deliver includes 30 days of free bug fixes after launch, so anything that doesn't work as agreed gets fixed at no cost. New features and ongoing maintenance are quoted separately."
+  - q: "How much does a custom ecommerce store cost?"
+    a: "With me, an ecommerce store with an admin dashboard starts at $1,000 and a full ecommerce app with user logins, accounts and orders starts at $2,000. Every project is quoted after a free call."
+---
+
+An **ecommerce website launch checklist** is the list of tests and settings you go through before a store takes real money: every page and product checked, checkout tested with successful and failed payments, order emails landing in the inbox, payment keys switched from test to live, old URLs redirected, and tracking and Search Console in place. Run it on a preview link a few days before the online store launch, not on launch day.
+
+The checklist has seven parts, in the order I go through them:
+
+1. **Products and pages:** every product, price, variant and policy page is right.
+2. **Checkout:** successful orders, declined payments, refunds and every payment method.
+3. **Emails:** order and shipping emails arrive, and not in spam.
+4. **Phones:** the whole buying journey works on a real iPhone and Android phone.
+5. **SEO and redirects:** titles, sitemap, and old URLs pointing to new ones.
+6. **Launch day:** live payment keys, domain, a real order and a refund, in that order.
+7. **The first weeks:** watching orders, errors and Search Console.
+
+## Ecommerce website launch checklist: what to test before launching an online store
+
+Everything a customer touches, plus everything your team touches after the order. Most launch lists stop at "place a test order". The orders that cause trouble are the ones that go wrong halfway: a declined card, a sold-out size, a customer who leaves at the payment step.
+
+Here's the full ecommerce pre launch checklist. Copy it into your notes or project tool and tick it off.
+
+**Products and pages**
+
+- [ ] Every product has the right price, sale price, photos and description
+- [ ] Each variant (size, colour) has its own stock, and a sold-out variant can't be added to the cart
+- [ ] Categories, filters and search find the products you expect
+- [ ] Shipping, returns, privacy and terms pages are written and linked in the footer
+- [ ] Contact details, WhatsApp link and social links go to the right accounts
+
+**Checkout and payments**
+
+- [ ] A test order goes through with every payment method you offer
+- [ ] A declined card shows a clear message and keeps the cart
+- [ ] Discount codes work, and expired or wrong codes are refused
+- [ ] Shipping costs are right for each zone and the free-shipping threshold works
+- [ ] A refund from the admin dashboard reaches the customer and updates the order
+
+**Emails and admin**
+
+- [ ] Order confirmation, shipping and password emails arrive in Gmail and Outlook inboxes
+- [ ] New orders appear in the admin dashboard and notify the right person
+- [ ] Stock goes down when an order is placed and back up when it's cancelled
+- [ ] Every team member has their own login with only the access they need
+
+**Phones, speed and SEO**
+
+- [ ] The full buying journey works on a real iPhone and a real Android phone
+- [ ] Product and category pages have their own titles and descriptions
+- [ ] The sitemap lists live products only, and no page is accidentally set to noindex
+- [ ] Old store URLs redirect to the matching new pages
+- [ ] Analytics records purchases, and test orders are marked so they don't count
+
+The rest of this post covers the parts of that list that need more than a glance.
+
+## How do I test checkout?
+
+In two rounds: first in test mode with fake cards, then once on the live site with a real card. Payment providers give you test card numbers for successful payments, declines and cards that need an extra security check. Use all three, not just the one that works.
+
+1. **Place a normal order** with each payment method, on desktop and on a phone. Check the order shows up in the admin dashboard with the right items, price, shipping and customer details.
+2. **Try a declined card.** The customer should see a plain message, stay on the payment step and keep their cart. No order should be marked as paid.
+3. **Leave at the payment step.** Close the tab on the payment page. The order should stay unpaid, and the stock it reserved should go back.
+4. **Test a card that needs a security check**, the extra bank screen many cards now show. Approve it once and cancel it once.
+5. **Test each non-card method.** Cash on delivery should create an order marked unpaid until delivery. Bank transfer should show your account details and mark the order as waiting for payment. A WhatsApp order button should open a chat with the order details filled in.
+6. **Use a discount code and a free-shipping order**, then check the totals in the confirmation email match the checkout.
+7. **Refund an order** from the admin dashboard and confirm the customer gets the refund email and the stock returns.
+
+If the store sells in more than one currency, run steps one and two in each. A price that rounds differently, or a payment provider that doesn't accept one of the currencies, only shows up when you actually pay in it.
+
+## How do I stop order emails going to spam?
+
+Send them from your own domain, and prove to email providers that your store is allowed to send for it. That proof is three DNS records, small settings at your domain provider: SPF, DKIM and DMARC. Your email sending service shows you exactly what to add. Without them, Gmail and Outlook have no way to tell your order confirmation from a fake one, and many put it in spam.
+
+Then test it for real. Place orders with a Gmail address and an Outlook address and check where each email lands. Read them on a phone: the order number, items, total and a way to reply should be visible without zooming.
+
+One more thing to check: the "reply-to" address. Customers reply to order emails with questions. If replies go to an address nobody reads, those questions disappear.
+
+## Do I need redirects when moving from an old store?
+
+Yes, if your old store had pages that Google, customers or social posts link to. Every old product, category and page URL should send visitors to the matching new page with a permanent redirect. Google's guide to [site moves and migrations](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) describes this mapping of old URLs to new ones as the core of any move.
+
+How I do it:
+
+1. **Export every old URL** before the old store is switched off: products, categories, pages and blog posts.
+2. **Match each one** to its new address in a spreadsheet. A product that no longer exists goes to its closest category, not the home page.
+3. **Add the redirects** to the new site, then test a handful of old links from search results and old Instagram posts.
+4. **Keep them in place** long after launch. Old links keep getting clicked for years.
+
+A brand-new store with no old site can skip this step. Everyone else shouldn't. Product and category pages also need their own titles and text to rank; my guide to [Next.js ecommerce SEO for product pages](/blog/nextjs-ecommerce-seo) covers what each one needs.
+
+<FromMyWork title="Testing a store that sells in two currencies">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/palfrey.webp"
+  alt="Palfrey and Gulabo fashion store home page with lookbook hero image and shop menu"
+  width={1440}
+  height={1037}
+  caption="Palfrey & Gulabo: a fashion label store for customers in Pakistan and the UK, with country and currency selection."
+/>
+
+[The Palfrey & Gulabo fashion label store](/work/palfrey-and-gulabo), built at Devrex Digital, serves customers in Pakistan and the UK, with a country and currency selector and prices in PKR and GBP. A store like this doubles part of the checklist.
+
+Every price-related test runs once per currency: product prices, sale prices, shipping costs, discount codes and the totals in the confirmation email. The country selector has to remember the shopper's choice from the product page through to checkout, and the order in the admin dashboard has to show which currency the customer paid in. Those are the checks a single-currency launch list never mentions, and the ones I'd write down first for any store that sells abroad.
+</FromMyWork>
+
+## Store go live checklist: the launch-day running order
+
+Most launch-day problems come from doing the right steps in the wrong order: switching the domain before the payment keys, or announcing before a real order has gone through. This is the store go live checklist I follow, top to bottom:
+
+- [ ] Final backup or snapshot of the products and settings
+- [ ] Payment provider switched from test keys to live keys, and test orders cleared or marked
+- [ ] Domain pointed at the new store and HTTPS working on the main and `www` address
+- [ ] "Coming soon" password or noindex setting removed from the live site
+- [ ] One real order placed with a real card, then refunded
+- [ ] Order email for that real order checked in the inbox
+- [ ] Old URL redirects tested again on the live domain
+- [ ] Sitemap submitted in Google Search Console
+- [ ] Analytics shows the real order as a purchase
+- [ ] Only then: the announcement on Instagram, WhatsApp and email
+
+Submitting the sitemap is a one-off step; Google's guide to [building and submitting a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) shows where it goes in Search Console.
+
+## What happens after launch if something breaks?
+
+Expect a few small things to surface in the first weeks. Real customers use phones, browsers and payment apps no test covers. What matters is that you notice quickly and know who fixes it.
+
+What I'd watch after any online store launch:
+
+- **Orders:** every order in the admin dashboard has a matching payment, and no paid order is stuck as unpaid.
+- **Messages:** questions on WhatsApp or email that start with "I tried to order but…" point straight at a bug.
+- **Search Console:** new product pages being indexed, and no spike in pages Google can't reach.
+- **Stock:** numbers in the dashboard match what's on the shelf after the first busy weekend.
+
+On the "who fixes it" part: every project I deliver includes **30 days of free bug fixes after launch**. A bug is something that doesn't work as we agreed: a checkout step that fails, an email that doesn't send, a page that breaks on one phone. Changes in direction, new features and content updates are new work, and ongoing maintenance after the 30 days is quoted separately. Agreeing on that line before launch saves a lot of back-and-forth after it.
+
+<MyTake>
+I recommend a soft launch to every store owner. Put the store live, tell nobody for a few days except friends, family and a handful of loyal customers, and let them place real orders. They'll find the odd things no checklist covers, and they'll tell you kindly. Then announce. The store is the same either way; the difference is who finds the first bug.
+</MyTake>
+
+If you're still deciding what the store needs before it gets to launch, my [complete guide to a custom ecommerce website](/blog/custom-ecommerce-website-guide) covers features, cost and timeline. Two parts of this checklist depend on decisions made early: which [ecommerce admin dashboard features](/blog/ecommerce-admin-dashboard-features) your team gets, and whether you build an [ecommerce site with customer accounts](/blog/ecommerce-site-with-customer-accounts). If you'd like a store built and launched with this list, the [Next.js website service](/services/nextjs-websites) has the packages and prices.

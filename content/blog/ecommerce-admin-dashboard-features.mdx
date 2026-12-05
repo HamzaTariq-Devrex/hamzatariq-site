@@ -145,7 +145,7 @@ Give each login only what its job needs. An example split for a small store:
 In the stores I build, these limits are enforced in the database, not just hidden in the menu. Supabase calls this [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security): rules that decide which rows each login can read or change. It means a staff login can't reach customer details by going around the admin screens.
 
 <MyTake>
-Launch with the short list: products, stock, orders with a status, order search and sales. Run the store for a month, then add what you actually missed. Being able to find an order in seconds matters more than charts, and money spent on a reports screen nobody opens is better spent on product photos.
+Launch with the short list: products, stock, orders with a status, order search and sales. Run the store for a month, then add what you actually missed. Being able to find an order in seconds matters more than charts, and money spent on a reports screen nobody opens is better spent on product photos. Before launch day, test those screens end to end with the [store launch checklist I use](/blog/ecommerce-website-launch-checklist): an order, a refund and a cancelled order should each change the stock.
 </MyTake>
 
 If you're planning a store, my [Next.js website development service](/services/nextjs-websites) has the packages and what each includes, and the [website cost calculator](/tools/website-cost-calculator) gives you a starting price for your features.
