@@ -107,7 +107,7 @@ A sitemap is a list of the pages you want Google to index, not a list of every r
 | Indexable pages | Pages with `noindex`, tag archives you've set to noindex | The sitemap and the page would contradict each other |
 | Public pages | `/admin`, `/account`, checkout, `/api` routes | Nothing there for a searcher |
 
-The quickest way to catch mistakes is to check that every sitemap URL matches the canonical tag on its own page, letter for letter. A sitemap that says `https://www.example.com/shop/` while the page says `https://example.com/shop` sends Google two signals for one page. My [Next.js SEO checklist](/blog/nextjs-seo-checklist) covers the canonical tag and the other per-page items.
+The quickest way to catch mistakes is to check that every sitemap URL matches the canonical tag on its own page, letter for letter. A sitemap that says `https://www.example.com/shop/` while the page says `https://example.com/shop` sends Google two signals for one page. My [Next.js SEO checklist](/blog/nextjs-seo-checklist) covers the canonical tag and the other per-page items, and the same letter-for-letter match applies to the URLs in your [JSON-LD structured data for Next.js pages](/blog/add-json-ld-structured-data-to-nextjs).
 
 ## Where does robots.txt go in Next.js?
 

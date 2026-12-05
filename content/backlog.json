@@ -1114,8 +1114,9 @@
         "which schema types should a business site use?"
       ],
       "angle": "Copyable JSON-LD for Person, BlogPosting, FAQPage and BreadcrumbList as used on this site, with one @id linking them, and how to validate it.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "add-json-ld-structured-data-to-nextjs",
+      "published": "2026-12-05"
     },
     {
       "keyword": "urdu chatbot for website",

@@ -178,7 +178,7 @@ if (!product) notFound();
 
 ## Structured data, social images and speed
 
-**JSON-LD.** Put it in a `<script type="application/ld+json">` tag inside the page component. Escape `<` first. A product name or review that contains `</script>` can otherwise close the tag early and break the page. None of the top checklists mention this.
+**JSON-LD.** Put it in a `<script type="application/ld+json">` tag inside the page component. Escape `<` first. A product name or review that contains `</script>` can otherwise close the tag early and break the page. None of the top checklists mention this. Which schema types to use, and how to link them with one `@id`, is in my guide to [adding JSON-LD structured data to Next.js](/blog/add-json-ld-structured-data-to-nextjs).
 
 ```tsx
 const jsonLd = (data: object) => ({

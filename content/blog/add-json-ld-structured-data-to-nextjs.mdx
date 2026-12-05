@@ -1,0 +1,257 @@
+---
+title: "How to Add JSON-LD Structured Data to Next.js"
+description: "Add JSON-LD structured data to Next.js with copyable code for Person, BlogPosting, FAQPage and breadcrumbs, linked by one @id, and how to test it before launch."
+keyword: "add json-ld structured data to next.js"
+category: react-nextjs-seo
+cluster: react-seo
+role: supporting
+intent: learn
+funnel: consideration
+secondary: ["next.js schema markup", "json-ld next.js app router", "person schema", "faqpage schema next.js"]
+trust: "I've shipped 40+ live production websites in React and Next.js as the sole frontend developer on each build, and I built the free SEO audit tool that reads the structured data in a page's HTML."
+tags: [next.js, structured data, json-ld, schema, technical seo]
+published: 2026-12-05
+faq:
+  - q: "Should I use next/script or a package like next-seo for JSON-LD?"
+    a: "Neither is needed. The Next.js docs recommend a plain script tag rendered in the page or layout, because JSON-LD is data, not code to run. A small component of your own does the same job as a package, with nothing extra to update."
+  - q: "Does structured data help my pages rank higher?"
+    a: "Not directly. It helps Google understand who wrote a page, what the business is and what a product costs, and it makes pages eligible for richer results. The ranking itself still comes from the content and how well it answers the search."
+  - q: "Should the JSON-LD go in the layout or in each page?"
+    a: "Both, with a split. Put the nodes that are the same everywhere, such as your Person or Organization, in the root layout. Put page-specific nodes, such as BlogPosting, Product or BreadcrumbList, in the page that has the data."
+  - q: "Is dangerouslySetInnerHTML safe for JSON-LD?"
+    a: "Yes, when you escape the less-than character before rendering. Replacing it with its unicode form means a title or product name containing a closing script tag can't break out of the block."
+  - q: "What does it cost to have structured data set up?"
+    a: "With me, structured data is part of the technical SEO setup for React/Next.js, which starts at $500 together with metadata, the sitemap and Search Console. An SEO audit with a prioritized fix list starts at $150."
+---
+
+To **add JSON-LD structured data to Next.js**, render a `<script type="application/ld+json">` tag in a server component: put the nodes that never change, such as your Person or Organization, in the root layout, and add page-specific nodes, such as BlogPosting and BreadcrumbList, in each page. Give the shared nodes a fixed `@id` so every page can point to them, build the data from the same values the page shows, and check the result in the page source.
+
+**JSON-LD** is a block of labelled data inside your HTML that tells search engines what the page is about: who wrote it, what the business is, what the product costs. Visitors never see it.
+
+The whole setup is four pieces:
+
+1. **A `JsonLd` component** that prints a safe script tag.
+2. **Shared nodes** (Person, Organization) with a fixed `@id`, in the root layout.
+3. **Page nodes** (BlogPosting, Service, Product, BreadcrumbList) built from the page's own data.
+4. **A check** in the server HTML and Google's testing tools before launch.
+
+## How do I add schema to Next.js?
+
+Start with one small component. The [Next.js guide to JSON-LD](https://nextjs.org/docs/app/guides/json-ld) recommends a plain `<script>` tag in `layout.tsx` or `page.tsx`, and escaping the `<` character so a value can't break out of the tag. Wrap that once and reuse it everywhere:
+
+```tsx
+// components/JsonLd.tsx
+type Props = { data: Record<string, unknown> };
+
+export function JsonLd({ data }: Props) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+```
+
+Two details matter here.
+
+- **It's a server component.** There's no `"use client"` at the top, so the block is in the HTML that Google downloads first. JSON-LD added from a `useEffect` or a client-side library only appears after JavaScript runs, and that's the version Google may never wait for.
+- **It's a native script tag, not `next/script`.** The Next.js docs say plainly that `next/script` is for loading JavaScript, and JSON-LD isn't code to run.
+
+Then keep the shared values in one file, so the site's address and the `@id` strings are typed once:
+
+```ts
+// lib/schema.ts
+export const SITE = "https://example.com";
+export const PERSON_ID = `${SITE}/#person`;
+export const ORG_ID = `${SITE}/#organization`;
+
+export const person = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "Jane Doe",
+  jobTitle: "Founder",
+  url: `${SITE}/about`,
+  image: `${SITE}/images/jane-doe.webp`,
+  worksFor: { "@id": ORG_ID },
+  sameAs: ["https://github.com/janedoe", "https://www.instagram.com/janedoe"],
+};
+
+export const organization = {
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: "Doe Studio",
+  url: SITE,
+  logo: `${SITE}/logo.png`,
+  founder: { "@id": PERSON_ID },
+};
+```
+
+And print both in the root layout, so they're on every page:
+
+```tsx
+// app/layout.tsx (inside <body>)
+<JsonLd data={{ "@context": "https://schema.org", "@graph": [person, organization] }} />
+```
+
+That's the base of good Next.js schema markup. Every other page now has something to point at.
+
+## Which schema types should a business site use?
+
+Fewer than most guides suggest. Google's [introduction to structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) is clear that the markup has to describe what's really on the page, and that valid markup doesn't guarantee a rich result. So I match each page type to the one or two types that describe it, and skip the rest.
+
+| Page | Schema type | What it gives you |
+| --- | --- | --- |
+| Home | Organization (or Person for a solo business), WebSite | Your name, logo and profiles tied together; the site name Google shows |
+| About | Person | Who is behind the business, linked to the same profiles |
+| Blog post | BlogPosting + BreadcrumbList | Author, dates and the page's place in the site |
+| Service page | Service + BreadcrumbList | What you sell and who provides it; no rich result of its own |
+| Product page | Product with an offer | Price and stock in search results |
+| Shop or clinic with a street address | LocalBusiness | Address, opening hours and phone |
+
+What I leave out:
+
+- **Review or AggregateRating** unless real reviews are shown on that same page. Ratings typed into the markup without visible reviews break Google's rules.
+- **LocalBusiness** for a business that only sells online. Without an address customers can visit, Organization is the honest type.
+- **HowTo**. Google stopped showing HowTo rich results years ago; a step-by-step guide with clear headings does the same job for readers.
+
+If you run a store, product markup has its own rules about prices and stock; my guide to [Next.js ecommerce SEO for product pages](/blog/nextjs-ecommerce-seo) has that code.
+
+## What does @id do in JSON-LD?
+
+An `@id` is a name tag for a node. Once your Person has `"@id": "https://example.com/#person"`, any other node can say `"author": { "@id": "https://example.com/#person" }` instead of repeating the name, photo and profile links on every page.
+
+That gives you three things:
+
+- **One source of truth.** Change your job title in `lib/schema.ts` and every post's author changes with it.
+- **A connected picture.** The post's author is the Person, the Person works for the Organization, and the Organization publishes the post. Google sees one business, not a pile of unrelated blocks.
+- **Less repetition.** Each page carries a reference instead of a full copy.
+
+The catch most tutorials skip: Google reads each page on its own. If a blog post points to `#person` but the Person node only exists on the home page, that post's markup has a reference with nothing behind it. That's why the person schema goes in the root layout. It's a few lines of JSON, and every page then contains the node it points to.
+
+Use a full URL plus a fragment (`/#person`, `/#organization`) for the `@id`, never a bare word. It must be the same string everywhere, letter for letter, so keep it in one constant.
+
+## How to add JSON-LD structured data to Next.js blog posts
+
+Each post adds its own nodes, built from the same data the page renders. With JSON-LD in the Next.js App Router, that means the page component that already loads the post. Here's the page I'd ship, with BlogPosting and BreadcrumbList in one `@graph`:
+
+```tsx
+// app/blog/[slug]/page.tsx
+import { JsonLd } from "@/components/JsonLd";
+import { getPost } from "@/lib/blog";
+import { SITE, PERSON_ID, ORG_ID } from "@/lib/schema";
+
+export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  const url = `${SITE}/blog/${post.slug}`;
+
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.published,
+        dateModified: post.updated ?? post.published,
+        image: `${url}/opengraph-image`,
+        mainEntityOfPage: url,
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": ORG_ID },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <article>
+      <JsonLd data={graph} />
+      <h1>{post.title}</h1>
+      {/* byline with the same author name and dates, then the post */}
+    </article>
+  );
+}
+```
+
+What makes this version hold up:
+
+- **`headline` is the same value as the `<h1>`**, and the dates are the ones printed in the byline. Markup that says one thing while the page says another is what gets structured data ignored.
+- **`dateModified` comes from the post**, not from today's date. A date that changes on every build tells Google nothing.
+- **The breadcrumb matches the visible path** and the canonical URL. If your canonical is `https://example.com/blog/x`, the breadcrumb must not say `www.example.com`.
+
+Service pages follow the same pattern: a `Service` node with `provider: { "@id": ORG_ID }` plus a BreadcrumbList. My [Next.js SEO checklist](/blog/nextjs-seo-checklist) lists the other per-page items, like the canonical tag and the title, that should agree with this markup.
+
+<FromMyWork title="Planning structured data for a consultancy website">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/ascendant.webp"
+  alt="Ascendant Consulting study-abroad website home page with services and consultation buttons"
+  width={1440}
+  height={1825}
+  caption="Ascendant Consulting: a UK study-abroad consultancy with service pages, application steps and consultation booking."
+/>
+
+[The Ascendant Consulting website for a UK study-abroad consultancy](/work/ascendant-consulting), built at Devrex Digital, explains the firm's services and the application process and invites students to book a free consultation. It's a good example of a services business with no products and no shop counter.
+
+That's how I plan the markup for a site like this. One Organization node with a fixed `@id` in the layout. Each service page gets a Service node that points back to it as the provider, plus a breadcrumb. The how-to-apply steps stay as clear headings on the page, not HowTo markup. And the results figures on the home page stay as page text: they aren't reviews, so they never go into rating markup.
+
+When a client asks me to check a site like this, I start with my [free SEO audit tool](/tools/free-seo-audit). It reads the raw HTML the way a crawler does, lists the schema types it finds and flags any block that isn't valid JSON.
+</FromMyWork>
+
+## Is FAQPage schema in Next.js still worth adding?
+
+Yes, but for a different reason than before. In 2026 Google stopped showing FAQ rich results for every site, and the [FAQPage structured data page](https://developers.google.com/search/docs/appearance/structured-data/faqpage) now carries that notice at the top. The expandable questions under a search result are gone.
+
+The markup is still valid schema.org, though, and it still labels the questions and answers clearly for any system that reads the page. I keep FAQPage schema in Next.js on pages that really have a visible FAQ section, and I build it from the same list the page renders:
+
+```tsx
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: post.faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+// <JsonLd data={faqLd} /> and the same post.faq list rendered as visible questions
+```
+
+What I don't do any more is add FAQ blocks to a page just to win extra space in the results. If the questions aren't useful to the reader on the page, they don't belong in the markup either.
+
+## How do I test Next.js schema markup before launch?
+
+Test the HTML the server sends, not what you see in the browser inspector. The inspector shows the page after JavaScript has run, so client-side JSON-LD looks fine there even when the first HTML has none.
+
+1. **Open the page source** (Ctrl+U, or `view-source:` before the URL) on a production build, not the dev server. Search for `application/ld+json`. Every block you expect should be there, with real values, not `undefined`.
+2. **Run Google's Rich Results Test** on the live or preview URL. It shows the types Google can still turn into a rich result, such as Article, Breadcrumb and Product, with errors and warnings. If your preview deploys need a login, test production or turn that protection off for the test.
+3. **Run the Schema Markup Validator** from schema.org for everything else, including Person, Organization, Service and FAQPage, which the Rich Results Test doesn't report.
+4. **Check that the references resolve.** In the validator's result, the post's author should show your Person's details, not just an `@id` string.
+5. **Watch Search Console** after launch. The enhancement reports for breadcrumbs, products and other types list pages with errors as Google crawls them.
+
+Before launch, I tick these off:
+
+- [ ] Every JSON-LD block is in the page source of a production build
+- [ ] Person and Organization are in the root layout with fixed `@id` values
+- [ ] Each page's `headline`, dates, prices and breadcrumbs match what the page shows
+- [ ] URLs in the markup match the canonical URL, including `www` and `https`
+- [ ] No Review or AggregateRating without real reviews visible on that page
+- [ ] `<` is escaped in the JSON output
+- [ ] Rich Results Test shows no errors for Article, Breadcrumb or Product
+- [ ] Schema Markup Validator shows the author resolved to the Person node
+
+<MyTake>
+I don't install a JSON-LD package on App Router projects. A twelve-line component, one `schema.ts` file with the shared nodes and plain objects in each page cover everything a business site needs, and there's nothing to keep updated when Next.js changes. If you want type checking, add `schema-dts` as a dev dependency; it adds types and ships nothing to the browser. Spend the time you save on keeping the markup honest: same values as the page, real dates, no ratings you can't show.
+</MyTake>
+
+Structured data only helps when Google can read the page in the first place. If your site is still a client-rendered React app, the [React SEO guide for React and Next.js sites](/blog/react-seo-guide) covers that first, and the same server-rendering rule applies to your [Open Graph tags in React](/blog/react-open-graph-tags-not-working). If you'd like me to set up the structured data and the rest of the technical SEO for you, the [React and Next.js SEO services page](/services/react-nextjs-seo) has the details and prices.
