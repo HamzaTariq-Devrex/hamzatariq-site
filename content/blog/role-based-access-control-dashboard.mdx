@@ -1,0 +1,152 @@
+---
+title: "Role-Based Access Control in a Dashboard: A Plain Guide"
+seoTitle: "Role-Based Access Control Dashboard Guide"
+description: "Role-based access control in a dashboard, explained for owners: plan roles from tasks, lock data in the database, invite-only logins and how to test each role."
+keyword: "role based access control dashboard"
+category: dashboards
+cluster: dashboards
+role: supporting
+intent: learn
+funnel: consideration
+secondary: ["user roles admin panel", "permissions dashboard", "row level security"]
+trust: "I build custom dashboards and admin areas in Next.js and Supabase with the access rules enforced in the database, and I've shipped 40+ live production websites as the sole frontend developer on each build."
+tags: [dashboards, user roles, permissions, security, supabase]
+published: 2026-12-05
+faq:
+  - q: "What's the difference between a role and a permission?"
+    a: "A permission is one action, such as 'refund an order' or 'see cost prices'. A role is a named bundle of permissions, such as 'Packer' or 'Manager', given to a person. You change what a whole group can do by changing the role once."
+  - q: "Can I add roles to a dashboard later?"
+    a: "Yes, if the data was protected from the start. Adding a new role to a dashboard whose tables already have access rules is a small change. Adding the first rules to a dashboard built without any means checking every screen and every table, which costs much more."
+  - q: "Should each staff member share one login?"
+    a: "No. Shared logins make it impossible to remove one person, and the activity log can't tell you who did what. Give every person their own account with the role their job needs."
+  - q: "How much does a dashboard with user roles cost?"
+    a: "With me, a custom dashboard starts at $1,200 and a custom web app at $2,500, and both are quoted by features after a free call. Staff roles and access rules are part of the features we agree on."
+  - q: "Is role-based access enough for customer data?"
+    a: "It's the base. Add your own logins for every person, invite-only accounts, an activity log and a quick review of who has access whenever someone joins or leaves. Those together keep customer details with the people who need them."
+---
+
+A **role based access control dashboard** gives each person a role, such as Owner, Manager or Packer, and each role a fixed list of things it may see and do. Staff log in with their own account, and the dashboard shows and allows only what their role covers. The part that makes it safe is where the rules live: in the database and on the server, not just in which buttons are hidden.
+
+In short, a sound setup has four parts:
+
+| Part | What it means | What goes wrong without it |
+| --- | --- | --- |
+| Roles planned from tasks | Each role is a list of real jobs people do | Everyone ends up as "admin" |
+| Rules in the database | Each table checks the signed-in person's role | Hidden pages are still reachable by typing the address |
+| Invite-only accounts | Only the owner or a manager can add people | Anyone who finds the login page can sign up |
+| One-step removal | A leaver loses access everywhere at once | Old staff can still log in from their phone |
+
+## How do user roles work in a web app?
+
+Three things fit together: users, roles and permissions. A **permission** is one action ("edit products", "see customer phone numbers", "issue refunds"). A **role** is a named bundle of permissions. A **user** is a person with their own login, given one role.
+
+When someone signs in, the app knows who they are and looks up their role. Every screen, every button and every piece of data then checks that role. Change what the "Packer" role can do once, and every packer's access changes with it. Nobody has to remember to update each person.
+
+User roles in an admin panel usually fall into a familiar pattern:
+
+- **Owner:** everything, including staff accounts, prices and money.
+- **Manager:** day-to-day work, without adding staff or changing payment settings.
+- **Staff roles:** one narrow job each, such as packing orders or adding products.
+- **Read-only:** sees reports, changes nothing; useful for an accountant or a partner.
+
+That's the theory every RBAC explainer covers. What decides whether it protects anything is the next three sections.
+
+## How do I plan the roles for my business?
+
+Start from tasks, not job titles. Write down every job someone does in the dashboard, then mark who does it. This grid, a role matrix, is the most useful thing you can bring to your developer.
+
+| Task | Owner | Manager | Packer | Product helper |
+| --- | --- | --- | --- | --- |
+| See orders and change their status | ✓ | ✓ | ✓ | |
+| See customer phone and address | ✓ | ✓ | ✓ | |
+| Issue refunds | ✓ | ✓ | | |
+| Add and edit products and photos | ✓ | ✓ | | ✓ |
+| See cost prices and profit | ✓ | | | |
+| Change prices and discounts | ✓ | ✓ | | |
+| Add or remove staff | ✓ | | | |
+| Export customer lists | ✓ | | | |
+
+Three rules I use when filling it in:
+
+1. **Keep the roles few.** Three or four cover most small businesses. A new role for every person turns the matrix back into a list of exceptions.
+2. **Mark sensitive fields, not just pages.** A packer needs the delivery address but not the cost price on the same order. Permissions in the dashboard can hide single fields; say which ones.
+3. **Put money and people with the owner.** Refunds above a limit, payment settings, exports of customer lists and adding staff are where mistakes cost most.
+
+For a store, my guide to [ecommerce admin dashboard features](/blog/ecommerce-admin-dashboard-features) shows how the screens themselves map to these roles.
+
+## How do I stop staff seeing the wrong data?
+
+Make the database refuse, not the screen. Hiding the "Customers" link from a packer's menu stops them clicking it. It doesn't stop them typing the page address, or the browser asking the server for the customer list directly. If the server sends the data, it can be read.
+
+So the rule has to be checked in three places:
+
+- **The screen:** shows only what the role covers. This is for convenience, not safety.
+- **The server:** every action ("refund this order", "save this product") checks the role before it runs.
+- **The database:** every table has rules about which rows and which columns each role can read or change.
+
+The database part is the one that survives mistakes. On Supabase, the database I build dashboards on, this is called [row level security](https://supabase.com/docs/guides/database/postgres/row-level-security): each table starts locked, and each rule opens exactly one door, for one role. A new screen added next year can't leak data the rules don't allow. Supabase's guide to [custom claims and role-based access control](https://supabase.com/docs/guides/api/custom-claims-and-role-based-access-control-rbac) shows how the role travels with each signed-in person so the database can check it. My comparison of [Supabase and Firebase for a business app](/blog/supabase-vs-firebase-for-business-app) has a short policy example in plain words.
+
+For fields like cost price or a customer's phone number, I don't send them to roles that shouldn't see them at all. Leaving them out of the data, rather than hiding them on the page, means there's nothing to find in the browser's developer tools.
+
+## Who should be able to create accounts?
+
+Only the owner, or a manager the owner trusts. A business dashboard should never have a public sign-up form. If the login page also lets anyone register, a stranger can create an account, and the only thing between them and your data is whether every rule was written perfectly.
+
+What I set up instead:
+
+- **Public sign-up switched off** in the login settings.
+- **Invites only:** the owner adds a person by email and picks their role; the person sets their own password.
+- **New accounts start with no access** until a role is given, so a mistake fails closed.
+- **For an owner-only admin area**, I go a step further: the database itself blocks any new account that isn't the owner's email address, so even a misconfigured setting can't open the door.
+
+The same applies to role changes. Only the owner can make someone a manager. A manager who could promote themselves to owner isn't really a manager.
+
+## What happens when a staff member leaves?
+
+Their access should end in one step, on the day they leave. In a well-built dashboard, the owner opens the staff list, removes the person or switches their account off, and that's it: no shared password to change, no second system to remember.
+
+Two details to ask your developer about:
+
+- **Devices already signed in.** A phone that's still logged in holds a session. Ask how long a session lasts and how removal ends the ones already open, so "removed" means removed on every device.
+- **What stays behind.** The orders they packed and the notes they wrote should stay, with their name on them. Remove the login, never the history.
+
+This is also where an **activity log** pays for itself. A simple record of who changed what and when (a price, a refund, an order status) answers "who did this?" in seconds, and it's the first thing you'll want after any mistake.
+
+<FromMyWork title="Planning roles for a store with a pharmacy section">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/justpetssionate.webp"
+  alt="Just Petssionate pet supplies store home page with shop by pet categories and pharmacy"
+  width={1440}
+  height={1201}
+  caption="Just Petssionate: a pet supplies store where owners shop by pet, with a separate pet pharmacy section."
+/>
+
+[The Just Petssionate pet supplies store](/work/just-petssionate), built at Devrex Digital, lets owners shop by pet, with detailed categories for food, treats, toys and grooming, a pet pharmacy section, top sellers and nationwide shipping.
+
+A catalogue like this is where I'd fill in the role matrix carefully. Adding a new dog toy and adding an item to the pharmacy section are different jobs, even if both are "editing products": the pharmacy listings deserve a narrower group of people who may change them. Top sellers and shipping settings affect every order, so they sit with the owner or a manager. And the person packing nationwide orders needs addresses and phone numbers, but not the product costs behind each price. Those decisions are quick to make on paper and slow to change once staff are using the dashboard.
+</FromMyWork>
+
+## How do I test a role-based access control dashboard?
+
+Log in as each role and try to break it. Testing that a packer can pack orders isn't enough; the test that matters is that they can't do anything else.
+
+Before a dashboard with roles goes live, I run through this:
+
+- [ ] A test account exists for every role, plus one account with no role
+- [ ] Each role sees only its menu items and fields from the role matrix
+- [ ] Typing the address of a page outside the role shows "not allowed", not the page
+- [ ] Each role's actions outside its permissions are refused by the server, even when called directly
+- [ ] The account with no role sees nothing at all
+- [ ] Sensitive fields (cost price, customer phone, exports) are missing from the data, not just hidden
+- [ ] The public login page has no way to register a new account
+- [ ] Removing a staff member ends their access on a device that was already signed in
+- [ ] The activity log records price changes, refunds and role changes with the person's name
+- [ ] Only the owner can add staff or change anyone's role
+
+Run the list again whenever a new role or a new screen is added. Most access bugs arrive later, with a feature that was built in a hurry.
+
+<MyTake>
+I start every dashboard with three roles at most: Owner, Manager and one staff role, plus the database rules for all of them on day one. Businesses almost always want more roles once real people use the system, and adding a role to tables that already have rules is quick. Adding the first rules to a dashboard that went live without them is slow, risky and expensive. So I'd rather launch with fewer roles and solid rules than with many roles enforced only on screen.
+</MyTake>
+
+Roles are one of the features to settle before a build starts. My guide to a [custom web app for small business](/blog/custom-web-app-for-small-business) covers the rest of what goes into the first version, and if you're moving a team off shared spreadsheets, [replacing spreadsheets with a web app](/blog/replace-spreadsheets-with-a-web-app) is usually where roles first come up. If you'd like a dashboard built with roles planned and enforced this way, the [custom dashboard service](/services/dashboards) has the details and prices.

@@ -80,7 +80,7 @@ The admin row is the one founders find most surprising. For the first users, the
 <FromMyWork title="The floor I build into every first version">
 At Devrex Digital I design the Supabase layer for each client project (logins, the Postgres database, file storage and the access rules) and build the React and TypeScript screens on top. For a first version, that floor is not something I cut, because it's the part that's expensive to add later.
 
-Sign-in uses [Supabase Auth](https://supabase.com/docs/guides/auth) rather than a login system written from scratch, so the budget goes into your core workflow. Access rules live in the database itself, so one user can't read another user's data even if a screen has a bug.
+Sign-in uses [Supabase Auth](https://supabase.com/docs/guides/auth) rather than a login system written from scratch, so the budget goes into your core workflow. Access rules live in the database itself, so one user can't read another user's data even if a screen has a bug. If your app has staff with different jobs, my guide to [planning user roles and permissions for a dashboard](/blog/role-based-access-control-dashboard) shows how to map them before the build.
 
 I also reuse a shared component library across client projects, so forms, tables and filters start from tested parts. That reuse is a large part of why a first version can start at $2,500 instead of a five-figure agency quote.
 </FromMyWork>

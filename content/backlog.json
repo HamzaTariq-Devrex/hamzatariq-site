@@ -1189,8 +1189,9 @@
         "how do i stop staff seeing the wrong data?"
       ],
       "angle": "How the owner-only admin on this site is locked down (Auth, RLS, blocked sign-ups), as a pattern a business can ask for.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "role-based-access-control-dashboard",
+      "published": "2026-12-05"
     },
     {
       "keyword": "milestone payments for a freelance developer",
