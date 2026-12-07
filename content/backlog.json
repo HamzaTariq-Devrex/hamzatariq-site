@@ -1194,8 +1194,8 @@
       "published": "2026-12-05"
     },
     {
-      "keyword": "milestone payments for a freelance developer",
-      "title": "Milestone Payments for a Freelance Developer, Explained",
+      "keyword": "milestone payments for a developer",
+      "title": "Milestone Payments for a Developer, Explained",
       "cluster": "remote-developer",
       "pillar": "working-with-a-remote-web-developer",
       "role": "supporting",
@@ -1214,8 +1214,9 @@
         "what happens if the project stalls?"
       ],
       "angle": "Why I use 50% upfront and 50% on delivery, and when more milestones make sense.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "milestone-payments-for-a-freelance-developer",
+      "published": "2026-12-07"
     },
     {
       "keyword": "web development contract terms checklist",
