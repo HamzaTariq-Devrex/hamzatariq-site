@@ -1239,8 +1239,9 @@
         "who owns the code after a website is built?"
       ],
       "angle": "Clause-by-clause checklist using my real terms (50% upfront, 50% on delivery, 2 revision rounds, 30 days of free fixes) as a worked example, plus what to ask about code and account ownership.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "web-development-contract-terms-checklist",
+      "published": "2026-12-07"
     },
     {
       "keyword": "client side rendering vs server side rendering seo",
