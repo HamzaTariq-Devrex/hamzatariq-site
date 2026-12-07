@@ -1265,6 +1265,7 @@
         "which rendering is best for seo?"
       ],
       "angle": "A plain-English decision table per page type (marketing, blog, dashboard) instead of an engineering explainer, with the choices I made on this site.",
+      "blockedBy": "TODO(owner): near-duplicate of /blog/react-vs-nextjs-for-seo (same question, its secondary keyword, FAQ and per-site table); drop the topic or decide a different angle (OWNER_TODO.md)",
       "status": "queued",
       "publishedSlug": null
     },
