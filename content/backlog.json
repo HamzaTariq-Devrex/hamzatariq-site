@@ -1290,8 +1290,9 @@
         "what should a chatbot never do?"
       ],
       "angle": "Each mistake paired with the rule I built into my own bot to avoid it (off-topic refusal, offline fallback, no guessing on prices).",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "website-chatbot-mistakes",
+      "published": "2026-12-07"
     },
     {
       "keyword": "slow ecommerce website fix",
