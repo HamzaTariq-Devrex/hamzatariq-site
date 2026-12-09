@@ -1366,7 +1366,8 @@
       ],
       "angle": "A copyable handover task list: accounts, code, domain, env keys and docs, from how I hand over projects.",
       "status": "queued",
-      "publishedSlug": null
+      "publishedSlug": null,
+      "blockedBy": "TODO(owner): the topic is about ownership transfer and \"what you should receive\", but code and account handover is not offered and must not be stated or promised; decide the angle or drop it (OWNER_TODO.md)"
     },
     {
       "keyword": "how to review a next.js developer portfolio",
