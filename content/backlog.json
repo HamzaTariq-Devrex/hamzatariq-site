@@ -1391,7 +1391,8 @@
       ],
       "angle": "Step-by-step checks with free tools (view-source, Lighthouse, my free SEO audit) applied live to a real portfolio: mine.",
       "status": "queued",
-      "publishedSlug": null
+      "publishedSlug": null,
+      "blockedBy": "TODO(owner): same question as the pillar H2 \"How do you check a portfolio in ten minutes?\" in /blog/hire-nextjs-developer (cannibalisation), and the angle reviews the own site; drop it or give it a different question (OWNER_TODO.md)"
     },
     {
       "keyword": "seo audit for react website",
