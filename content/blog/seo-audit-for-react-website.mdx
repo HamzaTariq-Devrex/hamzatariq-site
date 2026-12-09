@@ -1,0 +1,108 @@
+---
+title: "SEO Audit for a React Website: What It Checks and Costs"
+seoTitle: "SEO Audit for a React Website: Checks and Cost"
+description: "An SEO audit for a React website: what my free tool checks on one page, what the $150 paid audit adds in 2–3 days, and what the fixes after it really cost."
+keyword: "seo audit for react website"
+category: react-nextjs-seo
+cluster: react-seo
+role: supporting
+intent: buy
+funnel: decision
+secondary: ["react seo audit", "technical seo audit cost", "seo audit checklist", "javascript seo audit"]
+trust: "I built the free SEO audit tool on my site, which checks a page's HTML the way Google first receives it and runs Google's mobile speed test, and I fix React and Next.js sites that don't rank."
+tags: [seo audit, react, next.js, technical seo, pricing]
+published: 2026-12-09
+faq:
+  - q: "How long does an SEO audit take?"
+    a: "My free tool checks one page while you wait. The paid SEO audit, with a report and a prioritized fix list, usually takes 2–3 days."
+  - q: "Can I use the audit with another developer?"
+    a: "Yes. The report and fix list are written so any developer can work from them. You don't have to hire me for the fixes."
+  - q: "Is the free SEO audit tool really free?"
+    a: "Yes. Enter a URL and the results appear on the page. Leaving your email is optional, only if you want the full report sent to you."
+  - q: "Will an SEO audit improve my rankings by itself?"
+    a: "No. The audit finds what's wrong and puts it in order; rankings only move once the fixes are live and Google has recrawled the pages. Nobody can honestly promise a ranking or a date."
+  - q: "What if my site is built with Vite or Create React App?"
+    a: "Then the audit usually starts with rendering, because those sites send Google an almost empty HTML file. Sometimes it can be fixed where it is; often a move to Next.js is the cleanest fix, from $800 with your design kept."
+---
+
+An **SEO audit for a React website** checks whether Google can actually read your pages, not only whether they have titles and keywords. With me it costs **$150** and takes **2–3 days**: you get a report on how Google sees your site and a prioritized fix list you can use with any developer. Before paying anyone, run your main pages through my free SEO audit tool. It checks a single page automatically while you wait, and tells you whether you need the paid audit at all.
+
+The short version of what each one gives you:
+
+| | Free SEO audit tool | Paid SEO audit |
+| --- | --- | --- |
+| Price | Free | $150 |
+| Time | While you wait | 2–3 days |
+| Covers | The one page you enter, plus robots.txt and the sitemap | The whole site |
+| Output | A score and pass/fail checks, emailed if you ask | A report and a prioritized fix list |
+| Best for | Finding out if there's a problem | Knowing what to fix first, and how |
+
+## What does an SEO audit for a React website include?
+
+Four things, in this order: can Google reach the page, can it read the content, does each page describe itself properly, and does it load well on a phone. On a React site the second one decides most cases, so a React SEO audit spends more time there than a general one.
+
+A useful seo audit checklist for a React or Next.js site:
+
+- **Crawling:** HTTPS, the page answers with a normal "OK" status instead of an error, nothing blocks indexing, robots.txt allows Google in, and an XML sitemap lists the real pages.
+- **Rendering:** the text, headings and links are in the HTML the server sends, not added later by JavaScript.
+- **Content structure:** one clear H1, a sensible heading order, alt text on images, the page language declared.
+- **Metadata:** a unique title and meta description per page, a canonical URL, a mobile viewport.
+- **Sharing and structured data:** Open Graph tags so links show a preview, and JSON-LD that tells Google what the page is.
+- **Speed:** Google's mobile PageSpeed test, read with the page's purpose in mind.
+
+Those are exactly the groups my free tool runs on a page. What a tool can't do is judge them across a whole site: whether twenty product pages share one title, whether old URLs redirect properly, which problem is costing you the most. That's the part that needs a person.
+
+## How do I check if Google can see my React content?
+
+Open the page, right-click and choose "View page source". Search the source for a sentence you can see on the screen. If it's there, the content is in the HTML. If the source is a near-empty file with a `<div id="root">` and a few script tags, the page is rendered in the browser, and Google has to run your JavaScript before it sees anything.
+
+Google can render JavaScript, but as its guide to [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) explains, rendering is a separate step that happens after crawling. In practice, sites built that way often get fewer pages indexed and every page sharing one title. This is the single most important line of any javascript seo audit, and it's the check my free tool calls "Content in the HTML (server rendering)".
+
+If that check fails, the other fixes matter less until it's solved. My post on [Create React App SEO problems](/blog/create-react-app-seo-problems) shows what that looks like in practice, and [React vs Next.js for SEO](/blog/react-vs-nextjs-for-seo) explains what each approach sends to Google.
+
+## Is a free SEO audit tool enough for a React site?
+
+For finding out whether you have a problem, often yes. For knowing what to do about it, usually not.
+
+Run my [free SEO audit tool](/tools/free-seo-audit) on your home page, one service or product page and one blog post. Then read the results like this:
+
+- [ ] **"Content in the HTML" fails:** this is the root cause. Book an audit or go straight to a fix.
+- [ ] **Title, description or canonical fails on one page:** likely the same on every page. Check two more pages.
+- [ ] **Page allows indexing fails:** a "noindex" setting is hiding the page from Google. Often left over from a staging site, and quick to fix.
+- [ ] **XML sitemap or robots.txt fails:** Google has a harder time finding your pages. Small fix, real effect.
+- [ ] **Everything passes but you still don't rank:** the problem is probably content or competition, not technical. A technical audit won't find much.
+
+That last case is worth knowing before you pay for anything. A technical audit fixes what stops Google reading and understanding your pages. It doesn't write the content that ranks.
+
+<FromMyWork title="What my free audit tool checks, and why it stops at one page">
+I built the free audit tool to answer one question quickly: is something technical stopping Google from reading this page? It fetches the page's raw HTML, the file Google first receives, before any JavaScript runs. Then it checks crawling (HTTPS, status, indexing, robots.txt, sitemap), content (server rendering, H1, headings, alt text, language), metadata (title, description, canonical, viewport), sharing (Open Graph, JSON-LD) and runs Google's mobile PageSpeed test.
+
+It deliberately checks one page per run. A site-wide crawl takes longer and needs judgement to read: twenty product pages with the same title is one fix, not twenty problems. That judgement, and putting the fixes in the order that pays back first, is what the paid audit is for. If you want the results kept, the tool can email you the full report.
+</FromMyWork>
+
+## How much does an SEO audit cost?
+
+My SEO audit costs **$150**, usually takes **2–3 days**, and gives you a report on how Google sees your site plus a prioritized fix list. It's a fixed price, not hourly.
+
+Elsewhere, technical seo audit cost varies with the size of the site and how much is in scope: some audits include keyword research, competitor and link reviews, others only the technical side. When you compare quotes, ask two things. Does it look at how the site is rendered, which is the part that matters for React? And does it end in a fix list in priority order, or only a list of problems?
+
+## What happens after the audit?
+
+You fix things, with me or with any developer. The fix list says what to do first.
+
+Read it top to bottom and don't skip ahead to the easy items. A missing alt text is quick to fix and feels like progress, but if the content isn't in the HTML, Google still can't read the page around it. Each item should say what's wrong, which pages it affects and what the fix is, in words you could forward to a developer. If something on the list doesn't make sense to you, ask before anyone starts: a fix you don't understand is hard to check once it's done.
+
+Then measure. After the fixes go live, run the same pages through the free tool again, and give Google time to recrawl them before judging the result. For React and Next.js sites, the work usually falls into one of these:
+
+| Fix | Price with me | When it fits |
+| --- | --- | --- |
+| SEO audit | $150 | First step: a report and prioritized fix list |
+| Technical SEO setup for React / Next.js | $500 | The site renders on the server, but titles, sitemap, structured data and similar are missing or wrong |
+| React (Vite/CRA) to Next.js migration for SEO | $800 | The content isn't in the HTML; the design is kept |
+| Monthly SEO + content | $400/month | The technical side is sound and you need content that ranks |
+
+All are quoted after a free call. The [React and Next.js SEO service](/services/react-nextjs-seo) has the details, my [React SEO guide](/blog/react-seo-guide) covers how the whole topic fits together, and the [Next.js SEO checklist](/blog/nextjs-seo-checklist) lists what every page needs once the site renders on the server. For the basics Google expects from any site, its own [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) is worth an hour.
+
+<MyTake>
+I tell site owners to run the free tool before they spend anything, including on my audit. If "Content in the HTML" fails, you already know the main problem, and the conversation can go straight to how to fix it. If everything passes, a technical audit probably isn't where your money should go. Pay for the audit when the tool shows several problems and you need them in order, or when you want a report you can hand to your own developer.
+</MyTake>

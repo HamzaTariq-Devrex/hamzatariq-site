@@ -1416,8 +1416,9 @@
         "how much does an seo audit cost?"
       ],
       "angle": "Shows what my free audit tool checks automatically versus what the paid audit adds, with the real price and delivery time.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "seo-audit-for-react-website",
+      "published": "2026-12-09"
     },
     {
       "keyword": "gemini api free tier limits for a chatbot",
