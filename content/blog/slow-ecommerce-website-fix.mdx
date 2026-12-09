@@ -1,0 +1,150 @@
+---
+title: "Slow Ecommerce Website? Fix These First"
+description: "A slow ecommerce website fix in the right order: measure a product page on a phone, shrink the main photo, cut apps and scripts, then decide if a rebuild pays."
+keyword: "slow ecommerce website fix"
+category: nextjs-websites
+cluster: ecommerce
+role: supporting
+intent: fix
+funnel: consideration
+secondary: ["speed up online store", "ecommerce core web vitals", "product image optimization"]
+trust: "I've built custom Next.js ecommerce stores with admin dashboards for fashion, beauty and homeware brands at Devrex Digital, and I built the free SEO audit tool that runs Google's mobile speed test on any store."
+tags: [ecommerce, page speed, core web vitals, images, online store]
+published: 2026-12-09
+howto:
+  name: "Fix a slow ecommerce website"
+  steps:
+    - name: "Measure three pages on mobile"
+      text: "Run a product page, a category page and the home page through a mobile speed test and note the slowest one and its largest element."
+    - name: "Fix the main photo or banner"
+      text: "Resize the largest image above the fold to the size it is shown at, serve it as WebP or AVIF and make sure it loads first, not lazily."
+    - name: "Fix the rest of the product images"
+      text: "Resize and compress every product and category image, and lazy-load the ones below the first screen."
+    - name: "Remove apps and outside scripts you don't need"
+      text: "List every app, chat widget, tracking tag and font, remove the ones that don't earn money, and load the rest after the page."
+    - name: "Measure again and decide"
+      text: "Test the same three pages again. If the slowest page is still slow, the theme or platform is the cause and a rebuild may cost less than more patches."
+faq:
+  - q: "How do I check if my online store is slow?"
+    a: "Run a product page, a category page and the home page through my free SEO audit tool or Google's PageSpeed Insights, on the mobile test. Test on a real phone over mobile data too, because that's how most shoppers see the store."
+  - q: "Will a faster hosting plan fix a slow store?"
+    a: "Only if the server is the slow part, which you can see when the page takes a long time before anything appears. On hosted platforms the server is usually fine, and the weight is in images, apps and scripts."
+  - q: "Should product images be lazy-loaded?"
+    a: "Images below the first screen, yes. The main product photo or the top banner, no: it's usually the largest element, so it should load first."
+  - q: "Can you speed up my Shopify store?"
+    a: "No. I don't do Shopify work. I build custom Next.js stores; an ecommerce store with an admin dashboard starts at $1,000 and takes 2–3 weeks."
+  - q: "How much does it cost to rebuild a slow store?"
+    a: "With me, an ecommerce store with an admin dashboard starts at $1,000 and a full ecommerce app with user logins, accounts and orders starts at $2,000. Every project is quoted after a free call."
+---
+
+The **slow ecommerce website fix** that works is done in a set order: measure a product page, a category page and the home page on a phone, fix the biggest image above the fold, then shrink the rest of the product photos, then remove the apps and outside scripts that don't earn money. Only after that, look at the theme, hosting or platform. Most stores get faster from the first three steps alone.
+
+The order, with what each step fixes:
+
+1. **Measure on mobile:** find the slowest page and the element that holds it up.
+2. **Main photo or banner:** the largest image on the first screen decides how fast the page feels.
+3. **Product images:** category pages load many photos at once.
+4. **Apps and scripts:** chat widgets, popups, reviews apps and tracking tags all run before shoppers can tap.
+5. **Measure again:** if the slowest page is still slow, the theme or platform is the cause.
+
+## Slow ecommerce website fix: what should I fix first?
+
+Fix what the shopper sees first. A store page feels slow when the top of it is empty or jumping around, not when a footer script loads late. So the first fix is the largest thing on the first screen of a phone: usually the hero banner on the home page and the main photo on a product page.
+
+Here's the order I'd follow on any store, with the reason for each step:
+
+1. **Measure three pages on mobile.** A product page, a category page and the home page. Write down the slowest one and its largest element; the speed report names it.
+2. **Fix the main photo or banner.** Resize it to the size it's actually shown at, serve it as WebP or AVIF (smaller image formats every current browser supports) and make sure it isn't lazy-loaded. A lazy-loaded hero waits for everything else first.
+3. **Fix the rest of the product images.** Same resizing and format, and lazy-load everything below the first screen.
+4. **Cut apps and outside scripts.** Each one adds code the phone has to download and run. Removing an app doesn't always remove its code, so check the page source after.
+5. **Measure again.** Same three pages, same test. Compare the numbers, not the feeling.
+
+What I'd leave alone at the start: server settings, caching plugins and "minify everything" tools. On a hosted platform those are usually handled for you, and on any store they matter less than a hero photo that's far bigger than it needs to be.
+
+## Why is my online store slow?
+
+Almost always for one of five reasons, and you can usually see which one in a single speed report:
+
+- **Heavy images.** Product photos uploaded straight from a camera or a photographer's folder, shown at a fraction of their size. The page downloads the full file anyway.
+- **Too many apps and scripts.** Reviews, upsells, popups, chat, currency switchers, two or three tracking tags. Each one is small; together they keep the phone busy while the shopper waits.
+- **A heavy theme.** Themes and page builders ship sliders, animations and sections for every possible store, and your pages carry that code even if you use a little of it.
+- **Long category pages.** A collection that loads every product at once, instead of a page at a time, grows slower with every product you add.
+- **A slow server.** The page takes a long time before anything appears at all. This is the least common cause on hosted platforms, and the one most "speed up" articles start with, because hosting is what they sell.
+
+The pattern across stores is the same: speed problems build up slowly. Each app or banner was a fine idea on its own day. Nobody removes the old ones.
+
+## How do I find what's slowing my store down?
+
+Run a speed test on the pages that sell, on mobile. My [free SEO audit tool](/tools/free-seo-audit) runs Google's mobile PageSpeed test as part of the audit, alongside checks like image alt text and whether the content is in the HTML. Google's own PageSpeed Insights gives the same speed test on its own.
+
+Three things make the test useful instead of confusing:
+
+- **Test a product page and a category page, not only the home page.** Shoppers arrive from Google and Instagram on product pages. Category pages carry the most images.
+- **Read the "largest contentful paint" element.** That's the biggest thing on the first screen, and Google's guide to [Largest Contentful Paint](https://web.dev/articles/lcp) explains why it's the main measure of load speed. On a store it's almost always a photo or banner, which tells you exactly what to fix first.
+- **Know which numbers you're looking at.** The score at the top is a lab test: one simulated phone, one run. Further down, PageSpeed Insights may show real-visitor data from Chrome users, when your store has enough traffic. Real-visitor data is what Google uses; the lab test is what helps you find the cause.
+
+Then check by hand on a real phone over mobile data. Open the store from an Instagram link, tap a category, filter it, open a product and add it to the cart. Anything that feels stuck there is worth more than a point on the score.
+
+<FromMyWork title="The campaign banner decides how fast the page feels">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/exfolella.webp"
+  alt="Exfolella body care store home page with a full-width campaign banner above the body scrub and bundle collections"
+  width={1440}
+  height={1426}
+  caption="Exfolella: a body-care store for scrubs and bundles, with bold campaign banners and collections that are easy to shop on mobile."
+/>
+
+[The Exfolella body-care store](/work/exfolella), built at Devrex Digital, opens with bold campaign banners across the full width of the screen, then its body scrub and bundle collections. On a store like this the banner is the largest element of the first screen, so it is what the speed test waits for.
+
+That changes how the banner is built. It's the one image on the page that should never be lazy-loaded, it needs a phone-sized version so a phone doesn't download the desktop file, and when a new campaign goes up, the new banner has to follow the same rules. A common way a fast home page turns slow is a hero swapped for a new campaign and uploaded at full size. The code stays fine; the new image isn't.
+</FromMyWork>
+
+## Product image optimization: the biggest quick win
+
+Product image optimization means each photo is sent at the size it's shown, in a small modern format, and only when the shopper is about to see it. On most stores this is the biggest single gain, because category pages show many photos at once.
+
+What it looks like in practice:
+
+- **Resize before or during upload.** A product card on a phone is small. The file behind it should be too. The zoom view can load the large version only when someone taps.
+- **Use WebP or AVIF.** Same photo, smaller file. Most platforms and image services convert automatically if you switch it on.
+- **Set the width and height.** Without them, the page jumps when each image arrives, and shoppers tap the wrong thing.
+- **Lazy-load below the first screen only.** The main photo loads first; the rest wait until the shopper scrolls near them.
+
+In the custom Next.js stores I build, the [Next.js image component](https://nextjs.org/docs/app/getting-started/images) does most of this on every image: it serves a resized, modern-format file per screen size and reserves the space so nothing jumps. Store owners upload one photo in the admin dashboard and don't have to think about sizes.
+
+## Ecommerce Core Web Vitals: what each one means for a store
+
+Core Web Vitals are Google's three measures of how a page feels to a real visitor: how fast it loads, how quickly it responds to taps, and how stable it stays. Google's guide to [Core Web Vitals](https://web.dev/articles/vitals) defines each one and the thresholds. For ecommerce core web vitals, each measure usually points at one part of the store:
+
+| Measure | What it means | Usual cause on a store | First fix |
+| --- | --- | --- | --- |
+| Largest Contentful Paint (LCP) | How fast the main content appears | Hero banner or main product photo that's too large or lazy-loaded | Resize it, modern format, load it first |
+| Interaction to Next Paint (INP) | How fast the page reacts to a tap | Apps and scripts busy when someone taps a filter, size or "add to cart" | Remove unused apps, load the rest later |
+| Cumulative Layout Shift (CLS) | How much the page jumps while loading | Sale bars, cookie banners and images without a set size pushing content down | Reserve space for banners and images |
+
+If you only fix one, fix the first. A shopper who sees the product quickly forgives a lot.
+
+## Does site speed affect sales?
+
+Yes, though nobody can tell you by how much for your store without testing it. What's certain: a shopper on a phone who waits on a blank screen often goes back to Instagram or Google and taps the next result, and a page that jumps makes people tap the wrong size or the wrong product. Both cost orders you never see in your dashboard, because those visitors never reach the cart.
+
+Speed also feeds search. Core Web Vitals are part of how Google judges page experience, so a slow product page competes with one hand tied. It isn't the biggest ranking factor; a fast page with thin product text still won't rank. My guide to [Next.js ecommerce SEO for product pages](/blog/nextjs-ecommerce-seo) covers the content side.
+
+The honest way to answer this for your own store: note your conversion rate, speed up online store pages with the steps above, and compare the weeks after with the weeks before. Change one thing at a time, so you know what worked.
+
+## When should I rebuild a slow store instead of fixing it?
+
+When the slowest page is still slow after the images and apps are sorted. At that point the weight is in the theme or platform itself, and every extra patch costs money without fixing the cause.
+
+Signs you've reached that point:
+
+- The speed report keeps pointing at code from the theme, not at your images or apps.
+- You need an app for each basic feature, and each one adds more scripts.
+- Category pages slow down every time the catalogue grows.
+- Your developer can't remove old code because the theme or app owns it.
+
+A custom store removes the extra weight at the source: pages are pre-rendered, images are handled by the framework, and only the features you use are in the code. With me, an ecommerce store with an admin dashboard starts at **$1,000** and takes **2–3 weeks**; a full ecommerce app with user logins, accounts and orders starts at **$2,000**. The [Next.js website service](/services/nextjs-websites) has the packages, and my [custom ecommerce website guide](/blog/custom-ecommerce-website-guide) covers features, cost and timeline in full. If you do rebuild, run the [ecommerce website launch checklist](/blog/ecommerce-website-launch-checklist) before taking real orders, including the speed test on real phones.
+
+<MyTake>
+I tell store owners to spend a week on the cheap fixes before paying anyone for speed work. Resize the hero, compress the product photos, delete the apps you forgot you installed, and test again. If the store is fast after that, you've saved the money. If it's still slow, you now know the problem is the platform, and you can compare a rebuild against more patches with real numbers instead of a guess.
+</MyTake>

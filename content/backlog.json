@@ -1315,8 +1315,9 @@
         "does site speed affect sales?"
       ],
       "angle": "Starts with the free audit tool on the owner's own store, then the fixes in order of impact.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "slow-ecommerce-website-fix",
+      "published": "2026-12-09"
     },
     {
       "keyword": "build admin panel for next.js app",
