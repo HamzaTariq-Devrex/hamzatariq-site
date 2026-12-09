@@ -130,7 +130,7 @@ using (
 );
 ```
 
-In plain words: the first line locks the table. Each policy then opens one door. `auth.uid()` is the ID of the person who is signed in, so the staff rule compares each order's `assigned_to` with that person, and the admin rule looks up their role. Anyone not covered gets nothing, which is the safe default. The [Supabase guide to row level security](https://supabase.com/docs/guides/database/postgres/row-level-security) has the full syntax.
+In plain words: the first line locks the table. Each policy then opens one door. `auth.uid()` is the ID of the person who is signed in, so the staff rule compares each order's `assigned_to` with that person, and the admin rule looks up their role. Anyone not covered gets nothing, which is the safe default. The [Supabase guide to row level security](https://supabase.com/docs/guides/database/postgres/row-level-security) has the full syntax, and my walkthrough of [building an admin panel for a Next.js app on Supabase](/blog/build-admin-panel-for-nextjs-app) shows these rules working together with the app's own checks.
 
 Firebase does the same job with Security Rules, written in their own language and kept apart from the data. They work, but they're a second system to keep in step with the app. In both, the real risk is the same: rules left off or written too loosely. That's why the checklist below starts there.
 

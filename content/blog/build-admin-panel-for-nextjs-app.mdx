@@ -1,0 +1,244 @@
+---
+title: "Build an Admin Panel for a Next.js App: Steps and Code"
+seoTitle: "Build an Admin Panel for a Next.js App: Steps"
+description: "How to build an admin panel for a Next.js app: the screens it needs, four layers of protection with working code, build vs buy, and real prices from $1,200."
+keyword: "build admin panel for next.js app"
+category: dashboards
+cluster: dashboards
+role: supporting
+intent: learn
+funnel: consideration
+secondary: ["next.js admin dashboard", "admin panel next.js supabase", "next.js crud dashboard"]
+trust: "At Devrex Digital I design the Supabase layer for each project (auth, Postgres schema, storage and access rules) and build React and TypeScript admin dashboards on top for order and product management."
+tags: [next.js, admin panel, dashboards, supabase, security]
+published: 2026-12-09
+howto:
+  name: "Build an admin panel for a Next.js app"
+  steps:
+    - name: "Write down the jobs"
+      text: "List who logs in and what each person does on a normal day; that list becomes the screens."
+    - name: "Design the tables and access rules"
+      text: "Create orders, products and customers as linked tables, with row level security on every table before any screen exists."
+    - name: "Add login and the protection layers"
+      text: "Email and password only, no public sign-up, with checks in middleware, every page and every server action."
+    - name: "Build one list and its detail panel"
+      text: "Usually orders: paging, search, filters, status buttons and export, finished end to end."
+    - name: "Repeat for the other records"
+      text: "Reuse the first list's parts for products, customers and any other records."
+    - name: "Test with each real user"
+      text: "Log in as each person, do their daily jobs, then try to open something they shouldn't see."
+faq:
+  - q: "Can I use the Supabase dashboard as my admin panel?"
+    a: "For yourself, early on, yes: its table editor lets you view and edit rows. It isn't made for staff, though. Anyone you give access can change any table, and there are no screens shaped around your orders or products."
+  - q: "Do I need a separate app for the admin panel?"
+    a: "Usually not. A route group like /admin inside the same Next.js app shares the database code and types, and deploys with the rest. A separate app makes sense when the admin side is large or a different team owns it."
+  - q: "Is middleware enough to protect /admin in Next.js?"
+    a: "No. Middleware is a good first gate, but every page's data call and every server action needs its own check, and the database should refuse rows the user isn't allowed to see."
+  - q: "How long does it take to build an admin panel?"
+    a: "With me, a custom dashboard takes 2–4 weeks and a custom web app 4–8 weeks, depending on the screens, user roles and features you need."
+  - q: "How much does a custom admin panel cost?"
+    a: "A custom dashboard starts from $1,200 and a custom web app from $2,500. Every project is quoted after a free call, and the final price depends on features."
+---
+
+To **build an admin panel for a Next.js app**, you add a protected `/admin` section to the same app: a login page, list screens with search and filters, a detail panel to view and edit one record, status changes and an export. The hard part isn't the screens. It's making sure only the right people can read and change the data, which takes four checks: middleware, every page's data call, every server action, and rules in the database itself.
+
+What a working admin panel is made of:
+
+| Part | What it does | Where it lives |
+| --- | --- | --- |
+| Login | Email and password for you and your staff, no public sign-up | `/admin/login` |
+| List screens | Orders, products or customers with search, filters and pages | `/admin/orders`, `/admin/products` |
+| Detail panel | One record: view, edit, change status, add a note | Side panel or `/admin/orders/[id]` |
+| Actions | Save, change status, export to CSV | Server actions |
+| Protection | Who may see and change what | Middleware, server code, database rules |
+
+## What does a Next.js admin dashboard need?
+
+Fewer screens than a template suggests, and different ones. Templates open with charts. A business opens its admin to do a job: find today's new orders, mark one as shipped, fix a price, answer a customer. So the screens follow the jobs.
+
+For most stores and service businesses, that means:
+
+- **A list per kind of record.** Orders, products, customers, enquiries. Each list loads a page of rows at a time, with search and two or three filters that match real questions ("unpaid", "this week", "out of stock").
+- **A detail panel.** Click a row, see everything about it on one screen, and change what staff are allowed to change.
+- **Status changes, not free editing.** An order moves from new to confirmed to shipped. Buttons for each step are safer than an editable text field.
+- **Export.** A CSV of the current filtered list, because someone will always need it in a spreadsheet.
+- **A small overview.** Two or three numbers the owner checks daily. Add charts after people ask for them.
+
+A Next.js CRUD dashboard (create, read, update, delete) is the technical name for most of this. The business name is simpler: the place your team does its daily work.
+
+## How do I protect an admin route in Next.js?
+
+With four layers, because each one covers a gap the others leave. Next.js's own [authentication guide](https://nextjs.org/docs/app/guides/authentication) recommends checking access close to the data, not only at the route.
+
+1. **Middleware** sends anyone without a session to the login page. It's fast, but it's only a first gate.
+2. **Every page checks again** when it loads its data. Layouts in the App Router don't re-run on every navigation, so a check in the layout alone can be skipped.
+3. **Every server action checks again.** A server action is a public endpoint: anyone can call it directly, whatever the page shows.
+4. **The database refuses** rows the user isn't allowed to see or change. If a check is forgotten in code, the data is still safe.
+
+Here's what those layers look like in an admin panel in Next.js with Supabase. First, one helper that every admin page and action calls:
+
+```ts
+// src/lib/admin.ts
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { createServerClient } from "@supabase/ssr";
+
+export async function supabaseServer() {
+  const store = await cookies();
+  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookies: {
+      getAll: () => store.getAll(),
+      setAll: (list) => {
+        try {
+          list.forEach(({ name, value, options }) => store.set(name, value, options));
+        } catch {
+          // Called from a server component: middleware refreshes the session instead.
+        }
+      },
+    },
+  });
+}
+
+/** Call at the top of every admin page and server action. */
+export async function requireAdmin() {
+  const supabase = await supabaseServer();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user || user.app_metadata?.role !== "admin") redirect("/admin/login");
+  return supabase;
+}
+```
+
+The role sits in `app_metadata`, which only the server can set. `user_metadata` can be changed by the user, so never put a role there.
+
+Middleware refreshes the session and turns away visitors with no session at all:
+
+```ts
+// src/middleware.ts
+import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+
+export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname === "/admin/login") return NextResponse.next();
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (list) => {
+        list.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.redirect(new URL("/admin/login", request.url));
+  return response;
+}
+
+export const config = { matcher: ["/admin/:path*"] };
+```
+
+Each page and action then checks for itself:
+
+```tsx
+// src/app/admin/orders/page.tsx
+import { requireAdmin } from "@/lib/admin";
+import { OrdersTable } from "./OrdersTable";
+
+export default async function OrdersPage() {
+  const supabase = await requireAdmin();
+  const { data: orders } = await supabase
+    .from("orders")
+    .select("id, customer_name, total, status, created_at")
+    .order("created_at", { ascending: false })
+    .range(0, 49);
+  return <OrdersTable orders={orders ?? []} />;
+}
+```
+
+```ts
+// src/app/admin/orders/actions.ts
+"use server";
+import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/admin";
+
+const STATUSES = ["new", "confirmed", "shipped", "cancelled"] as const;
+
+export async function setOrderStatus(id: string, status: (typeof STATUSES)[number]) {
+  if (!STATUSES.includes(status)) throw new Error("Unknown status");
+  const supabase = await requireAdmin();
+  const { error } = await supabase.from("orders").update({ status }).eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/orders");
+}
+```
+
+And the last layer lives in the database. With [Supabase row level security](https://supabase.com/docs/guides/database/postgres/row-level-security), Postgres itself checks every read and write:
+
+```sql
+alter table orders enable row level security;
+
+create policy "Admins manage orders" on orders
+  for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+```
+
+With this in place, a staff login that somehow reaches the wrong screen still gets no rows back. When different staff need different access, a packer versus a manager, the same pattern grows into roles; my guide to [role-based access control in a dashboard](/blog/role-based-access-control-dashboard) covers how to plan and test them.
+
+## How do I build an admin panel for a Next.js app, step by step?
+
+In the order that keeps each step testable:
+
+1. **Write down the jobs.** Who logs in, and what does each person do on a normal day? That list becomes the screens.
+2. **Design the tables and access rules first.** Orders, products and customers as linked tables, with row level security on every one before any screen exists.
+3. **Add login and the protection layers.** Email and password only, no public sign-up, and a test that a logged-out visitor gets nothing.
+4. **Build one list and its detail panel end to end.** Usually orders. Paging, search, filters, status buttons, export.
+5. **Repeat for the other records.** The second and third lists go much faster because they reuse the first one's parts.
+6. **Test with each real user.** Log in as each person and do their actual daily jobs. Then try to open something they shouldn't see.
+
+At Devrex Digital I reuse a component library shared across client projects, so the tables, filters and panels start from tested parts and the time goes into the rules that are specific to the business.
+
+<FromMyWork title="The admin screens a made-to-order store needs">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/themarkbystrokes.webp"
+  alt="The Mark by Strokes ceramics store home page with hand-painted mugs and collection cards for mugs, tumblers, bowls and bundle deals"
+  width={1440}
+  height={1173}
+  caption="The Mark by Strokes: an online store for hand-painted ceramics, with bundle deals and custom orders."
+/>
+
+[The Mark by Strokes hand-painted ceramics store](/work/the-mark-by-strokes), built at Devrex Digital, sells mugs, tumblers, bowls and espresso cups by type, with bundle deals, custom orders and featured collections.
+
+That feature list maps almost one to one onto admin screens. Products need a list grouped by type, because that's how the shop is browsed. Bundle deals are their own records that point at products, so a price change on one mug doesn't silently break a bundle. Custom orders are the interesting one: they aren't a cart checkout, they're a request that someone has to read, quote and confirm, so they get their own list with statuses instead of being squeezed into the normal orders screen. Planning those screens from the store's real features, rather than from a template's sample pages, is most of the design work.
+</FromMyWork>
+
+## Should I build or buy an admin panel?
+
+Buy, or use what you have, while the admin is just you looking at data. Build when staff do daily work in it, or when your process doesn't fit a generic tool.
+
+| Option | Good for | Watch out for |
+| --- | --- | --- |
+| Supabase's own table editor | The founder alone, early days | Full access to every table; no screens for your workflow |
+| Hosted admin builders | Internal tools over an existing database | Monthly fees per plan; your rules live in another product |
+| Admin templates and starters | A developer who wants a head start on layout | Sample screens to remove; security is still yours to build |
+| Custom Next.js admin dashboard | Staff who use it daily; your own statuses and rules | Upfront cost: from $1,200 for a custom dashboard (2–4 weeks) or $2,500 for a custom web app (4–8 weeks) |
+
+The longer comparison, including when off-the-shelf software is simply the better buy, is in my post on [custom dashboard vs off-the-shelf software](/blog/custom-dashboard-vs-off-the-shelf-software).
+
+## How long does an admin panel take and what does it cost?
+
+With me, a custom dashboard starts from **$1,200** and usually takes **2–4 weeks**; a custom web app starts from **$2,500** and takes **4–8 weeks**. Every project is quoted after a free call, and the final price depends on the screens, user roles and features.
+
+What moves the price within that range:
+
+- **Number of record types.** Orders alone is small. Orders, products, customers, bundles and custom requests is more.
+- **Roles.** One admin login is simple. Packers, managers and an owner who each see different things take planning and testing.
+- **Imports.** Bringing in data that lives in spreadsheets today is its own small job.
+- **Integrations.** Payment providers, couriers or email that the admin has to talk to.
+
+For a first version with only the essentials, my breakdown of [MVP web app development cost](/blog/mvp-web-app-development-cost) shows what to cut. And if the admin panel is part of a bigger plan, the [guide to a custom web app for a small business](/blog/custom-web-app-for-small-business) covers when building one is worth it at all. The [dashboard service page](/services/dashboards) lists what's included.
+
+<MyTake>
+I tell founders to skip the charts in version one. A team's day is spent in the orders list and the detail panel, not on an analytics page. Build those two well, with the four protection layers, and add the overview once you know which numbers you actually check every morning. It's cheaper, and the charts you add later are the ones you'll use.
+</MyTake>

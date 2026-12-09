@@ -1340,8 +1340,9 @@
         "how do i protect an admin route in next.js?"
       ],
       "angle": "The structure of this site's /admin (leads, chats, CSV export) with the route protection code.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "build-admin-panel-for-nextjs-app",
+      "published": "2026-12-09"
     },
     {
       "keyword": "website handover checklist",
