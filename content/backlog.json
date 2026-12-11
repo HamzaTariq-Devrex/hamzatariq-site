@@ -1491,8 +1491,9 @@
         "can a booking app send reminders?"
       ],
       "angle": "When a ready-made booking tool is enough and when a custom booking system pays off, priced against my real web app package. I haven't built a booking system yet: say that plainly, never claim a past booking project or results, and use only real projects (this site's admin dashboard, Devrex Digital dashboards) as examples of the parts it reuses (logins, statuses, notifications).",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "booking-system-web-app-for-small-business",
+      "published": "2026-12-11"
     },
     {
       "keyword": "paid trial project with a freelance developer",
