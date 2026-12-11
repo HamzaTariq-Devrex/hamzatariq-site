@@ -1441,8 +1441,9 @@
         "what happens when the free quota runs out?"
       ],
       "angle": "Measured on a live bot: replies per day, response times per model, and the fallback that keeps the bot answering when the quota is gone. Links to Google's current limits page.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "gemini-api-free-tier-limits-for-a-chatbot",
+      "published": "2026-12-11"
     },
     {
       "keyword": "headless ecommerce for small business",

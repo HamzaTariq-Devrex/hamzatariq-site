@@ -1,0 +1,125 @@
+---
+title: "Gemini API Free Tier Limits for a Chatbot: What I Measured"
+seoTitle: "Real Gemini API Free Tier Limits for a Chatbot"
+description: "Gemini API free tier limits for a chatbot: what counts as a request, when the quota resets, the 20 replies a day I measured, and a fallback when it runs out."
+keyword: "gemini api free tier limits for a chatbot"
+category: ai-chatbots
+cluster: ai-chatbots
+role: supporting
+intent: learn
+funnel: consideration
+secondary: ["gemini free tier", "gemini rate limits", "free ai api for chatbot"]
+trust: "I built and run an AI assistant on the Gemini free tier, measured its daily limit and reply speed myself, wrote its offline fallback of 30 saved answers, and build custom chatbots for clients at Devrex Digital."
+tags: [ai chatbot, gemini, api, rate limits, free tier]
+published: 2026-12-11
+faq:
+  - q: "Is the Gemini API free for a website chatbot?"
+    a: "Yes, the Gemini API has a free tier that needs no billing account, so a small bot can run without a bill. The daily limits are low, they differ by model and Google can change them, so plan for the day the quota runs out."
+  - q: "Do extra API keys give my chatbot more free quota?"
+    a: "No. Google applies the limits per project, not per key, so a second key in the same project shares the same quota. Only a higher usage tier raises them."
+  - q: "When does the Gemini daily quota reset?"
+    a: "Requests-per-day quotas reset at midnight Pacific time, according to Google's rate limits page. Per-minute limits clear on their own within the minute."
+  - q: "Does Google use my visitors' chat messages on the free tier?"
+    a: "Google's pricing page says free-tier content may be used to improve its products, while paid-tier content is not. If visitors type order details or anything private, run the bot on the paid tier."
+  - q: "How much does a chatbot with a quota fallback cost to build?"
+    a: "With me, an AI chatbot starts at $350 and is usually live in 3–5 days. The fallback answers and the handoff to a person are part of the build, not an extra."
+---
+
+**Gemini API free tier limits for a chatbot** come in three meters, set per Google Cloud project and per model: requests per minute, tokens per minute and requests per day. The daily quota resets at midnight Pacific time. Google no longer publishes fixed free-tier numbers; you see yours in AI Studio, and they change. When I measured the fast model on a live website bot, the free tier allowed 20 replies a day. After the last one, the API returns a "resource exhausted" error, so the bot needs a fallback that answers without it.
+
+What each limit means for a website chatbot:
+
+| Limit | What it counts | What a chatbot hits it with |
+| --- | --- | --- |
+| Requests per minute | API calls in one minute | Several visitors asking at the same moment |
+| Tokens per minute | Text sent in, per minute | Long conversations, big chunks of page content |
+| Requests per day | API calls since midnight Pacific | Every reply, all day; this one runs out first |
+
+## What do the Gemini API free tier limits for a chatbot count?
+
+The official [Gemini API rate limits page](https://ai.google.dev/gemini-api/docs/rate-limits) is short, but three details on it decide how a chatbot behaves.
+
+**The limits belong to the project, not the key.** Making a second API key in the same Google Cloud project doesn't add a single request. Every key, every environment and every script in that project shares one pot.
+
+**Each model has its own limits.** The fast chat model, the cheaper Flash-Lite models and the embedding model each have separate quotas. That's useful: the calls that search your pages don't eat into the replies.
+
+**Going over any one meter blocks the call.** You can be far under the daily cap and still get refused because five visitors asked within the same minute. Gemini rate limits are checked per minute and per day at the same time.
+
+Google also says the listed limits are not guaranteed. So treat whatever number you see in AI Studio today as a rough guide, not a promise you can build a business on.
+
+## What counts as one request in a chatbot?
+
+This is the part most guides skip, and it's what turns "requests per day" into a number of chats. In a typical website chatbot:
+
+- **Every visitor message is one chat request.** The reply to "Do you ship to the UK?" is one call to the chat model.
+- **The whole conversation goes with it.** The model has no memory between calls, so each request resends the earlier messages. The fifth message in a chat costs one request but far more tokens than the first.
+- **Searching your pages is a separate request** on the embedding model. If the bot is [trained on your website content](/blog/ai-chatbot-trained-on-website-content), each question gets turned into a vector (a list of numbers that captures its meaning) before the search. That uses the embedding model's quota, not the chat model's.
+- **Any extra AI step costs another request.** If a model decides whether a message is on-topic, or sorts leads, that's another call per message.
+- **Checks in your own code cost nothing.** My bot spots clearly off-topic questions (coding help, trivia, jokes) with plain keyword rules and answers with one fixed line, with no API call at all. The warm-up ping the widget sends when it opens doesn't touch Gemini either.
+
+So the honest way to size a free AI API for a chatbot is per message, not per visitor. A visitor who asks four questions uses four replies.
+
+## How many chats a day does the Gemini free tier cover?
+
+Not many. On the fast model I measured, 20 replies a day. If an average visitor asks four questions, that's about five conversations before the quota is gone for the day. For a new site, a portfolio or a test, that can be enough. For a busy store, it's gone before lunch.
+
+<FromMyWork title="What the Gemini free tier gave my assistant">
+I built and run an assistant that answers visitor questions on Google Gemini, with Supabase and pgvector searching **44 pages** embedded at launch. Before choosing a model, I tested the free tier myself.
+
+- **The fast model** (`gemini-3.5-flash`, with minimal thinking) started writing its reply in **1–2 seconds** and allowed **20 replies a day**.
+- **The Flash-Lite models**, the obvious "use this when the quota runs out" backup, took **13–40 seconds** per reply on the free tier. In a chat window that's the same as no answer, so the bot has no second model.
+- **If Gemini hasn't started replying within 7 seconds**, the bot stops waiting and answers from **30 saved answers** instead.
+- **Pages are re-embedded only when their text changes**, so deploys don't burn the embedding quota on pages that stayed the same.
+
+The result: on a quiet day every reply comes from Gemini, and on a busy day the visitor still gets an instant answer.
+</FromMyWork>
+
+A second model sounds like a free way to double the quota, and on paper it is. But a backup that answers in half a minute loses the visitor just as surely as an error. Measure the speed of any backup model on the free tier before you count on it.
+
+## What happens when the free quota runs out?
+
+The API refuses the call with a "resource exhausted" error. What the visitor sees then depends entirely on your code. A bot built straight from a tutorial shows an error message, a spinner that never stops, or nothing. That's one of the [website chatbot mistakes that lose leads](/blog/website-chatbot-mistakes): the visitor asked a question and got silence.
+
+The common advice on Google's own forum is to retry with a growing delay. That works for a background job. It doesn't work for a person waiting in a chat window, because the daily quota won't come back until midnight Pacific, however often you retry.
+
+Here's the fallback I build instead:
+
+1. **Set a time limit on the first word.** If the model hasn't started replying within a few seconds, stop waiting. Mine uses 7 seconds.
+2. **Read the error, then stop calling.** When Gemini says the daily quota is gone, my bot skips Gemini for the next hour and answers straight away from saved answers. After a per-minute error it skips for two minutes only, because that limit clears quickly.
+3. **Answer from saved answers.** Write short, correct answers to the questions people really ask: prices, delivery times, what you build, how to get in touch. Match them with keywords and common phrasings, with no AI call.
+4. **Hand everything else to a person.** A question no saved answer matches gets "Hamza will answer this personally", plus the lead form, WhatsApp and email.
+5. **Keep the lead form off the AI.** The form writes to the database directly, so leads still arrive while the model is out.
+6. **Log which path answered.** My chat log marks replies from the saved answers, so I can see how often the quota ran out and which questions need a better saved answer.
+
+Built this way, the Gemini free tier is invisible to visitors. They never learn that a limit exists.
+
+## Is the Gemini free tier safe for customer chats?
+
+For public questions, yes. For private ones, read the terms first. Google's [Gemini Developer API pricing page](https://ai.google.dev/gemini-api/docs/pricing) says content on the free tier may be used to improve Google's products, and content on the paid tier is not. A bot that answers "What are your opening hours?" is fine. A bot where customers type order numbers, health details or account questions should run on the paid tier, or on another provider's paid plan. My comparison of [Gemini vs ChatGPT for a website chatbot](/blog/gemini-vs-chatgpt-for-website-chatbot) covers that choice.
+
+Two more things matter on any tier:
+
+- **Keep the API key on the server.** A key in the browser's code can be copied and used by anyone, and every call they make comes out of your project's quota. The widget should talk to your own server route, and only that route talks to Gemini.
+- **Remember the quota is shared.** One visitor pasting long texts, or a bot hammering your chat route, uses the same daily pot as your real customers. A per-visitor cap protects a paid bill. On the free tier, a good fallback matters more, because the quota will run out either way.
+
+## When should a chatbot move off the free tier?
+
+Moving up is simple: link a billing account to the project and it reaches Tier 1, with much higher limits and pay-per-use pricing. The question is when it's worth it.
+
+- [ ] The saved answers handle a large share of chats on most days, which means the quota runs out early
+- [ ] Visitors type private details into the chat
+- [ ] The bot is part of how you sell, not a side feature, and an AI answer beats a saved one for your questions
+- [ ] You need the same model and limits every day, not whatever the free tier offers this month
+- [ ] Traffic is growing and the log shows real questions going unanswered
+
+If none of these is true yet, stay free and keep the fallback in good shape.
+
+<MyTake>
+For a small business site, I recommend starting on the Gemini free tier with the fast model, a 7-second limit on the first word, a skip-until-reset rule and a few dozen saved answers written by the owner. Check the chat log after a month. If the saved answers did most of the work, or customers started sharing private details, link billing. Don't add a slow second model to stretch the free quota: a visitor waiting half a minute for a reply is already gone.
+</MyTake>
+
+## What does it cost to build a chatbot that survives the quota?
+
+The build is a one-off price. With me, an AI chatbot starts at $350 and is usually live in 3–5 days, quoted after a free call. Payment is 50% upfront and 50% on delivery, with 2 free revision rounds and 30 days of free bug fixes after launch. The fallback answers, the time limit and the handoff to a person come with every bot I build. The [AI chatbot cost breakdown](/blog/ai-chatbot-for-website-cost) has the rest of the numbers.
+
+Running it is Google's bill, and on the free tier that's zero. If you'd like the full picture before deciding, start with [AI chatbots for small business: the complete guide](/blog/ai-chatbot-for-small-business). If you want one built on your own pages, with a fallback that keeps answering when the quota is gone, the [AI chatbot service page](/services/ai-chatbots) has the details.
