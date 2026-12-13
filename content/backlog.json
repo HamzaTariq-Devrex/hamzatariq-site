@@ -1521,8 +1521,8 @@
       "published": "2026-12-13"
     },
     {
-      "keyword": "hire full stack next.js developer for startup mvp",
-      "title": "Hiring a Full-Stack Next.js Developer for a Startup MVP",
+      "keyword": "next.js developer for startup mvp",
+      "title": "Next.js Developer for a Startup MVP: What One Person Can Ship",
       "cluster": "hire-developer",
       "pillar": "hire-nextjs-developer",
       "role": "supporting",
@@ -1541,8 +1541,9 @@
         "what stack should an mvp use?"
       ],
       "angle": "What one full-stack developer can ship alone (this site: Next.js, Supabase, Gemini, Resend, admin dashboard) and where you need more people.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "hire-full-stack-nextjs-developer-for-startup-mvp",
+      "published": "2026-12-13"
     },
     {
       "keyword": "custom ai chatbot vs chatbot plugin",
