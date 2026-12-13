@@ -1566,8 +1566,9 @@
         "who owns the data in a chatbot plugin?"
       ],
       "angle": "A cost-over-time table from my real build price versus a subscription, and the data-ownership questions vendors avoid.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "custom-ai-chatbot-vs-chatbot-plugin",
+      "published": "2026-12-13"
     },
     {
       "keyword": "ecommerce website maintenance after launch",
