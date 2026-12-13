@@ -1496,8 +1496,8 @@
       "published": "2026-12-11"
     },
     {
-      "keyword": "paid trial project with a freelance developer",
-      "title": "Paid Trial Project With a Freelance Developer: How to Run One",
+      "keyword": "paid trial project with a developer",
+      "title": "Paid Trial Project With a Developer: How to Run One",
       "cluster": "remote-developer",
       "pillar": "working-with-a-remote-web-developer",
       "role": "supporting",
@@ -1516,8 +1516,9 @@
         "what makes a good trial task?"
       ],
       "angle": "How to scope a small paid trial that shows real skill, and what to judge besides the code.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "paid-trial-project-with-a-freelance-developer",
+      "published": "2026-12-13"
     },
     {
       "keyword": "hire full stack next.js developer for startup mvp",
