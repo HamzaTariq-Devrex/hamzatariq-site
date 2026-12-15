@@ -1,0 +1,155 @@
+---
+title: "How to Stop a Chatbot Making Up Answers About Your Business"
+seoTitle: "How to Stop a Chatbot Making Up Answers"
+description: "How to stop a chatbot making up answers: trace one wrong reply to its cause, fix the page or the rule behind it, and copy the grounding rules I use on mine."
+keyword: "stop chatbot making up answers"
+category: ai-chatbots
+cluster: ai-chatbots
+role: supporting
+intent: fix
+funnel: consideration
+secondary: ["chatbot hallucination", "grounded chatbot", "ai chatbot accuracy"]
+trust: "I built and run an AI assistant that answers only from its own site content (Google Gemini and Supabase), wrote its grounding rules, hold a BS in Artificial Intelligence, and build custom chatbots for clients at Devrex Digital."
+tags: [ai chatbot, hallucination, grounding, accuracy, gemini]
+published: 2026-12-15
+howto:
+  name: "Stop a chatbot making up answers"
+  steps:
+    - name: "Save the wrong answer"
+      text: "Copy the visitor's exact question and the bot's exact reply from the chat transcript."
+    - name: "Search your own content for it"
+      text: "Look for the sentence the reply could have come from on your website and in any files the bot reads."
+    - name: "Fix the content or the rule"
+      text: "Write the missing fact, remove the conflicting one, or tighten the instruction that let the bot guess."
+    - name: "Update the bot's copy of your content"
+      text: "Make the bot read the changed page again, because many bots answer from a stored copy."
+    - name: "Ask again in three ways"
+      text: "Repeat the original question, then reword it, then ask it as a short follow-up. All three must be right."
+faq:
+  - q: "What is a chatbot hallucination?"
+    a: "It's a reply that sounds confident but isn't true or isn't supported by anything the bot was given, such as a price, refund rule or delivery date that your business never published."
+  - q: "Can a chatbot be completely accurate?"
+    a: "No honest developer will promise that. You can make wrong answers rare by limiting the bot to your own content, and make the rest harmless by having it hand prices, promises and unclear questions to a person."
+  - q: "Will a better AI model stop the made-up answers?"
+    a: "It helps with following instructions, but it can't know facts you never wrote down. If your refund rule isn't in the bot's content, a stronger model is still missing it."
+  - q: "Is my business responsible for what its chatbot says?"
+    a: "Treat it as if you are. A customer who was told a price or a policy on your website will expect you to honour it. For the legal position in your country, ask a lawyer."
+  - q: "How much does a chatbot that only answers from my content cost?"
+    a: "My custom AI chatbot starts at $350 and usually takes 3–5 days, including testing it against real questions before it goes live."
+---
+
+To **stop a chatbot making up answers**, take one wrong reply and trace it back. Check whether the right fact is written on your website. If it's missing, add it. If two pages disagree, correct one. If it's there and the bot still got it wrong, tighten the bot's rules so it may only state what your content says, and must say "I don't know" otherwise.
+
+1. Save the wrong answer and the question that caused it.
+2. Search your own content for the fact.
+3. Fix the page, the conflict or the rule.
+4. Make the bot read your content again.
+5. Ask the question three different ways.
+
+## Why does my chatbot make things up?
+
+Because an AI model's job is to write a likely-sounding reply, not to check facts. A **chatbot hallucination** is what you get when it has no fact to work from and writes a plausible one anyway.
+
+On a business website, that happens for four reasons. Finding out which one you have is most of the work:
+
+| What you find when you search your content | Cause | Fix |
+| --- | --- | --- |
+| The fact isn't written anywhere | Nothing to answer from, so the bot filled the gap | Write it on the right page, as plain text |
+| Two pages say different things | The bot picked one; you expected the other | Correct or delete the old one |
+| The fact is there, but the bot talked about something else | It looked up the wrong part of your site | Put the question and the answer close together, under a clear heading |
+| The fact is there, and the bot added to it | The rules are too loose | Add a "state only what's written" rule |
+
+The first two are content problems, and they're the ones to check first. No setting in any chatbot tool fixes a refund policy that nobody ever wrote down.
+
+Here's the trap in the third row. A visitor asks "Do you ship to Canada?" and your site only mentions delivery at home. A careless bot finds the delivery page, sees shipping, and says yes. Your content was never wrong; the bot used the closest page as if it were the answer.
+
+## How do you stop a chatbot making up answers, step by step?
+
+Do this for one real wrong answer before you change any settings.
+
+1. **Save the evidence.** Copy the exact question and the exact reply from the chat history. If your tool doesn't keep transcripts, that's the first thing to fix.
+2. **Hunt for the sentence.** Search your site, your FAQ and every file the bot was given. You're looking for the line the reply could have come from. Old blog posts and forgotten PDFs are common suspects.
+3. **Fix what you found.** Use the table above: write the missing fact, remove the conflict, rearrange the page, or tighten the rule.
+4. **Refresh the bot.** Most bots answer from a stored copy of your content, not the live page. Find the "sync", "retrain" or "re-index" button, or ask your developer to run the update.
+5. **Ask three ways.** Use the original question, then different words, then a short follow-up like "and for two?". If one fails, go back to the third step.
+
+One wrong answer usually hides a group. If the bot invented a delivery time, check returns, payment methods and opening hours in the same sitting.
+
+## Can a chatbot only answer from your website?
+
+Yes. That's called a **grounded chatbot**: for each question it looks up the closest passages of your content, and the AI is told to answer from those and nothing else. I explain the lookup itself in my guide to an [AI chatbot trained on your website content](/blog/ai-chatbot-trained-on-website-content).
+
+But "only from your website" is an instruction plus a design, not a switch. Three parts have to be in place:
+
+- **The bot gets only the passages that really match.** A search always returns something, even when nothing fits. Weak matches have to be thrown away before the AI sees them, so it's told "nothing found" instead of being handed a misleading page.
+- **The instructions set a hard limit.** Google's [prompt design guide for Gemini](https://ai.google.dev/gemini-api/docs/prompting-strategies) has sample wording that treats the supplied text as the absolute limit of what's true, and tells the model to say so when the answer isn't in it.
+- **Important replies don't depend on the AI.** For your most common questions, saved answers you wrote yourself can't drift.
+
+You may also read that you should "turn the temperature down", a setting that makes replies less varied. Less varied isn't the same as true: a bot with no refund policy to read can repeat the same invented one every time. The same Google guide also says its newest Gemini models ignore that setting. Spend the time on your content instead.
+
+## Which grounding rules should the bot follow?
+
+These are adapted from the instructions on the assistant I built and run. Replace the brackets and paste them into your tool's "instructions" box, or send them to your developer:
+
+```text
+- Only state facts written in the content below. Do not guess or infer
+  anything else. If it isn't written there, say you don't know and
+  suggest contacting [name] on [WhatsApp or email].
+- Never invent prices, clients, results, delivery times or guarantees.
+  Prices shown are [starting prices / final prices].
+- Details about a customer or project describe that customer, not us.
+- If the question isn't about [business] and its [products/services],
+  reply with exactly this line: "[one polite sentence]".
+- You are an AI assistant, not a person. Say so if asked.
+- Keep replies to two or three short sentences.
+```
+
+Each line is there for a reason. "Do not infer" matters because bots love reasonable assumptions: a business that mentions one city must be based there, a service that isn't listed must be unavailable. The line about customers stops a bot from reading a client's location as yours.
+
+The length rule helps accuracy too. The more a bot writes, the more room it has to add something nobody gave it.
+
+## What should a chatbot say when it doesn't know?
+
+It should admit it in one line and offer a person. Compare these two replies to "Can you deliver by Friday?":
+
+- **Bad:** "Yes, we usually deliver within a few days, so Friday should be fine!"
+- **Good:** "I don't have delivery dates for your order. Leave your number below or message us on WhatsApp, and the team will confirm."
+
+The first one loses a customer on Saturday. The second one gets you a lead on the spot. On my assistant, a question that the saved answers can't match gets "Hamza will answer this personally" with a short form under it. My post on a [website chatbot with WhatsApp handoff](/blog/website-chatbot-with-whatsapp-handoff) covers how to set that up.
+
+Every "I don't know" is also useful to you. It's a customer telling you which sentence is missing from your website.
+
+<FromMyWork title="Where conflicting facts come from on a real store">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/palfrey.webp"
+  alt="Palfrey and Gulabo fashion store home page with lookbook imagery and shop menu"
+  width={1440}
+  height={1037}
+  caption="Palfrey & Gulabo: a fashion label store for customers in Pakistan and the UK, built at Devrex Digital."
+/>
+
+[The Palfrey & Gulabo fashion label store](/work/palfrey-and-gulabo) sells to customers in Pakistan and the UK, with a country and currency selector and prices in PKR and GBP.
+
+That's great for shoppers, and exactly the kind of site where I'd be careful with a chatbot. "How much is this?" has two correct answers. A bot that reads both and isn't told which country the visitor is in can quote the wrong one, word for word from the site.
+
+So for a store like this, I'd add one rule: ask for the country before giving any price or delivery answer, and name the currency every time. The bot isn't inventing anything in that case. It just needs to know which true answer applies.
+</FromMyWork>
+
+## How do you check AI chatbot accuracy after the fix?
+
+By reading real chats, not by trusting a score. Once a month, go through this list:
+
+- [ ] Read 20 recent conversations and mark every reply that states a price, date, policy or promise.
+- [ ] Find each of those facts on your website. No source means a made-up answer.
+- [ ] Ask about something you don't offer. The bot should say it doesn't know.
+- [ ] Ask about a price you changed recently. The new one should come back.
+- [ ] Ask a vague follow-up, like "how much?", after a product question.
+- [ ] List every "I don't know" and write the answers that customers keep asking for.
+
+Also run it on the day you change a price or a policy. Saved answers need the same care, because they don't update when your pages do. Wrong answers are one of several ways a bot costs you customers; my list of [website chatbot mistakes](/blog/website-chatbot-mistakes) has the others.
+
+<MyTake>
+Fix your content before you change your chatbot. It is tempting to switch tools or pay for a stronger model after one bad answer, but the new bot then reads the same outdated page. I'd spend the first hour making sure every price, policy and delivery rule is written once, in one place, in plain words. It makes the bot more accurate, and it helps the visitors who never open the chat at all.
+</MyTake>
+
+If your bot still guesses after its content and rules are right, the tool may not let you limit it properly. The [guide to AI chatbots for small business](/blog/ai-chatbot-for-small-business) covers what to look for, and my [AI chatbot service](/services/ai-chatbots) builds one that answers from your content and says so when it can't.

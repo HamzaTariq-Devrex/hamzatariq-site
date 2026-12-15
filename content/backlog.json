@@ -1616,8 +1616,9 @@
         "can a chatbot only answer from my website?"
       ],
       "angle": "The grounding rules from my own bot's prompt and retrieval setup, explained for owners, with what the bot says when it doesn't know.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "stop-chatbot-making-up-answers",
+      "published": "2026-12-15"
     },
     {
       "keyword": "freelance ai chatbot developer for uk businesses",

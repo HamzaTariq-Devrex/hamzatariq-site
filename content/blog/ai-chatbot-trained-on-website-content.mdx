@@ -78,7 +78,7 @@ A well-built one shouldn't, but "answer only from the content" isn't enough on i
 
 **Follow-ups searched with context.** A visitor asks about a store, then types "how much?". Searched alone, those two words match nothing useful. Short follow-ups should be searched together with the previous question, so the bot finds the pricing for the right service.
 
-**Rules the AI can't argue with.** My assistant's instructions say to state only facts written in the site content, never to invent prices, clients, results, timelines or guarantees, and to send the visitor to a person when the answer isn't there. Off-topic questions (coding help, trivia, jokes) get one fixed line, and the clear ones are caught before any AI call is made.
+**Rules the AI can't argue with.** My assistant's instructions say to state only facts written in the site content, never to invent prices, clients, results, timelines or guarantees, and to send the visitor to a person when the answer isn't there. Off-topic questions (coding help, trivia, jokes) get one fixed line, and the clear ones are caught before any AI call is made. If a bot you already have is guessing, my steps for [tracing a made-up chatbot answer to its cause](/blog/stop-chatbot-making-up-answers) include rules you can copy.
 
 <FromMyWork title="How the assistant I built reads its content">
 "Hamza's AI", the assistant on this site, answers from the pages of the site itself. It embedded **44 pages** at launch, with Google Gemini for the embeddings and the replies, and Supabase with pgvector for the search.
