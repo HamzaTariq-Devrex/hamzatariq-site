@@ -1571,7 +1571,7 @@
       "published": "2026-12-13"
     },
     {
-      "keyword": "ecommerce website maintenance after launch",
+      "keyword": "ecommerce website maintenance",
       "title": "Ecommerce Website Maintenance After Launch: What to Expect",
       "cluster": "ecommerce",
       "pillar": "custom-ecommerce-website-guide",
@@ -1591,8 +1591,9 @@
         "what is covered after launch?"
       ],
       "angle": "What my 30 days of free fixes cover and what ongoing maintenance looks like, with no invented monthly figures.",
-      "status": "queued",
-      "publishedSlug": null
+      "status": "published",
+      "publishedSlug": "ecommerce-website-maintenance-after-launch",
+      "published": "2026-12-15"
     },
     {
       "keyword": "stop chatbot making up answers",
