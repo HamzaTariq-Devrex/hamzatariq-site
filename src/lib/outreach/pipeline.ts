@@ -97,13 +97,14 @@ export const MIN_SENT_FOR_RATE = 20;
 /**
  * Why outreach should pause, or null (owner, 2026-11-17). Any spam complaint pauses. Until 20 emails
  * have been sent since the last resume, only 2+ bounces within 24 hours pause; from 20 on, a bounce
- * rate over 3% of the last 50 emails does.
+ * rate over 3% of the last 50 emails does, but never a single bounce (1 in 33 is 3.03% and paused
+ * everything for 17 days, 1-17 Dec 2026).
  */
 export const pauseReason = (s: Pick<State, "complaints_7d" | "last50_sent" | "last50_bounces" | "bounces_24h">) => {
   if (s.complaints_7d > 0) return `Spam complaint received (${s.complaints_7d}).`;
   if (s.last50_sent < MIN_SENT_FOR_RATE) return (s.bounces_24h ?? 0) >= 2 ? `${s.bounces_24h} bounces in the last 24 hours (fewer than ${MIN_SENT_FOR_RATE} emails sent so far).` : null;
   const rate = s.last50_bounces / s.last50_sent;
-  return rate > 0.03 ? `Bounce rate ${(rate * 100).toFixed(1)}% over the last ${s.last50_sent} emails (${s.last50_bounces} bounced).` : null;
+  return s.last50_bounces >= 2 && rate > 0.03 ? `Bounce rate ${(rate * 100).toFixed(1)}% over the last ${s.last50_sent} emails (${s.last50_bounces} bounced).` : null;
 };
 
 /** 2 spam/policy blocks within 7 days (since the last cut): lower the daily limit by 5 and email Hamza. */
