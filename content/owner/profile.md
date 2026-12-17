@@ -17,7 +17,7 @@ I'm Hamza Tariq, founder of Devrex Digital and a full-stack developer specializi
 - CV: `public/Hamza_Tariq_CV.pdf` (home Resume button and /hire).
 - Languages: English (professional working proficiency), Urdu (native).
 - Brands and clients served at Devrex Digital: 45+.
-- Location: based in Bahawalpur, Pakistan; works with clients worldwide (focus: US, UK, Europe, Middle East). Available in US, UK and EU time zones. Prices in USD. Pages say "Based in Pakistan" only; the city appears only in the Person schema address.
+- Location: based in Bahawalpur, Pakistan; works with clients worldwide (focus: US, UK, Europe, Middle East). Available in US, UK and EU time zones. Prices in USD. Pages say "Based in Pakistan"; the city appears in the Person schema address and on the city pages (`/web-developer/bahawalpur`, `/web-developer/lahore`, owner 2026-12-18).
 - Education: BS in Artificial Intelligence, The Islamia University of Bahawalpur (2022–2026); ICS (Intermediate in Computer Science), SE College Bahawalpur (2020–2022).
 - Email: hamzabuildsweb@gmail.com. WhatsApp: +92 305 4122637.
 - GitHub: https://github.com/HamzaTariq-Devrex (main profile link). No LinkedIn.

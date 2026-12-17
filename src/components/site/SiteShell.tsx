@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 import { SERVICES } from "@/data/services";
 import { TOOLS } from "@/data/tools";
 import { SOLUTIONS_LINK } from "@/data/solutions";
+import { LOCATIONS } from "@/data/locations";
 import BookCall from "./BookCall";
 import SiteHeader from "./SiteHeader";
 import Reveal from "./ds/Reveal";
@@ -96,6 +97,11 @@ const SiteShell = ({ children, hideCta = false, cta = DEFAULT_CTA, stickyCta = f
           <Link href="/blog">Blog</Link>
           <Link href="/hire">Hire me</Link>
           <Link href="/contact">Contact</Link>
+          {LOCATIONS.map((l) => (
+            <Link key={l.slug} href={`/web-developer/${l.slug}`}>
+              {l.slug === "lahore" ? "Web developer for Lahore" : `Web developer in ${l.city}`}
+            </Link>
+          ))}
         </div>
         <div>
           <p className="page-footer-title">Connect</p>

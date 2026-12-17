@@ -4,6 +4,7 @@ import { SERVICES } from "@/data/services";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { TOOLS } from "@/data/tools";
 import { getSolutions } from "@/lib/solutions";
+import { LOCATIONS } from "@/data/locations";
 import { BLOG_CATEGORIES, getPosts, getPostsInCategory } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 import { hasReviews } from "@/lib/testimonials";
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOLS.map((t) => page(t.href, 0.8)),
     page("/solutions", 0.8),
     ...getSolutions().map((s) => page(`/solutions/${s.slug}`, 0.8)),
+    ...LOCATIONS.map((l) => page(`/web-developer/${l.slug}`, 0.8)),
     page("/blog", 0.8, "weekly"),
     ...posts.map((p) => ({
       url: `${SITE.url}/blog/${p.slug}`,
