@@ -1697,9 +1697,10 @@
         "is it time to redesign my website?"
       ],
       "angle": "Each sign comes with a test the owner can run in minutes (the free SEO audit, PageSpeed on a phone, a lead count), and three common reasons that don't justify a redesign at all.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "signs-your-website-needs-a-redesign",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-17"
     },
     {
       "keyword": "website redesign without losing seo",
