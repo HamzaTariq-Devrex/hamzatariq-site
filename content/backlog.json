@@ -2019,9 +2019,10 @@
         "how do i manage a freelance developer?"
       ],
       "angle": "The hub for the cluster: what to build in which order (landing page, then MVP web app), real starting prices and timelines, payment and code-ownership terms, and how to work across time zones, linking every supporting post.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "freelance-web-developer-for-startups",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-17"
     },
     {
       "keyword": "landing page to validate startup idea",
