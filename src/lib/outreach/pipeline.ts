@@ -47,7 +47,9 @@ export const dailyCap = (startedAt: string | null, health?: { last50_sent: numbe
     const healthy = !!health && health.complaints_7d === 0 && (health.last50_sent ? health.last50_bounces / health.last50_sent : 0) < 0.02;
     return healthy ? 40 : 30;
   })();
-  return Math.max(5, base - cut);
+  // Many bounces slow sending down instead of stopping it (owner, 2026-12-18: "never stop the system").
+  const slow = !!health && bouncesHigh(health) ? 2 : 1;
+  return Math.max(5, Math.floor((base - cut) / slow));
 };
 
 /** Ready drafts to keep in the buffer: two days of the daily limit, at least 60 (owner, 2026-11-25). */
@@ -94,18 +96,20 @@ const randomGapMs = () => (4 + Math.random() * 7) * 60_000;
 /** Below this many emails (since the last resume) a percentage means little: one bounce in 7 is 14%. */
 export const MIN_SENT_FOR_RATE = 20;
 
+/** Bounce rate over 3% of the last 50 emails with at least 2 bounces: halves the daily limit. */
+export function bouncesHigh(s: { last50_sent: number; last50_bounces: number }) {
+  return s.last50_sent >= MIN_SENT_FOR_RATE && s.last50_bounces >= 2 && s.last50_bounces / s.last50_sent > 0.03;
+}
+
+/** An automatic pause ends by itself after this long (owner, 2026-12-18: outreach must keep running). */
+export const AUTO_PAUSE_MS = 24 * 3600_000;
+
 /**
- * Why outreach should pause, or null (owner, 2026-11-17). Any spam complaint pauses. Until 20 emails
- * have been sent since the last resume, only 2+ bounces within 24 hours pause; from 20 on, a bounce
- * rate over 3% of the last 50 emails does, but never a single bounce (1 in 33 is 3.03% and paused
- * everything for 17 days, 1-17 Dec 2026).
+ * Why outreach should pause, or null. Owner, 2026-12-18: the system must not stop. Bounces never pause
+ * (they halve the daily limit, `bouncesHigh`); only a spam complaint pauses, for 24 hours, because
+ * more complaints could get the sending Gmail blocked. (1 bounce in 33 had paused everything 1-17 Dec.)
  */
-export const pauseReason = (s: Pick<State, "complaints_7d" | "last50_sent" | "last50_bounces" | "bounces_24h">) => {
-  if (s.complaints_7d > 0) return `Spam complaint received (${s.complaints_7d}).`;
-  if (s.last50_sent < MIN_SENT_FOR_RATE) return (s.bounces_24h ?? 0) >= 2 ? `${s.bounces_24h} bounces in the last 24 hours (fewer than ${MIN_SENT_FOR_RATE} emails sent so far).` : null;
-  const rate = s.last50_bounces / s.last50_sent;
-  return s.last50_bounces >= 2 && rate > 0.03 ? `Bounce rate ${(rate * 100).toFixed(1)}% over the last ${s.last50_sent} emails (${s.last50_bounces} bounced).` : null;
-};
+export const pauseReason = (s: Pick<State, "complaints_7d">) => (s.complaints_7d > 0 ? `Spam complaint received (${s.complaints_7d}).` : null);
 
 /** 2 spam/policy blocks within 7 days (since the last cut): lower the daily limit by 5 and email Hamza. */
 const spamBlockCheck = async (state: State) => {
@@ -123,11 +127,24 @@ const spamBlockCheck = async (state: State) => {
 
 /** Auto-pause on pauseReason (counted since the last resume). */
 const safetyCheck = async (state: State) => {
-  if (state.settings.paused) return state.settings.pause_reason ?? "paused";
-  const reason = pauseReason(state);
+  const st = state.settings;
+  if (st.paused) {
+    // Paused by hand stays paused; an automatic pause ends by itself 24 hours after the time in its
+    // reason ("Auto-paused at <ISO>: …"). Older automatic pauses without a time end at once.
+    const why = st.pause_reason ?? "";
+    if (!why.startsWith("Auto-paused")) return why || "paused";
+    const at = Date.parse(/^Auto-paused at (\S+):/.exec(why)?.[1] ?? "");
+    if (Number.isFinite(at) && Date.now() - at < AUTO_PAUSE_MS) return why;
+    // Complaints already counted when it resumes don't pause it again (complaints_7d looks back 7 days).
+    await ox.cachePut("auto-resume", { at: new Date().toISOString(), complaints: state.complaints_7d });
+    await ox.set({ paused: false, pause_reason: null });
+    return null;
+  }
+  const seen = (await ox.cacheGet<{ complaints: number }>("auto-resume", 24 * 7))?.complaints ?? 0;
+  const reason = state.complaints_7d > seen ? pauseReason(state) : null;
   if (!reason) return null;
-  await ox.set({ paused: true, pause_reason: `Auto-paused: ${reason}` });
-  await sendOwnerAlert("Outreach auto-paused", [`Outreach was paused automatically. ${reason}`, `Check the list and resume in ${SITE.url}/admin/prospects when it's fixed.`]).catch((e) =>
+  await ox.set({ paused: true, pause_reason: `Auto-paused at ${new Date().toISOString()}: ${reason}` });
+  await sendOwnerAlert("Outreach auto-paused", [`Outreach was paused automatically for 24 hours. ${reason}`, `It resumes by itself; check the Suppressed tab in ${SITE.url}/admin/prospects.`]).catch((e) =>
     console.error("outreach alert:", (e as Error).message),
   );
   return reason;
