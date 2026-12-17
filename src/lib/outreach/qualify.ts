@@ -283,6 +283,24 @@ export const leadScore = (p: Prospect, audit: AuditResult | null) => {
   return Math.max(0, Math.min(100, s));
 };
 
+/** Network errors worth a second try: slow or flaky small-business hosting, not a dead domain. */
+const RETRYABLE = /took too long|could not be reached|refused the connection/;
+
+/**
+ * Audit with one retry (owner, 2026-12-18): from Vercel a single 8 s try skipped ~975 businesses as
+ * "took too long" / "could not be reached", and 15 of 40 of them opened in 1-5 s from another network.
+ * One retry with 15 s (the whole tick has 60 s).
+ */
+const auditWithRetry = async (url: URL, onPage: (page: FetchResult) => void) => {
+  const opts = { pagespeedTimeoutMs: 15_000, screenshot: true };
+  try {
+    return await runAudit(url, onPage, opts);
+  } catch (e) {
+    if (!(e instanceof AuditFetchError) || !RETRYABLE.test(e.message)) throw e;
+    return runAudit(url, onPage, { ...opts, fetchTimeoutMs: 15_000 });
+  }
+};
+
 const skip = (p: Prospect, reason: string) => ox.updateProspect(p.id, { status: "skipped", skip_reason: reason });
 
 /** Runs the whole qualification for one prospect, stores the outcome and when it finished (funnel). */
@@ -343,7 +361,7 @@ const qualifyOne = async (p: Prospect): Promise<string> => {
   let home: FetchResult | null = null;
   let audit: AuditResult;
   try {
-    audit = await runAudit(normalizeUrl(p.website), (page) => (home = page), { pagespeedTimeoutMs: 15_000, screenshot: true });
+    audit = await auditWithRetry(normalizeUrl(p.website), (page) => (home = page));
   } catch (e) {
     return skip(p, e instanceof AuditFetchError ? `Website: ${e.message}` : "Website could not be audited").then(() => "skipped");
   }
