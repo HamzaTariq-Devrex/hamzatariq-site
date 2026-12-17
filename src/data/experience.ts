@@ -14,7 +14,7 @@ export type Job = {
 
 /** CV summary, for recruiters (/hire). */
 export const CV_SUMMARY =
-  "Frontend Developer with 2+ years shipping production web applications in Next.js, React and TypeScript. I've delivered 40+ live production websites for retail brands, agencies and consultancies across Pakistan and the UK, specialising in custom-coded ecommerce: product catalogues, cart and checkout flows, Supabase-backed admin dashboards and performance tuning on Vercel. I own delivery end to end, from requirements to post-launch support.";
+  "Frontend Developer with 3+ years shipping production web applications in Next.js, React and TypeScript. I've delivered 45+ live production websites for retail brands, agencies and consultancies across Pakistan and the UK, specialising in custom-coded ecommerce: product catalogues, cart and checkout flows, Supabase-backed admin dashboards and performance tuning on Vercel. I own delivery end to end, from requirements to post-launch support.";
 
 export const JOBS: Job[] = [
   {
@@ -22,9 +22,9 @@ export const JOBS: Job[] = [
     company: "Devrex Digital",
     period: "Jan 2023 - Present",
     current: true,
-    body: "Built and shipped 40+ production websites for startups, retail brands and consultancies, as the sole frontend developer on each build, for remote clients in Pakistan and the UK. Custom-coded ecommerce storefronts, Supabase-backed admin dashboards and the full client lifecycle, with most new work coming from referrals and repeat clients.",
+    body: "Built and shipped 45+ production websites for startups, retail brands and consultancies, as the sole frontend developer on each build, for remote clients in Pakistan and the UK. Custom-coded ecommerce storefronts, Supabase-backed admin dashboards and the full client lifecycle, with most new work coming from referrals and repeat clients.",
     highlights: [
-      "Built and shipped 40+ production websites for startups, retail brands and consultancies, all live, as the sole frontend developer on each build.",
+      "Built and shipped 45+ production websites for startups, retail brands and consultancies, all live, as the sole frontend developer on each build.",
       "Developed custom ecommerce storefronts end to end in Next.js and TypeScript: product catalogues, category and filter pages, cart and checkout, hand-coded rather than templated.",
       "Designed the Supabase layer for each project (auth, Postgres schema, storage and access rules) and built React/TypeScript admin dashboards on top for order and product management.",
       "Created a reusable component library and design system shared across client projects, cutting new-build setup time and keeping the UI consistent.",

@@ -13,7 +13,7 @@ I'm Hamza Tariq, founder of Devrex Digital and a full-stack developer specializi
 ## Facts
 
 - Role: full-stack developer (React, Next.js); founder of Devrex Digital.
-- Experience (from the CV, November 2026): Frontend Developer and founder at Devrex Digital, Jan 2023 – present; 2+ years shipping production web apps in Next.js, React and TypeScript; 40+ live production websites as the sole frontend developer on each build, for retail brands, agencies and consultancies in Pakistan and the UK.
+- Experience (from the CV, updated 2026-11-26; owner confirmed 3+ years and 45+ websites 2026-12-18): Frontend Developer and founder at Devrex Digital, Jan 2023 – present; 3+ years shipping production web apps in Next.js, React and TypeScript; 45+ live production websites as the sole frontend developer on each build, for retail brands, agencies and consultancies in Pakistan and the UK.
 - CV: `public/Hamza_Tariq_CV.pdf` (home Resume button and /hire).
 - Languages: English (professional working proficiency), Urdu (native).
 - Brands and clients served at Devrex Digital: 45+.

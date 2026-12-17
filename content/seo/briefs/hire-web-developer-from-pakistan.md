@@ -51,7 +51,7 @@ Written by a web developer based in Pakistan who works with clients abroad: what
 
 - Practical asset: price table and a pre-hire checklist.
 - Labelled opinion: `<MyTake>` on marketplace vs hiring directly and starting small.
-- `<FromMyWork>`: how I run projects from Pakistan for clients abroad (40+ live production websites for clients in Pakistan and the UK, Payoneer or bank transfer, written quote, 50/50 terms, US/UK/EU time zones).
+- `<FromMyWork>`: how I run projects from Pakistan for clients abroad (45+ live production websites for clients in Pakistan and the UK, Payoneer or bank transfer, written quote, 50/50 terms, US/UK/EU time zones).
 
 ## Sources to link
 

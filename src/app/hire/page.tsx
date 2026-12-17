@@ -18,7 +18,7 @@ import { jsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Hire a React and Next.js Developer",
   description:
-    "Hire Hamza Tariq, a frontend developer (Next.js, React, TypeScript) with 40+ live websites: CV, skills, experience at Devrex Digital, projects and GitHub.",
+    "Hire Hamza Tariq, a frontend developer (Next.js, React, TypeScript) with 45+ live websites: CV, skills, experience at Devrex Digital, projects and GitHub.",
   alternates: { canonical: "/hire" },
 };
 
@@ -92,7 +92,7 @@ export default function HirePage() {
         </div>
         <div>
           <span>Experience</span>
-          <strong>2+ years · 40+ live production websites</strong>
+          <strong>3+ years · 45+ live production websites</strong>
         </div>
         <div>
           <span>Based in</span>
