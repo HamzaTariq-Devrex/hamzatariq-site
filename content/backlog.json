@@ -2048,9 +2048,10 @@
         "how many signups validate an idea?"
       ],
       "angle": "What a validation page needs and what it doesn't, built as a $400 landing page in 5–7 days, with lead capture wired to email so every signup reaches the founder.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "landing-page-to-validate-startup-idea",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-19"
     },
     {
       "keyword": "how to scope an mvp web app",
