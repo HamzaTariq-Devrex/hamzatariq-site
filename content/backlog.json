@@ -1753,9 +1753,10 @@
         "is a redesign cheaper than a new website?"
       ],
       "angle": "Real starting prices instead of wide ranges: landing page from $400, store with admin from $1,000, $50 per extra page, CMS +$150, second language +$250, with the free cost calculator to price the visitor's own site.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "website-redesign-cost",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-21"
     },
     {
       "keyword": "wordpress to next.js migration",
