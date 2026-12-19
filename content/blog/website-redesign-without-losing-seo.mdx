@@ -1,0 +1,182 @@
+---
+title: "Website Redesign Without Losing SEO: A Step-by-Step Plan"
+seoTitle: "Website Redesign Without Losing SEO: 9 Steps"
+description: "Website redesign without losing SEO: a 9-step plan with a filled-in redirect map, the launch-day order of work, and what is normal in the first 4 weeks after."
+keyword: "website redesign without losing seo"
+category: nextjs-websites
+cluster: website-redesign
+role: supporting
+intent: fix
+funnel: consideration
+secondary: ["redirect map for a redesign", "301 redirects after redesign", "keep rankings after relaunch", "seo migration checklist"]
+trust: "I've delivered 45+ live production websites at Devrex Digital as the sole frontend developer on each build, including stores with large catalogues, and I built the free SEO audit tool linked in this guide."
+tags: [website redesign, seo, redirects, search console, small business]
+published: 2026-12-19
+howto:
+  name: "Redesign a website without losing SEO"
+  steps:
+    - name: "Save the old site and its numbers"
+      text: "Export the pages that bring clicks from Search Console and write down this month's enquiries before anything changes."
+    - name: "List every old address"
+      text: "Combine the old sitemap, the Search Console pages report and the links people share into one list."
+    - name: "Build the redirect map"
+      text: "Give each old address one new address, the closest match, in a spreadsheet the developer works from."
+    - name: "Carry over what Google reads"
+      text: "Move titles, descriptions, headings and the text that ranks to the new pages, and keep internal links."
+    - name: "Test the new site before launch"
+      text: "Open every address on the map on the test copy and check that each lands on the right page."
+    - name: "Launch in a fixed order"
+      text: "Switch on the redirects, remove the test block, submit the new sitemap and inspect the main pages."
+    - name: "Watch the first 4 weeks"
+      text: "Check errors weekly and compare clicks with the saved numbers before changing anything else."
+faq:
+  - q: "Will a new website design lower my Google rankings?"
+    a: "A new look on the same addresses with the same useful text rarely hurts. Drops come from addresses that vanish, text that gets cut, and pages left blocked after launch. Plan for those three and the risk is small."
+  - q: "How long do 301 redirects need to stay in place?"
+    a: "Google's site move guide says as long as possible, and generally at least 1 year. I'd keep them for good: they cost nothing and old links in emails and posts keep getting clicked."
+  - q: "Can I change my domain name during a redesign?"
+    a: "You can, but do it as a separate step. A new domain and a new design on the same day leave you unable to tell which one caused a drop. Launch the design first, then move the domain once traffic is steady."
+  - q: "Should I redirect deleted pages to the home page?"
+    a: "No. Send each one to its closest match, such as a dropped product to its category. If nothing on the new site is close, let it show a proper not-found page. Google treats a mass redirect to the home page like a missing page anyway."
+  - q: "What does an SEO migration checklist need for a small site?"
+    a: "Five things: a saved copy of the old numbers, a list of every old address, a redirect map, the titles and text carried over, and a launch-day test. A small site can do all five with Search Console and a spreadsheet."
+---
+
+A **website redesign without losing SEO** comes down to one rule: every address Google knows must still work after launch, either as the same page or through a permanent redirect to its closest new page. Most ranking drops after a redesign come from missing redirects, cut text or a test block left switched on. Follow these steps in order:
+
+1. **Save the old site and its numbers** before anything changes.
+2. **List every old address**, not just the menu pages.
+3. **Build a redirect map**: one old address, one new address.
+4. **Carry over what Google reads**: titles, descriptions, headings, text that ranks.
+5. **Test the new site** against the map before launch.
+6. **Switch on the redirects** at the moment of launch.
+7. **Remove the test block** that hid the new site from Google.
+8. **Submit the new sitemap** and inspect your main pages in Search Console.
+9. **Watch the first 4 weeks** and change nothing else big.
+
+## Will a website redesign affect SEO?
+
+Yes, but how much depends on what changes. Think of it as three separate changes that often get bundled together:
+
+| What changes | Risk to rankings | What protects you |
+| --- | --- | --- |
+| The look only (same addresses, same text) | Low | A launch-day test |
+| The text on pages that rank | Medium | Carrying the ranking text over |
+| The page addresses | High | A complete redirect map |
+
+The look is the part owners worry about, and it's the part Google cares least about. Google ranks a page for what it says and for the links pointing at it. When the address of that page disappears, both are lost at once: the text is gone and the links point at nothing.
+
+That's why the steps below spend most of their time on addresses. If you're still deciding whether a redesign is worth it at all, run the tests in my list of [signs your website needs a redesign](/blog/signs-your-website-needs-a-redesign) first.
+
+## Website redesign without losing SEO: the steps before launch
+
+**Step 1. Save the old site and its numbers.** In Google Search Console, open the Performance report, set the date range to the last 12 months and export the pages tab. That file shows which pages bring clicks, and it's your "before" picture. Write down this month's enquiries or orders too. Then ask your developer for a full copy of the old site that could go back online if needed.
+
+**Step 2. List every old address.** The menu shows a fraction of your pages. Combine three sources in one spreadsheet column:
+
+- the old sitemap (usually at `/sitemap.xml`),
+- the pages in the Search Console export from step 1,
+- addresses people actually share: links in your Google Business Profile, social media bios, email signatures and printed flyers.
+
+Remove duplicates. For a small business site this is often a few dozen rows. A store can have hundreds, because every product and category is its own address.
+
+**Step 3. Build the redirect map.** Next to each old address, write the new one. More on this in the next section, because this is where most redesigns go wrong.
+
+**Step 4. Carry over what Google reads.** For every page in your Search Console export with real clicks, copy the page title, the description, the headings and the paragraphs that answer the searcher's question. A redesign often replaces a detailed service page with one stylish sentence and a photo. The design improved; the reason the page ranked was deleted.
+
+Keep the links between pages as well. If ten pages linked to your main service page before, they should after.
+
+**Step 5. Test the new site against the map.** While the new site is still on its test address, open each old path on it and check where it lands. Check one more thing: test copies are usually hidden from Google on purpose, with a `noindex` tag or a block in `robots.txt`. Note exactly how yours is hidden, so it can be removed on launch day. My guide to the [Next.js sitemap and robots.txt](/blog/nextjs-sitemap-and-robots-txt) shows what both files should look like on a live site.
+
+## How do you build a redirect map for a redesign?
+
+A **redirect map for a redesign** is a spreadsheet with two main columns: the old address and the new address it should send people to. The developer turns each row into a permanent redirect. Here's a filled-in example with the cases that cause trouble:
+
+```text
+Old address                     New address                    Case
+/about-us                       /about-us                      Same page, no redirect needed
+/our-services/roof-repair       /services/roof-repair          Moved: redirect
+/services/gutters               /services/roof-repair          Merged: thin page into the stronger one
+/shop/old-product-name          /shop/category/rings           Dropped product: its category
+/collections/Bridal             /collections/bridal            Renamed: capital letter only
+/contact/                       /contact                       Trailing slash: pick one and redirect the other
+/2019-christmas-offer           (none)                         Nothing close: let it show "not found"
+```
+
+Four rules decide the hard rows:
+
+1. **Closest match, not the home page.** A dropped product goes to its category. Google's guide to [redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) explains how it treats permanent redirects; sending everything to the home page helps nobody find what they clicked for.
+2. **One hop only.** Old address to final address. A chain (A to B to C) slows the page and is easy to break the next time something moves.
+3. **Small differences count.** `/Bridal` and `/bridal`, or a slash at the end, are different addresses to a server. Pick one form and redirect the other.
+4. **"Not found" is allowed.** An expired offer page with no replacement can return a proper not-found page. That's honest, and better than pretending it moved.
+
+<FromMyWork title="What a large catalogue adds to the map">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/nagina.webp"
+  alt="Nagina Jewels online jewellery store home page with bridal and kundan categories"
+  width={1440}
+  height={1177}
+  caption="Nagina Jewels: an online jewellery store with a large catalogue, built at Devrex Digital."
+/>
+
+A brochure site has a few addresses. A store like [the Nagina Jewels online jewellery store](/work/nagina-jewels) has several kinds: categories such as earrings and necklaces, collections such as bridal and kundan, a page for every product in a large catalogue, and sale campaigns that come and go.
+
+When I plan a store, I list addresses by kind, not one by one. Each kind gets its own rule in the map: categories keep their names where possible, products keep their links or go to the new product page, and finished sale campaigns point to the category they promoted. That way a catalogue of hundreds of products needs a handful of rules plus a short list of exceptions, and nothing is left out by accident.
+</FromMyWork>
+
+## Do I need 301 redirects when redesigning?
+
+You need them for every address that changes. A **301 redirect** is a permanent forwarding instruction: the server tells the browser, and Google, "this page now lives over there". Google then moves the old page's place in search results to the new address over time.
+
+You don't need any if every address stays exactly the same. That's the safest redesign of all, and it's worth asking your developer for. Changing `/our-services/roof-repair` to `/services/roof-repair` looks tidier, but it adds a redirect and a small risk for no benefit to customers.
+
+How long to keep **301 redirects after redesign**? Google's guide to [site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) says as long as possible, generally at least 1 year. I leave them in place for good. Old links in emails, posts and other websites keep getting clicked long after Google has caught up.
+
+## What should launch day look like?
+
+Order matters on the day. Do these in sequence, and tick each one off:
+
+- [ ] Redirects are switched on before the new site takes the domain
+- [ ] The test block (`noindex` tag or `robots.txt` rule) is removed
+- [ ] Ten old addresses from your Search Console export open the right new pages
+- [ ] The new sitemap lists only new, working addresses and is submitted in Search Console
+- [ ] Your three or four most important pages are checked with URL Inspection in Search Console
+- [ ] Forms, phone and WhatsApp links work on a phone
+- [ ] Analytics counts a visit from your own phone
+
+The test block is the line to read twice. A site that's still hidden from Google after launch slowly drops out of the results, and nothing on the page looks wrong to you or your customers. If you want a second pair of eyes, the [free SEO audit tool](/tools/free-seo-audit) shows whether a page can be indexed and what title and description Google will see.
+
+For a store, run real test orders as well, using my [ecommerce website launch checklist](/blog/ecommerce-website-launch-checklist).
+
+## How do you keep rankings after relaunch in the first 4 weeks?
+
+Some movement is normal while Google finds the redirects and reads the new pages. The goal is to tell normal from a fault. To **keep rankings after relaunch**, check this once a week:
+
+| When | Check in Search Console | Normal | A fault to fix now |
+| --- | --- | --- | --- |
+| Week 1 | Pages report: "not found" errors | A few old addresses you chose to drop | Addresses from your top pages list |
+| Week 2 | Sitemap status and indexed pages | New pages slowly being indexed | "Couldn't fetch", or pages marked as blocked |
+| Week 3 | Clicks by page vs your export | Small ups and downs on some pages | A top page with clicks near zero |
+| Week 4 | Total clicks vs the same weeks before | Roughly level, or recovering | A steady fall with no sign of recovery |
+
+Each fault has a usual cause. A top page at zero clicks is often a missing or wrong redirect, or a page whose text was cut. A steady fall across the whole site points to something site-wide: the test block, a sitemap full of redirects, or titles left as "Home" on every page.
+
+If you sell online and the new pages are slower than the old ones, that's another site-wide cause; my list of [fixes for a slow ecommerce website](/blog/slow-ecommerce-website-fix) goes through them in order.
+
+## What if traffic drops after the redesign?
+
+Don't redesign again. Work through the causes from most to least likely:
+
+1. **Open your top ten pages from the export** using their old addresses. Any that don't land on the right new page need a redirect today.
+2. **Check that the site can be indexed.** Run URL Inspection on the home page and one service page in Search Console. "Blocked" or "excluded by noindex" means the test block is still on.
+3. **Compare the text.** Put the old and new versions of your best page side by side. If the new one lost the paragraphs that answered the searcher's question, put them back.
+4. **Check titles and descriptions.** Every page needs its own, not the template's default.
+5. **Wait out the rest.** Once those four are clean, give Google time to process the move before you judge the result.
+
+This order works as a short **SEO migration checklist** for later projects too. Keep the spreadsheet from step 2; the next redesign starts from it.
+
+<MyTake>
+Change one big thing at a time. A new design on the same addresses is a small, safe project. A new design, new addresses, a new domain and rewritten text on the same day is four projects, and if traffic drops you can't tell which one did it. If you want all of it, launch the design first, let the numbers settle, then do the rest. It feels slower and saves weeks of guessing.
+</MyTake>
+
+The [complete guide to a small business website redesign](/blog/website-redesign-for-small-business) covers the rest of the project: whether to refresh or rebuild, prices and timelines. If you want the new site built with the redirect map from day one, my [Next.js website service](/services/nextjs-websites) starts at $400 for up to 5 pages, and an online store with an admin dashboard starts at $1,000.

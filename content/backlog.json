@@ -1725,9 +1725,10 @@
         "do i need 301 redirects when redesigning?"
       ],
       "angle": "A launch-day order of work (crawl, redirect map, titles, schema, sitemap, Search Console) taken from how I moved this site to Next.js without changing a URL, plus what to watch in the first 4 weeks.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "website-redesign-without-losing-seo",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-19"
     },
     {
       "keyword": "website redesign cost",
