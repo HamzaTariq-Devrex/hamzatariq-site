@@ -2347,6 +2347,816 @@
       "status": "queued",
       "publishedSlug": null,
       "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+    },
+    {
+      "keyword": "client portal for small business",
+      "title": "Client Portal for a Small Business: Build, Buy or Skip",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "buy",
+      "funnel": "consideration",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "business owner",
+      "secondary": [
+        "custom client portal",
+        "customer portal cost",
+        "client login area for website",
+        "build vs buy client portal"
+      ],
+      "questions": [
+        "do i need a client portal?",
+        "how much does a custom client portal cost?",
+        "what should a client portal include?"
+      ],
+      "angle": "Starts with who should skip it (email and a shared folder still work), then splits a portal into view-only, upload and approve levels, each mapped to the dashboard ($1,200) or web app ($2,500) starting price. No claim of a past portal project.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "woocommerce vs custom ecommerce website",
+      "title": "WooCommerce vs Custom Ecommerce Website: Which Fits?",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "compare",
+      "funnel": "consideration",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "woocommerce alternatives for small business",
+        "custom online store vs woocommerce",
+        "woocommerce maintenance",
+        "is woocommerce good for small business"
+      ],
+      "questions": [
+        "is woocommerce or a custom store better?",
+        "when should i leave woocommerce?",
+        "is a custom online store more expensive than woocommerce?"
+      ],
+      "angle": "Compares by who does the weekly upkeep and which features need a plugin, using real custom store prices from $1,000 and features live in client stores; says plainly when WooCommerce is the better choice. Links to the WordPress migration post instead of repeating it.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "live chat vs ai chatbot",
+      "title": "Live Chat vs AI Chatbot: Which Does Your Site Need?",
+      "cluster": "ai-chatbots",
+      "pillar": "ai-chatbot-for-small-business",
+      "role": "supporting",
+      "intent": "compare",
+      "funnel": "consideration",
+      "category": "ai-chatbots",
+      "targetPage": "/services/ai-chatbots",
+      "reader": "business owner",
+      "secondary": [
+        "chatbot or live chat for small business",
+        "ai chatbot with human handover",
+        "website chat for small business",
+        "live chat staffing"
+      ],
+      "questions": [
+        "is live chat better than a chatbot?",
+        "can i use live chat and a chatbot together?",
+        "when should a chatbot hand over to a person?"
+      ],
+      "angle": "Decides by who answers at the hours visitors write, not by features: a table of question types that a bot should answer, a person should answer, or the page itself should answer, plus WhatsApp as the low-cost middle option.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "lovable website not showing on google",
+      "title": "Lovable Website Not Showing on Google? Fix It",
+      "cluster": "react-seo",
+      "pillar": "react-seo-guide",
+      "role": "supporting",
+      "intent": "fix",
+      "funnel": "consideration",
+      "category": "react-nextjs-seo",
+      "targetPage": "/services/react-nextjs-seo",
+      "reader": "founder",
+      "secondary": [
+        "lovable seo",
+        "ai built website seo",
+        "lovable app not indexed",
+        "seo for ai website builders"
+      ],
+      "questions": [
+        "why is my lovable website not on google?",
+        "can google index a lovable site?",
+        "do i need to rebuild my ai-built website for seo?"
+      ],
+      "angle": "For founders who built a site with an AI builder: a page-source check that shows whether Google gets real text, fixes in order of effort, and when a move to server-rendered pages (from $800) is worth it. Check Lovable's current docs, since its rendering options change.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "take over an existing next.js project",
+      "title": "Take Over an Existing Next.js Project: What It Takes",
+      "cluster": "hire-developer",
+      "pillar": "hire-nextjs-developer",
+      "role": "supporting",
+      "intent": "hire",
+      "funnel": "decision",
+      "category": "hiring",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "founder",
+      "secondary": [
+        "new developer for existing website",
+        "inherited next.js codebase",
+        "developer disappeared mid project",
+        "fix or rebuild existing code"
+      ],
+      "questions": [
+        "can a new developer take over my website?",
+        "what does a developer need to take over a project?",
+        "is it cheaper to rebuild or take over old code?"
+      ],
+      "angle": "Written for the owner, not the developer: what access and files to collect first, a small paid first task that shows the state of the code, and signs that rebuilding costs less than repairing.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "switch web developers mid project",
+      "title": "Switch Web Developers Mid Project Without Losing Work",
+      "cluster": "remote-developer",
+      "pillar": "working-with-a-remote-web-developer",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "decision",
+      "category": "hiring",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "business owner",
+      "secondary": [
+        "change web developer",
+        "web developer stopped responding",
+        "fire a freelance developer",
+        "half finished website project"
+      ],
+      "questions": [
+        "how do i change web developers in the middle of a project?",
+        "what should i get from my old developer?",
+        "what do i do if my developer stops replying?"
+      ],
+      "angle": "Order of actions for the week you decide to leave: what to save, what to settle and what to say, before looking for someone new. Neutral on ownership: follow the written agreement. The technical takeover stays in its own post.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "retool vs custom dashboard",
+      "title": "Retool vs Custom Dashboard: Which One to Pay For",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "compare",
+      "funnel": "consideration",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "business owner",
+      "secondary": [
+        "retool alternative for small business",
+        "low code internal tools",
+        "internal tool builder vs custom",
+        "appsmith vs custom build"
+      ],
+      "questions": [
+        "is retool worth it for a small business?",
+        "when should i build a custom dashboard instead of retool?",
+        "can customers use a retool app?"
+      ],
+      "angle": "Existing comparisons are written by tool vendors for engineering teams. This one is for an owner without developers on staff: who builds it, who fixes it, who logs in, and the point where a $1,200 custom dashboard is simpler.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "multi currency ecommerce website",
+      "title": "Multi Currency Ecommerce Website: What It Takes",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "currency selector for online store",
+        "sell internationally online store",
+        "show prices in local currency",
+        "international ecommerce website"
+      ],
+      "questions": [
+        "how do i show prices in different currencies on my website?",
+        "should i convert prices automatically or set them by hand?",
+        "do customers pay in their own currency?"
+      ],
+      "angle": "Built on two live client stores with a currency selector (Palfrey & Gulabo with PKR and GBP pricing, Enlighten with worldwide delivery): set prices versus converted prices, and what the checkout, shipping and product schema need.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "how to test an ai chatbot",
+      "title": "How to Test an AI Chatbot Before It Goes Live",
+      "cluster": "ai-chatbots",
+      "pillar": "ai-chatbot-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "decision",
+      "category": "ai-chatbots",
+      "targetPage": "/services/ai-chatbots",
+      "reader": "business owner",
+      "secondary": [
+        "chatbot testing checklist",
+        "chatbot test questions",
+        "ai chatbot quality check",
+        "chatbot launch checklist"
+      ],
+      "questions": [
+        "how do i test a chatbot before launch?",
+        "what questions should i ask to test my chatbot?",
+        "how often should i retest my chatbot?"
+      ],
+      "angle": "A copyable test sheet for an owner, grouped by risk: prices, things you don't offer, off-topic, rude, misspelled and handover questions, with a pass rule for each. Most checklists are for QA teams or a vendor's own tool.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "soft 404 errors in react apps",
+      "title": "Soft 404 Errors in React Apps: Causes and Fix",
+      "cluster": "react-seo",
+      "pillar": "react-seo-guide",
+      "role": "supporting",
+      "intent": "fix",
+      "funnel": "awareness",
+      "category": "react-nextjs-seo",
+      "targetPage": "/services/react-nextjs-seo",
+      "reader": "developer or owner",
+      "secondary": [
+        "react 404 page seo",
+        "soft 404 google search console",
+        "single page app 404 status code",
+        "next.js notfound status"
+      ],
+      "questions": [
+        "what is a soft 404?",
+        "why does google report soft 404 on my react site?",
+        "how do i return a real 404 in react?"
+      ],
+      "angle": "Fix first: how to check the status code your missing pages really send, then the fix for a client-side React app, a static host and Next.js notFound(), with working code and what to expect in Search Console.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+    },
+    {
+      "keyword": "custom crm for small business",
+      "title": "Custom CRM for a Small Business: When It Makes Sense",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "buy",
+      "funnel": "consideration",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "business owner",
+      "secondary": [
+        "simple crm for small business",
+        "build your own crm",
+        "crm vs spreadsheet",
+        "custom crm cost"
+      ],
+      "questions": [
+        "should i build a custom crm?",
+        "how much does a custom crm cost?",
+        "what does a small business crm need?"
+      ],
+      "angle": "Tells most readers to use a ready-made CRM first, then shows the few cases a custom one wins (customers, orders and enquiries already in your own system), with the smallest useful version priced from the $1,200 dashboard. No claim of a past CRM project.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "whatsapp ordering for online store",
+      "title": "WhatsApp Ordering for an Online Store: How to Set It Up",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "whatsapp order button",
+        "order on whatsapp website",
+        "whatsapp ecommerce",
+        "whatsapp checkout vs cart"
+      ],
+      "questions": [
+        "how do i take orders on whatsapp from my website?",
+        "is whatsapp ordering better than a checkout?",
+        "how do i keep track of whatsapp orders?"
+      ],
+      "angle": "From client stores that take orders on WhatsApp (Dulhahouse, Nakhrabys): what the prefilled message should contain, when to use it beside a normal checkout, and how to stop orders getting lost in the chat list.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "content to train a website chatbot",
+      "title": "Content to Train a Website Chatbot: What to Collect",
+      "cluster": "ai-chatbots",
+      "pillar": "ai-chatbot-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "ai-chatbots",
+      "targetPage": "/services/ai-chatbots",
+      "reader": "business owner",
+      "secondary": [
+        "chatbot training data for small business",
+        "write chatbot answers",
+        "chatbot faq content",
+        "prepare content for ai chatbot"
+      ],
+      "questions": [
+        "what information does a chatbot need?",
+        "how do i write content for a chatbot?",
+        "how do i keep chatbot answers up to date?"
+      ],
+      "angle": "A fill-in worksheet an owner completes before the build: prices, limits, policies, things you don't do, and the handover line, with weak and strong example answers. The how-it-works post explains the technology; this one is the homework.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "next.js hreflang for multiple languages",
+      "title": "Next.js hreflang for Multiple Languages: Setup Guide",
+      "cluster": "react-seo",
+      "pillar": "react-seo-guide",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "react-nextjs-seo",
+      "targetPage": "/services/react-nextjs-seo",
+      "reader": "developer or owner",
+      "secondary": [
+        "hreflang tags next.js",
+        "multilingual seo next.js",
+        "next.js alternates languages",
+        "international seo for react sites"
+      ],
+      "questions": [
+        "how do i add hreflang in next.js?",
+        "do i need hreflang for uk and us english?",
+        "what happens if hreflang is wrong?"
+      ],
+      "angle": "Working App Router code for alternates.languages and the sitemap, plus the business question guides skip: when a second language ($250 add-on) earns its keep and when one English site for several countries is enough.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "web developer job post example",
+      "title": "Web Developer Job Post Example That Gets Good Replies",
+      "cluster": "hire-developer",
+      "pillar": "hire-nextjs-developer",
+      "role": "supporting",
+      "intent": "hire",
+      "funnel": "consideration",
+      "category": "hiring",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "business owner",
+      "secondary": [
+        "how to write a web developer job post",
+        "freelance developer job description",
+        "upwork web developer job post",
+        "what to write when hiring a developer"
+      ],
+      "questions": [
+        "how do i write a job post for a web developer?",
+        "what should a freelance web developer job post include?",
+        "why do i get so many bad applications?"
+      ],
+      "angle": "From the side of the developer who reads these posts: which lines make a good developer skip, which make them reply, and a copyable post for a small fixed-price project, with cost and red flags sections.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "custom inventory management system",
+      "title": "Custom Inventory Management System: Cost and Fit",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "buy",
+      "funnel": "consideration",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "store owner",
+      "secondary": [
+        "inventory dashboard for small business",
+        "stock management web app",
+        "inventory software vs spreadsheet",
+        "inventory system cost"
+      ],
+      "questions": [
+        "how much does a custom inventory system cost?",
+        "when should i stop tracking stock in a spreadsheet?",
+        "what should an inventory system track?"
+      ],
+      "angle": "Built around the moments stock goes wrong (two channels, returns, sizes and colours) and the smallest system that prevents each, using the order and stock dashboard on the Nakhrabys store as the example and real starting prices.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "product page design for ecommerce",
+      "title": "Product Page Design for Ecommerce: What to Show First",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "product page layout",
+        "product page best practices small store",
+        "mobile product page",
+        "product page trust signals"
+      ],
+      "questions": [
+        "what should a product page include?",
+        "what goes above the fold on a product page?",
+        "how many photos does a product need?"
+      ],
+      "angle": "Decides the order of a phone screen by the question a buyer asks at that moment, with examples from live client stores by product type (made to order, sizes, gifts), instead of a long list of elements.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "ai chatbot for ecommerce website",
+      "title": "AI Chatbot for an Ecommerce Website: Jobs It Can Do",
+      "cluster": "ai-chatbots",
+      "pillar": "ai-chatbot-for-small-business",
+      "role": "supporting",
+      "intent": "buy",
+      "funnel": "consideration",
+      "category": "ai-chatbots",
+      "targetPage": "/services/ai-chatbots",
+      "reader": "store owner",
+      "secondary": [
+        "chatbot for online store",
+        "ecommerce chatbot cost",
+        "order status chatbot",
+        "product recommendation chatbot"
+      ],
+      "questions": [
+        "what can a chatbot do on an online store?",
+        "how much does an ecommerce chatbot cost?",
+        "can a chatbot check order status?"
+      ],
+      "angle": "Splits the jobs by what they connect to: delivery and return questions work from page content (from $350), order status needs access to orders and is quoted as a feature, and refunds stay with a person. No claim of a past store chatbot project.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "next.js duplicate content issues",
+      "title": "Next.js Duplicate Content Issues and How to Fix Them",
+      "cluster": "react-seo",
+      "pillar": "react-seo-guide",
+      "role": "supporting",
+      "intent": "fix",
+      "funnel": "consideration",
+      "category": "react-nextjs-seo",
+      "targetPage": "/services/react-nextjs-seo",
+      "reader": "developer or owner",
+      "secondary": [
+        "duplicate pages without canonical",
+        "url parameters duplicate content",
+        "canonical tags app router",
+        "filter pages seo"
+      ],
+      "questions": [
+        "why does google say duplicate without user-selected canonical?",
+        "how do i set a canonical url in next.js?",
+        "do filter urls hurt seo?"
+      ],
+      "angle": "Fix first, by source of the duplicate: www and non-www, trailing slash, filter and sort parameters, preview deployments and copied titles, with the App Router code for each and how to confirm it in Search Console.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "import excel data into a web app",
+      "title": "Import Excel Data Into a Web App Without a Mess",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "business owner",
+      "secondary": [
+        "excel to database migration",
+        "clean spreadsheet data before import",
+        "csv import web app",
+        "move data from google sheets to database"
+      ],
+      "questions": [
+        "how do i move my excel data into a web app?",
+        "how do i clean a spreadsheet before importing it?",
+        "can i keep using excel after the move?"
+      ],
+      "angle": "The replace-spreadsheets post covers whether to move; this is the data itself: a cleaning checklist an owner can do in the sheet, a trial import, and how to run both for a short overlap without two versions of the truth.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "cash on delivery ecommerce website",
+      "title": "Cash on Delivery Ecommerce Website: Setup and Risks",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "cash on delivery checkout",
+        "cod order confirmation",
+        "reduce fake cod orders",
+        "payment options for online store"
+      ],
+      "questions": [
+        "how does cash on delivery work on a website?",
+        "how do i reduce fake cash on delivery orders?",
+        "should i offer cash on delivery and cards?"
+      ],
+      "angle": "From client stores that sell with cash on delivery (J-Line by Jannat, Tulua Wear, Charah Gar): the checkout fields, confirmation step and order statuses that keep refused parcels down. No invented refusal rates.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "ai chatbot privacy for websites",
+      "title": "AI Chatbot Privacy for Websites: What to Tell Visitors",
+      "cluster": "ai-chatbots",
+      "pillar": "ai-chatbot-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "decision",
+      "category": "ai-chatbots",
+      "targetPage": "/services/ai-chatbots",
+      "reader": "business owner",
+      "secondary": [
+        "chatbot gdpr",
+        "is my chatbot data safe",
+        "chatbot privacy notice",
+        "chat transcripts data protection"
+      ],
+      "questions": [
+        "does a website chatbot need a privacy notice?",
+        "where do chatbot conversations go?",
+        "is an ai chatbot gdpr compliant?"
+      ],
+      "angle": "Follows one message from the visitor to the AI provider, the database and the owner's inbox, so the owner knows what to ask and what to tell visitors, with a plain notice to adapt. Not legal advice; links official guidance.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "react seo after a redesign",
+      "title": "React SEO After a Redesign: Why Traffic Dropped",
+      "cluster": "react-seo",
+      "pillar": "react-seo-guide",
+      "role": "supporting",
+      "intent": "fix",
+      "funnel": "decision",
+      "category": "react-nextjs-seo",
+      "targetPage": "/services/react-nextjs-seo",
+      "reader": "business owner",
+      "secondary": [
+        "lost traffic after moving to react",
+        "rankings dropped after new website",
+        "react rebuild seo problems",
+        "recover seo after relaunch"
+      ],
+      "questions": [
+        "why did my traffic drop after moving to react?",
+        "how do i recover rankings after a react rebuild?",
+        "should i go back to my old website?"
+      ],
+      "angle": "For sites that lost traffic when an old site was replaced with a React app: how to tell a rendering problem from a redirect problem in a few checks, then the fix for each. The redesign post covers planning; this one is the rescue.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "sales dashboard for small business",
+      "title": "Sales Dashboard for a Small Business: What to Show",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "awareness",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "business owner",
+      "secondary": [
+        "sales dashboard examples",
+        "small business kpi dashboard",
+        "daily sales report dashboard",
+        "what to track in a sales dashboard"
+      ],
+      "questions": [
+        "what should a sales dashboard show?",
+        "which numbers should a small business track daily?",
+        "can i build a sales dashboard from a spreadsheet?"
+      ],
+      "angle": "Starts from the decision each number changes, and drops any number that changes none. Includes a one-screen layout for a store and for a service business, and the point where a spreadsheet chart is still enough.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "clothing store website cost",
+      "title": "Clothing Store Website Cost: Sizes, Stock and Photos",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "buy",
+      "funnel": "decision",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "fashion website cost",
+        "online boutique website price",
+        "clothing website features",
+        "how to start an online clothing store website"
+      ],
+      "questions": [
+        "how much does a clothing store website cost?",
+        "what features does a clothing website need?",
+        "how long does it take to build an online boutique?"
+      ],
+      "angle": "Prices the things only clothing needs (sizes, stock per size, exchanges, lookbooks, made to order) on top of the $1,000 store package, with examples from the many fashion stores built at Devrex Digital.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "how to measure chatbot performance",
+      "title": "How to Measure Chatbot Performance: 5 Useful Numbers",
+      "cluster": "ai-chatbots",
+      "pillar": "ai-chatbot-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "decision",
+      "category": "ai-chatbots",
+      "targetPage": "/services/ai-chatbots",
+      "reader": "business owner",
+      "secondary": [
+        "chatbot metrics for small business",
+        "is my chatbot working",
+        "chatbot analytics",
+        "chatbot leads tracking"
+      ],
+      "questions": [
+        "how do i know if my chatbot is working?",
+        "which chatbot metrics matter?",
+        "how often should i read chatbot conversations?"
+      ],
+      "angle": "For an owner with a handful of chats a day, where percentages mean little: what to count, what to read, and a short weekly routine that turns unanswered questions into website content. No outside benchmarks.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "hire a developer to fix a website",
+      "title": "Hire a Developer to Fix a Website: Cost and Steps",
+      "cluster": "hire-developer",
+      "pillar": "hire-nextjs-developer",
+      "role": "supporting",
+      "intent": "hire",
+      "funnel": "decision",
+      "category": "hiring",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "business owner",
+      "secondary": [
+        "website repair developer",
+        "fix my website freelancer",
+        "small website fixes cost",
+        "developer for website bugs"
+      ],
+      "questions": [
+        "how much does it cost to fix a website?",
+        "where do i find a developer for small website fixes?",
+        "should i fix or replace my website?"
+      ],
+      "angle": "Small jobs are hard to place because developers can't judge the risk. Shows how to describe a fault so it can be priced, when a $150 audit comes first, and when the fix list adds up to a rebuild.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "offshore web developer for uk business",
+      "title": "Offshore Web Developer for a UK Business: What to Check",
+      "cluster": "remote-developer",
+      "pillar": "working-with-a-remote-web-developer",
+      "role": "supporting",
+      "intent": "hire",
+      "funnel": "consideration",
+      "category": "hiring",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "business owner",
+      "secondary": [
+        "hire offshore developer uk",
+        "outsource web development uk",
+        "overseas web developer for uk company",
+        "web developer outside the uk"
+      ],
+      "questions": [
+        "is it safe for a uk business to hire an offshore developer?",
+        "how do i pay an overseas developer from the uk?",
+        "how much does an offshore web developer cost?"
+      ],
+      "angle": "From work for UK clients such as Ascendant Consulting: what differs for a UK buyer (GBP to USD quotes, working hours, personal data leaving the UK), fixed starting prices, and checks before the first payment. Country level only, no cities.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "approval workflow web app",
+      "title": "Approval Workflow Web App: Replace Email Sign-Offs",
+      "cluster": "dashboards",
+      "pillar": "custom-web-app-for-small-business",
+      "role": "supporting",
+      "intent": "learn",
+      "funnel": "consideration",
+      "category": "dashboards",
+      "targetPage": "/services/dashboards",
+      "reader": "business owner",
+      "secondary": [
+        "approval process software small business",
+        "purchase approval system",
+        "custom workflow software",
+        "automate approvals"
+      ],
+      "questions": [
+        "how do i replace email approvals with software?",
+        "what does an approval system need?",
+        "do small teams need workflow software?"
+      ],
+      "angle": "Maps one real-life approval (request, check, decision, record) on paper first, then shows which step software should take over, the status list and history it needs, and when a shared form is enough. Priced from published dashboard rates.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
+    },
+    {
+      "keyword": "online jewellery store website",
+      "title": "Online Jewellery Store Website: Features That Sell",
+      "cluster": "ecommerce",
+      "pillar": "custom-ecommerce-website-guide",
+      "role": "supporting",
+      "intent": "buy",
+      "funnel": "consideration",
+      "category": "nextjs-websites",
+      "targetPage": "/services/nextjs-websites",
+      "reader": "store owner",
+      "secondary": [
+        "jewellery ecommerce website",
+        "jewelry website cost",
+        "jewellery website features",
+        "sell jewellery online website"
+      ],
+      "questions": [
+        "what does a jewellery website need?",
+        "how much does an online jewellery store cost?",
+        "how do i show jewellery well online?"
+      ],
+      "angle": "Built on Nagina House of Jewels (large catalogue, bridal and kundan collections, sale campaigns) with the client's own review: how to organise a big catalogue, which details buyers ask for, and prices from the $1,000 store package.",
+      "status": "queued",
+      "publishedSlug": null,
+      "source": "Service-page buyer questions (assistant and Search Console data not available in this run, 2026-12-21)"
     }
   ]
 }
