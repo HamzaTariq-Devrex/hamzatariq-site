@@ -1781,9 +1781,10 @@
         "can i still edit content after leaving wordpress?"
       ],
       "angle": "Who should stay on WordPress and who should move, what happens to posts, URLs and editing (the +$150 CMS add-on), and the redirect steps, without repeating the general WordPress vs Next.js comparison.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "wordpress-to-nextjs-migration",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-23"
     },
     {
       "keyword": "why is my website so slow",

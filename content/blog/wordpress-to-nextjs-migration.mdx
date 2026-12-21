@@ -1,0 +1,192 @@
+---
+title: "WordPress to Next.js Migration: When It Pays Off"
+seoTitle: "WordPress to Next.js Migration: Cost and Steps"
+description: "WordPress to Next.js migration with real prices from $400: who should move, who should stay, what happens to plugins and posts, and the redirects to copy."
+keyword: "wordpress to next.js migration"
+category: nextjs-websites
+cluster: website-redesign
+role: supporting
+intent: buy
+funnel: consideration
+secondary: ["move wordpress site to next.js", "replace wordpress with next.js", "wordpress site too slow", "headless wordpress vs next.js"]
+trust: "I build custom Next.js websites for a living and have shipped 45+ live production sites at Devrex Digital as the sole frontend developer on each build, so I also say below when WordPress is the better choice."
+tags: [wordpress, next.js, migration, website redesign, pricing]
+published: 2026-12-23
+faq:
+  - q: "How much does it cost to move a WordPress site to Next.js?"
+    a: "With me, a rebuilt site starts at $400 for up to 5 pages, plus $50 for each extra page and $150 if you want to edit content yourself. An online store with an admin dashboard starts at $1,000. Every project is quoted after a free call."
+  - q: "Will my site go offline during the move?"
+    a: "It shouldn't need to. The new site is built and tested on a separate address while WordPress keeps running, and the domain is pointed at it when everything passes. Keep the old site available until you've checked the new one."
+  - q: "Can I keep WordPress as the editor and use Next.js for the site?"
+    a: "Yes, that's called headless WordPress. Writers keep the screens they know and Next.js shows the pages. You still have a WordPress install to update and protect, so it suits teams that publish often more than small business sites."
+  - q: "What happens to my blog comments?"
+    a: "They're in the WordPress export, so they can be shown as plain text under each post. New comments would need a separate tool. Many business sites have few real ones and drop them."
+  - q: "Do I need to change my domain name or email?"
+    a: "No. The domain stays the same and only points to a new host. Tell your developer if your email runs on the same hosting account as WordPress, because it must be kept or moved before that account is closed."
+---
+
+A **WordPress to Next.js migration** pays off when your site changes rarely, is slow because of its theme and plugins, and brings in customers through search. With me it starts at **$400** for up to 5 pages, plus **$50** for each extra page and **$150** if you want to edit the content yourself. If several people publish every week, or the site is one part of a plugin such as a course platform, stay on WordPress.
+
+| Your situation | Best move |
+| --- | --- |
+| Service business, text changes a few times a year | Move |
+| Slow after you've already removed plugins and changed host | Move |
+| You want a dashboard, customer logins or custom ordering | Move |
+| Several writers publishing every week | Stay, or keep WordPress as the editor only |
+| Site depends on a course, membership or forum plugin | Stay |
+| Fast enough, brings enquiries, you like editing it | Stay |
+
+I sell the "move" option, so test my answer against the "stay" rows first.
+
+## Should I move my WordPress site to Next.js?
+
+Only if you can name the problem the move solves. "It's more modern" isn't one. These are:
+
+- **Updates break things.** A plugin update takes down a form or a layout, and you find out from a customer.
+- **You've hit the theme's limits.** Each small design change needs another plugin or a workaround.
+- **The site has to do something new.** Orders, bookings, a customer area or a dashboard would mean more plugins on a stack that's already fragile.
+- **It's slow, and the usual fixes haven't helped.**
+
+Take the last one seriously before you spend money. If your **WordPress site is too slow**, try three cheaper things in this order: remove plugins you don't use, shrink the images on your main pages, and move to better hosting. Test again after each step. Some sites are fine after the first two.
+
+If they aren't, the weight is usually in the theme or page builder, and no setting removes that. Then a rebuild is the honest fix. For the general comparison of the two platforms, read [Next.js vs WordPress for a business website](/blog/nextjs-vs-wordpress-for-business-website); the rest of this guide is about the move itself.
+
+## How much does it cost to replace WordPress with Next.js?
+
+A migration is a rebuild that reuses your content. The design, pages and features are built again in code, so it costs the same as a new site of that size. Here's a worked example for a service business with 8 pages that wants to keep editing its own text:
+
+```text
+Business website, up to 5 pages ........ $400
+3 extra pages × $50 ..................... $150
+Content editing (CMS) ................... $150
+-------------------------------------------------
+Starting total .......................... $700
+Payment: 50% upfront, 50% on delivery
+Included: 2 revision rounds, 30 days of free bug fixes
+```
+
+Three things push a WordPress move above that kind of total:
+
+1. **A large blog.** Old posts share one layout, so they aren't designed one by one, but they still have to be moved, cleaned and checked. Ask how they're counted, because a bidder who prices each post like a page will be far more expensive.
+2. **Plugins that do real work.** A contact form is routine. A booking calendar or a price calculator is a feature, quoted as one.
+3. **A shop.** Products, orders and customers put it in a different package: my stores with an admin dashboard start at $1,000 and take 2–3 weeks.
+
+A site of up to 5 pages usually takes 5–7 days once the content is ready. The [website redesign cost breakdown](/blog/website-redesign-cost) explains the remaining lines you'll see in a quote.
+
+## Will I lose content moving from WordPress?
+
+Not the text. WordPress has a built-in export (Tools, then Export) that saves your posts, pages, comments and categories in one file. [WordPress's own guide to the export screen](https://wordpress.org/documentation/article/tools-export-screen/) shows where it is. Run it today, even if you never move. It's a useful backup.
+
+The surprises are in what that file doesn't carry in a usable form:
+
+| Part of your site | What happens in the move |
+| --- | --- |
+| Post and page text | Comes across in the export |
+| Images | The file lists where they are; the images themselves are copied separately |
+| Shortcodes, such as `[gallery]` or `[contact-form]` | Arrive as raw text in brackets; each one is replaced |
+| Page builder layouts | Rebuilt; the words are kept, the arrangement isn't |
+| SEO titles and descriptions | Kept by your SEO plugin, so they're copied over on purpose |
+| Contact forms | Rebuilt, and tested with a real message |
+| Old form entries | Often stored by the form plugin; save them before you cancel hosting |
+| Users and passwords | Editors get new logins; customer accounts need their own plan |
+
+The shortcode row causes the ugliest mistakes. A post that looked fine in WordPress shows `[button link="..."]` to visitors on the new site. After the move, search the new content for square brackets. It takes a minute and finds nearly all of them.
+
+## What happens to your WordPress plugins?
+
+They stay behind. A plugin only runs inside WordPress. That sounds alarming until you list yours, because most plugins on a business site fall into three groups:
+
+- **No longer needed.** Caching, image compression, database clean-up and page builder add-ons exist to fix or extend WordPress. Without WordPress, there's nothing for them to do.
+- **Built into the new site.** Titles, descriptions, the sitemap, redirects and social preview images are part of the code.
+- **Real features.** Forms, bookings, shops, memberships, newsletters. Each needs a decision: rebuild it, connect an outside service, or drop it.
+
+Go through your plugin list and write one of those three beside each name before you ask for quotes. The third group is your actual project. If it's long, that's a sign you may be better off staying.
+
+## Which redirects does a WordPress site need?
+
+More than the pages in your menu. WordPress creates addresses by itself, and Google may know all of them: categories, tags, authors, dates, image pages and short links such as `/?p=123`. Most migration guides cover posts and pages, then stop.
+
+This Next.js config handles the usual ones. It assumes your old posts had the date in the address and the new ones live under `/blog`:
+
+```ts
+// next.config.ts
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  async redirects() {
+    return [
+      // /2023/05/roof-repair-tips -> /blog/roof-repair-tips
+      {
+        source: "/:year(\\d{4})/:month(\\d{2})/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+      // Archives WordPress made for you
+      { source: "/category/:path*", destination: "/blog", permanent: true },
+      { source: "/tag/:path*", destination: "/blog", permanent: true },
+      { source: "/author/:path*", destination: "/about", permanent: true },
+      // A short link you know people still use: /?p=123
+      {
+        source: "/",
+        has: [{ type: "query", key: "p", value: "123" }],
+        destination: "/blog/roof-repair-tips",
+        permanent: true,
+      },
+    ];
+  },
+};
+
+export default config;
+```
+
+If a category page brings visitors from Google, give it a real page on the new site instead of sending it to `/blog`. The [Next.js redirects documentation](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects) explains the matching rules.
+
+Two smaller details are easy to miss:
+
+- **The slash at the end.** WordPress addresses usually end in `/`, and Next.js removes it by default with a redirect. It works, but every old link takes an extra hop. If you want the addresses to stay exactly as they were, switch on the [trailingSlash setting](https://nextjs.org/docs/app/api-reference/config/next-config-js/trailingSlash).
+- **Image addresses.** Pictures live under `/wp-content/uploads/`. If your photos bring visitors from image search, or other sites use them, keep that folder path on the new site.
+
+The full order of work, from saving your numbers to the weeks after launch, is in my plan for a [website redesign without losing SEO](/blog/website-redesign-without-losing-seo). Follow it alongside this list.
+
+## Can I still edit content after leaving WordPress?
+
+Yes, if you ask for it at the start. There are three ways to do it, and the right one depends on how often you really change something. Look at the dates on your last few edits before you choose.
+
+- **You send changes to your developer.** Fine for a site that changes a few times a year. There's no editor to pay for or learn.
+- **You get a content editor.** You log in and change text, prices, photos and posts yourself. With me it adds $150.
+- **You keep WordPress just for writing.** Your team uses the same screens, and Next.js shows the result.
+
+That third option is where the phrase **headless WordPress vs Next.js** comes from, and it's a slightly wrong question. They're two halves of one setup: WordPress stores the content and Next.js displays it. The benefit is that writers learn nothing new. The price is that you now look after two systems, and one of them still needs its updates and its security. For a team of writers it can be worth it. For a business site with a few pages, it keeps the part you wanted to leave.
+
+<FromMyWork title="The kind of site that's simple to move">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/outrex.webp"
+  alt="Outrex outsourcing company website home page with a bold dark design"
+  width={1440}
+  height={861}
+  caption="Outrex: a website for a BPO and outsourcing company, built at Devrex Digital."
+/>
+
+[The Outrex outsourcing company website](/work/outrex) wasn't a WordPress migration. I'm showing it because its shape is the one I'd call easy to move: services, industries, reasons to choose the company, and clear routes to get in touch.
+
+Nothing on that list depends on a plugin. If your WordPress site has the same parts, you're moving words, pictures and one form. If yours also has a shop, a course and a members' area, you're moving three products, and the quote should say so.
+</FromMyWork>
+
+## WordPress to Next.js migration checklist
+
+Tick these off before you move a WordPress site to Next.js or sign a quote for it:
+
+- [ ] I can name the problem the move solves, and I've tried the cheaper fixes.
+- [ ] I've run the WordPress export and saved a copy of the uploads folder.
+- [ ] Every plugin is marked "not needed", "built in" or "real feature".
+- [ ] Old form entries and customer data are saved.
+- [ ] I know which old addresses bring visitors.
+- [ ] We've agreed how I'll edit content afterwards.
+- [ ] Ownership and handover of the code and accounts are agreed in writing.
+- [ ] The old hosting stays paid until the new site has been checked, email included.
+
+<MyTake>
+Try to save the WordPress site first. Delete the plugins nobody can explain, fix the images and see how it feels on your phone. If that solves it, you've saved the cost of a rebuild. If it doesn't, you now have a shorter plugin list and lighter images, and both make the move easier. The migration I'd turn down is one where the owner can't tell me what's wrong with the current site.
+</MyTake>
+
+Not sure which side you're on? Run your address through the [free SEO audit tool](/tools/free-seo-audit) and see what it finds. The [small business website redesign guide](/blog/website-redesign-for-small-business) covers the wider project, and my [Next.js website packages](/services/nextjs-websites) list what each starting price includes.
