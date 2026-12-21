@@ -2076,9 +2076,10 @@
         "how do i decide what goes in my mvp?"
       ],
       "angle": "A scoping worksheet that maps each feature to the quote (logins, roles, payments, admin) so founders see which cuts move a custom web app closer to its $2,500 starting price.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "how-to-scope-an-mvp-web-app",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-21"
     },
     {
       "keyword": "next.js and supabase for startup mvp",

@@ -1,0 +1,198 @@
+---
+title: "How to Scope an MVP Web App (Without Overbuilding)"
+seoTitle: "How to Scope an MVP Web App: Steps + Template"
+description: "How to scope an MVP web app in six steps: a worksheet showing which features raise the quote, which cuts save nothing, and a one-page scope document to copy."
+keyword: "how to scope an mvp web app"
+category: dashboards
+cluster: startups
+role: supporting
+intent: learn
+funnel: consideration
+secondary: ["mvp feature list", "mvp scope document", "what to include in an mvp", "cut mvp features"]
+trust: "I handle requirements, scoping, build and launch myself, and I've shipped 45+ live production websites at Devrex Digital as the sole frontend developer on each build."
+tags: [startups, mvp, web apps, scope, founders]
+published: 2026-12-21
+howto:
+  name: "Scope an MVP web app"
+  steps:
+    - name: "Name one user and one job"
+      text: "Write a single sentence that says who uses version one and what they get done with it."
+    - name: "Walk the job from start to finish"
+      text: "List every step that user takes, from arriving to getting the result. These steps are your first feature list."
+    - name: "Sort every other idea"
+      text: "For each remaining feature, choose build it, do it by hand, or wait."
+    - name: "Mark what raises the quote"
+      text: "Tag features that add a user type, a payment flow, an outside service or admin screens."
+    - name: "Give each postponed feature a trigger"
+      text: "Write what has to happen before you pay for it."
+    - name: "Put it on one page"
+      text: "Write the scope document, including the list of things you are not building, and send it for a quote."
+faq:
+  - q: "How many features should an MVP have?"
+    a: "Count jobs, not features. Version one should let one kind of user finish one job. The features are whatever steps that job needs, and nothing that serves a second job."
+  - q: "Who should write the MVP scope?"
+    a: "The founder writes the first draft, because only you know the customer and the job. The developer then adds the hidden work, questions the big items and turns it into a quote."
+  - q: "Is a scope document the same as a specification?"
+    a: "No. A scope document says what version one does and doesn't do, in plain words. A specification describes how it's built. You need the first one to get a quote; the developer writes the second."
+  - q: "Can the scope change after the build starts?"
+    a: "Yes, in writing. Swap the new item for something of similar size that isn't built yet, move it to version two, or agree a price for it before work on it starts."
+  - q: "How long does a web app take once the scope is fixed?"
+    a: "With me, a custom web app usually takes 4–8 weeks and starts at $2,500. The number of user types, outside services and business rules decides where yours lands."
+---
+
+**How to scope an MVP web app:** choose one kind of user, write down the one job they come to do, and build only the steps that job needs. Everything else is done by hand or waits. In order:
+
+1. **Name one user and one job** in a single sentence.
+2. **Walk the job** from arriving to getting the result, and list each step.
+3. **Sort every other idea:** build it, do it by hand, or wait.
+4. **Mark what raises the quote:** user types, payments, outside services, admin screens.
+5. **Give each postponed feature a trigger**, so "later" means something.
+6. **Put it on one page** and send that for a quote.
+
+A custom web app starts at $2,500 with me. The steps below show which decisions keep yours near that number, and which cuts save nothing at all.
+
+## How do I decide what goes in my MVP?
+
+Start with a person, not a list. A list of features has no natural end. A person doing one job does: they arrive, they do something, they get a result, they leave.
+
+Here's an invented product to show the method. A founder wants an app for dog walkers. The first idea has owner accounts, walker accounts, live maps, card payments, reviews, a chat, reports and a referral scheme.
+
+The job sentence cuts through that: *"A dog owner books a walk with our walkers and knows when it's done."* Now walk it:
+
+- The owner signs in.
+- They add their dog and address.
+- They pick a time that's free.
+- They get a confirmation.
+- Someone marks the walk as done, and the owner gets a message.
+
+That's version one. Nothing in the walk needs a map, a review or a referral. If a step disappears and the owner can still book a walk and hear it's finished, the step wasn't part of the job.
+
+Labels such as "must have" and "nice to have" don't do this work for you. To the person who thought of them, all the features are must-haves. Ask a harder question: *at which step does the user get stuck without it?* If you can't point to the step, it isn't in version one.
+
+## Which features raise the quote, and which don't?
+
+Founders tend to cut small things, such as a filter or a profile photo, and keep the big ones without noticing. The size of a feature on your list says little about the work behind it. This worksheet shows what each kind of feature adds, and what can stand in for it:
+
+| Feature | What it really adds | Effect on the quote | Stand-in for version one |
+| --- | --- | --- | --- |
+| Sign-in by email | Accounts, password resets | Part of the base | None: keep it |
+| A second type of user | Its own screens, rules and testing | Raises it a lot | You act for that side by hand |
+| Staff roles | Who can see and change what | Raises it | One admin: you |
+| Card payments | Refunds, failed cards, receipts | Raises it | Invoice or payment link |
+| Subscriptions | Plans, upgrades, cancellations | Raises it a lot | One price, billed by hand |
+| Admin screens | A second app only you see | Raises it | Edit records in the database's table view |
+| Calendar or map connection | Another company's system, and its errors | Raises it, per connection | Copy it across yourself |
+| Rules with many exceptions | Each exception is built and tested | Raises it | One rule for everybody |
+| Email for the key event | One message, one trigger | Small | Keep it |
+| Phone layout | Normal part of the build | None | Keep it |
+| Your colours and logo | Normal part of the build | None | Keep it |
+| More records | Nothing until you're very large | None | Keep it |
+
+Read the third column before you argue about anything. Removing the phone layout or the brand colours makes the product worse and saves you nothing. Removing a second type of user takes out whole screens, plus the rules about who sees what.
+
+In the dog walking example, walker accounts go. The founder has three walkers and a messaging app. They can forward bookings and mark walks as done themselves until that gets painful.
+
+The [breakdown of MVP web app development cost](/blog/mvp-web-app-development-cost) puts prices beside each stage, from a test page to a full web app.
+
+## What features should an MVP have, whatever it does?
+
+Some things aren't on anyone's list, because no customer asks for them. They still belong in version one, since adding them later means reworking what's already built:
+
+- **Private data stays private.** One customer must never see another's records. In a Supabase database this is done with [row level security, rules kept in the database itself](https://supabase.com/docs/guides/database/postgres/row-level-security), so a mistake on a screen doesn't open the door.
+- **Clear errors.** When a form fails, the user knows what to fix.
+- **A way to reach you.** A WhatsApp link or an email address is enough.
+- **One number you can count.** Finished bookings, sent requests, whatever the job sentence promises.
+- **A way to correct mistakes.** Users will type the wrong date. You need to be able to change it, even if that's [in the database's own table editor](https://supabase.com/docs/guides/database/tables).
+
+If you're deciding what to include in an MVP and one of these is competing with a feature, the feature loses.
+
+<FromMyWork title="A booking that ends with a person, on purpose">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/trekkerz.webp"
+  alt="The Trekkerz Pakistan travel agency home page with tour packages and trip booking options"
+  width={1440}
+  height={1657}
+  caption="The Trekkerz Pakistan: a tour agency website built at Devrex Digital."
+/>
+
+[The Trekkerz Pakistan tour agency website](/work/the-trekkerz-pakistan) is a website, not an MVP, but it shows the "by hand" column at work. Travellers look through tour packages, customise a trip and then book by phone call or WhatsApp.
+
+The site does the part a page does well: showing the options. A person does the part that needs judgement: agreeing the trip. A startup can draw the same line in version one, and automate the second half once the conversations start to repeat themselves.
+</FromMyWork>
+
+## How do you cut MVP features without losing the point?
+
+Cut from the top of the quote, not from the bottom of the list. Work in this order and stop when the budget fits:
+
+1. **Cut a user type.** Marketplaces are the clearest case. Serve the buyers with software and the sellers with messages, or the other way round.
+2. **Cut a connection.** Each outside service has its own setup, limits and failures. Keep only the one the job can't happen without.
+3. **Cut exceptions.** Discounts for some customers, different rules on weekends, special cases for one partner. Launch with one rule.
+4. **Cut the screens only you will see.** You can live with a plain table for a while. Your users can't.
+5. **Cut comfort last.** Saved filters, dark mode and profile pictures are cheap, so removing them rarely changes a price.
+
+Then write a trigger beside everything you removed. "Later" is a wish. A trigger is a decision you've already made:
+
+- Walker accounts: *when forwarding bookings takes an hour a day.*
+- Card payments: *when chasing invoices delays walks.*
+- Reports: *when I've built the same spreadsheet three times.*
+
+Triggers also make the cuts easier to accept, especially between partners. Nobody lost the argument. The feature has a date with reality.
+
+<MyTake>
+When a scope is too big for its budget, I'd remove one whole type of user before trimming ten small features. It hurts more, because it feels like removing half the idea. But the small features were never the expensive part, and a product that serves one side properly teaches you more than one that half-serves both.
+</MyTake>
+
+## What goes in an MVP scope document?
+
+One page. Templates online run to ten sections because they're written for companies with product teams. A founder hiring one developer needs enough to get an honest quote and to settle a disagreement later. Copy this **MVP scope document** and fill it in:
+
+```text
+JOB
+[One kind of user] can [do one job] and gets [result].
+
+THE WALK
+1. They arrive and ...
+2. They ...
+3. They get ...
+
+BUILD NOW            DONE WHEN
+[feature]            [something I can try myself]
+[feature]            [something I can try myself]
+
+BY HAND FOR NOW      WHO DOES IT
+[feature]            [name]
+
+NOT BUILDING         TRIGGER
+[feature]            [what must happen first]
+
+MUST CONNECT TO:     [services, or "none"]
+DATA WE ALREADY HAVE: [files, records, or "none"]
+DECIDES:             [one name]
+BUDGET AND DATE:     [a range, and why the date matters]
+```
+
+Two parts earn their place more than the others.
+
+**"Done when"** replaces long descriptions. "Booking works" is an opinion. "I can book a slot on my phone, and the same slot is gone for the next person" is a test you can run without reading code.
+
+**"Not building"** prevents the most common argument, where you thought something was included and the developer thought it was obvious that it wasn't. Write down even the things you both agreed on aloud.
+
+If the idea itself is still loose, begin with the looser brief in my [guide to hiring a freelance web developer for startups](/blog/freelance-web-developer-for-startups). It has space for what you don't know yet.
+
+## How to scope an MVP web app: the last check before a quote
+
+Check your page against these before the first call:
+
+- [ ] A stranger can read the job sentence and explain the product back to you.
+- [ ] Every item under "build now" belongs to a step in the walk.
+- [ ] There's one type of user, or you can say why two are unavoidable.
+- [ ] Each outside service is named, not "some payment thing".
+- [ ] Every "done when" is something you can try yourself.
+- [ ] The "not building" list is longer than the "build now" list.
+- [ ] One person makes the final decision.
+
+If you can't tick the first box, more scoping won't help yet. The open question is about customers, and a [landing page that validates the startup idea](/blog/landing-page-to-validate-startup-idea) answers it for far less than an app: mine start at $400.
+
+Once the boxes are ticked, expect the developer to push back. Good questions at this stage are "what happens when a payment fails?" and "who fixes a wrong booking?". Those are the hidden parts of your **MVP feature list**, and it's better to meet them before the price is set.
+
+Send me a page like this and the free call goes straight to the difficult parts. A custom web app starts at $2,500 and usually takes 4–8 weeks, paid 50% upfront and 50% on delivery. If the walk shows that only your own team will ever log in, you may need a dashboard instead, which starts at $1,200. Both are covered on my [custom dashboard and web app development](/services/dashboards) page.
