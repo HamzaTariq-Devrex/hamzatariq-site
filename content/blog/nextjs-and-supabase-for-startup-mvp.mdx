@@ -1,0 +1,198 @@
+---
+title: "Next.js and Supabase for a Startup MVP: Pros and Limits"
+seoTitle: "Next.js and Supabase for a Startup MVP: Guide"
+description: "Next.js and Supabase for a startup MVP: which products it suits, which it doesn't, the limits you'll meet, and a test to check that customer data stays private."
+keyword: "next.js and supabase for startup mvp"
+category: dashboards
+cluster: startups
+role: supporting
+intent: compare
+funnel: consideration
+secondary: ["startup tech stack", "best stack for mvp", "supabase for startups", "next.js for saas"]
+trust: "I design the Supabase layer (logins, Postgres tables, storage and access rules) and build the Next.js and React screens on top for client projects at Devrex Digital, where I've shipped 45+ live production websites."
+tags: [startups, next.js, supabase, mvp, tech stack]
+published: 2026-12-23
+faq:
+  - q: "Can you build a SaaS with Next.js and Supabase?"
+    a: "Yes. Logins, customer teams, private data and an admin side all fit this stack well. Subscription billing comes from a payment provider you connect, and long background jobs need an extra tool."
+  - q: "Is Supabase free for a startup?"
+    a: "There's a free plan, and it's fine while you build and test. Move to a paid plan before real customers rely on the product, because free projects can be paused when they're quiet and don't come with downloadable backups."
+  - q: "Do I need a separate backend with Next.js and Supabase?"
+    a: "Usually not for a first version. Next.js runs the server code and Supabase handles the database, logins and files. A separate backend makes sense later, if one part of the product needs heavy or constant processing."
+  - q: "Can I move away from Supabase later?"
+    a: "The data moves easily, because it's a standard Postgres database that other hosts can run. Logins, file storage and any code written for Supabase's own tools take more work, so ask your developer to keep those in one place."
+  - q: "What does an MVP on this stack cost?"
+    a: "With me, a custom web app starts at $2,500 and usually takes 4–8 weeks. An internal dashboard with no outside users starts at $1,200 and takes 2–4 weeks. Every project is quoted after a free call."
+---
+
+**Next.js and Supabase for a startup MVP** is a good default. Choose it when your product runs in a browser and people log in to work with records: orders, projects, bookings, clients. Next.js builds the pages and the server code. Supabase provides the database, logins, file storage and access rules. It's the wrong choice for a native mobile app that must work offline, for heavy video or data processing, or for an idea you haven't tested yet.
+
+| What you're building | Best stack for the MVP |
+| --- | --- |
+| A web product where customers log in and manage records | Next.js and Supabase |
+| A public site plus a private admin side | Next.js and Supabase |
+| A phone app that must work without signal | A mobile stack, often with Firebase |
+| Heavy processing: video, large imports, data science | A separate backend for that part |
+| A quick demo for a few conversations | A no-code tool |
+| An idea nobody has asked for yet | One landing page, no app |
+
+I build with this stack, so read the last four rows as carefully as the first two.
+
+## What tech stack should a startup use?
+
+One your developer has already shipped with, that needs as few separate parts as possible. That matters more than any brand name on the list.
+
+A **startup tech stack** has to do six jobs. Here's who does each one in this setup, and what goes wrong for your customers if it's done badly:
+
+| Job | Who does it | If it's set up badly |
+| --- | --- | --- |
+| Pages and app screens | Next.js | Slow, or invisible to Google |
+| Server code and rules | Next.js | Anyone can trigger actions they shouldn't |
+| Storing records | Supabase (Postgres) | Numbers that don't add up |
+| Logins | Supabase Auth | Locked-out users |
+| Private data | Supabase access rules | One customer sees another's records |
+| Files and images | Supabase Storage | Private files open to anyone with the link |
+
+The gain is in the first column being covered by two tools and one codebase. A change to a screen, the rule behind it and the data it saves can be made and tested together. With a separate frontend, backend and login service, the same change touches three projects.
+
+The other common options have their place. A no-code builder is quicker for a demo, and harder to bend once your workflow gets unusual. A separate custom backend gives full control, and adds a second system to build and look after before you have users. If you're weighing the database side only, I compare [Supabase and Firebase for a business app](/blog/supabase-vs-firebase-for-business-app) in detail.
+
+## Is Next.js and Supabase for a startup MVP a good fit for SaaS?
+
+Yes, for most first versions. **Next.js for SaaS** works because the product has two halves with opposite needs. The marketing pages must be public, fast and readable by Google. The app must be private and different for each person. Next.js can serve both from the same project.
+
+The part that needs real care is customers who are *companies*. As soon as an account has several people in it, each record belongs to a team, not to a person. Get that right in the first week, because changing it later touches nearly every table.
+
+Here's the core of it, small enough to read. Three tables: teams, who belongs to them, and the records they own.
+
+```sql
+create table teams (
+  id uuid primary key default gen_random_uuid(),
+  name text not null
+);
+
+create table members (
+  team_id uuid not null references teams (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  primary key (team_id, user_id)
+);
+
+create table projects (
+  id uuid primary key default gen_random_uuid(),
+  team_id uuid not null references teams (id) on delete cascade,
+  title text not null
+);
+
+-- Lock all three. With no policy, a locked table shows nothing.
+alter table teams enable row level security;
+alter table members enable row level security;
+alter table projects enable row level security;
+
+-- You can see your own memberships.
+create policy "read own memberships" on members
+for select to authenticated
+using ( user_id = (select auth.uid()) );
+
+-- You can see projects that belong to a team you're in.
+create policy "team reads its projects" on projects
+for select to authenticated
+using (
+  team_id in (
+    select team_id from members where user_id = (select auth.uid())
+  )
+);
+
+-- You can add projects, but only to a team you're in.
+create policy "team adds projects" on projects
+for insert to authenticated
+with check (
+  team_id in (
+    select team_id from members where user_id = (select auth.uid())
+  )
+);
+```
+
+In plain words: every project carries the ID of the team that owns it, and the database checks your membership before it hands over a single row. A mistake on a page can't show one company's projects to another, because the page never receives them.
+
+Notice what isn't there. No rule lets people add themselves to a team, so nobody can. Invitations go through server code that checks who's asking. That's the kind of gap to ask your developer about.
+
+<FromMyWork title="A public side, a private side, one set of data">
+<Figure
+  src="/images/work/nakhra.webp"
+  alt="Nakhrabys women's clothing store home page with matching sets and everyday wear"
+  width={1440}
+  height={1500}
+  caption="Nakhrabys: an online clothing store with an admin dashboard for orders and stock, built at Devrex Digital."
+/>
+
+[The Nakhrabys women's clothing store](/work/nakhrabys) is a shop, not a startup product, but it has the same two halves. Shoppers browse sets and kaftans, keep a wishlist and order on WhatsApp. The owner works on a private side, in a dashboard for orders and stock.
+
+Both halves work from the same products and stock, and only the owner's side should be able to change them. When I plan a project like this, I write down who may see and who may change each kind of record before I draw a screen. For a startup, that list is short and takes one conversation. It's also the hardest thing to add afterwards.
+</FromMyWork>
+
+## Is Supabase production ready?
+
+The platform is. Your project may not be, because several things a live product needs are left for someone to switch on. Supabase publishes its own list for [going into production](https://supabase.com/docs/guides/deployment/going-into-prod), and it's worth sending to your developer. The points a founder should know:
+
+- **Access rules are per table.** Each table exposed to the browser needs them switched on and written. One forgotten table is one open door.
+- **Login emails need your own email service.** Supabase recommends connecting one for a live product. Skip it and sign-up emails can be limited or land in spam, which looks to users like a broken product.
+- **The free plan is for building.** Quiet projects can be paused, and you can't download backups on it. Budget for a paid plan from launch.
+- **Backups need a test.** Ask when a restore was last tried, not whether backups exist.
+
+**Supabase for startups** goes wrong in the same way each time: the product works in the demo, with one account, and nobody has logged in as a second customer.
+
+### The two-account test
+
+You can check the most important part yourself, without reading code:
+
+1. Create two accounts with different email addresses, for two made-up companies.
+2. In the first account, add a record with a name you'll recognise.
+3. Open that record and copy its address from the browser.
+4. Log in as the second company in a private window and paste the address.
+5. Search and export from the second account as well.
+
+You should get "not found" or an empty list every time. If the other company's record appears anywhere, stop inviting users until it's fixed. Repeat the test after each new feature.
+
+## What are the limits of Next.js and Supabase?
+
+Every stack has them. These are the ones that matter to a small product, and when you'd notice:
+
+| Limit | You'll meet it when | What to do |
+| --- | --- | --- |
+| Long jobs get cut off | You import big files or build large reports while the user waits | Run the job in the background with a queue or workflow tool |
+| Works poorly offline | Your users work in places with no signal | Choose a mobile stack from the start |
+| Access rules take skill | More user types and exceptions appear | Keep roles few, and test with two accounts |
+| Two or three separate bills | You leave the free plans | Set spending alerts on the hosting and the database |
+| Some lock-in | You want to change hosts | Data moves as standard Postgres; logins and files take more work |
+
+The first one surprises people. Hosts such as Vercel stop server code that runs too long; the current numbers are in [Vercel's function limits](https://vercel.com/docs/functions/limitations). Saving an order takes a moment and never comes near them. Turning a huge spreadsheet into thousands of records might. If your product's main job is that kind of work, say so on the first call, since it changes the design.
+
+What probably won't limit you is the number of users. Founders ask "will it scale?" before anyone has signed up. A plain, well-organised Postgres database carries a young product a long way. Confusing data and missing rules cause trouble much sooner than traffic does.
+
+## Which settings should be done before launch?
+
+Send this to whoever is building your product and ask for a yes beside each line:
+
+- [ ] Row level security is on for every table the browser can reach.
+- [ ] The two-account test passes for viewing, searching and exporting.
+- [ ] The secret key is used only in server code, never in the browser.
+- [ ] Private files are in a private storage bucket.
+- [ ] Login and reset emails come from our own domain.
+- [ ] The database and hosting are on paid plans, with spending alerts.
+- [ ] A backup has been restored once, as a test.
+- [ ] Database changes are saved as files, so the setup can be rebuilt.
+- [ ] We've agreed in writing who holds the code and accounts, and how handover works.
+
+A developer who knows the stack can answer all nine in a few minutes. Vague answers to the first three are a reason to pause the launch.
+
+<MyTake>
+Don't choose a developer because they use this stack, and don't force it on one who doesn't. The best stack for an MVP is the one your developer has already taken live more than once. An experienced person with a different, ordinary stack will serve you better than somebody learning Supabase's access rules on your customers' data. Where I would push back is on anything that needs several services and a server to maintain before you have ten users.
+</MyTake>
+
+## What to decide before you pick the stack
+
+The stack is the second decision. The first is what version one does, because that tells you whether you need logins and teams at all. My worksheet on [how to scope an MVP web app](/blog/how-to-scope-an-mvp-web-app) gets you there on one page. If you're still finding out whether people want it, a [landing page that tests the startup idea](/blog/landing-page-to-validate-startup-idea) needs none of the above.
+
+For the people side, my [guide to freelance web developers for startups](/blog/freelance-web-developer-for-startups) covers who to hire at each stage and how to run the work.
+
+With me, a custom web app on Next.js and Supabase starts at $2,500 and usually takes 4–8 weeks. The [custom dashboard and web app service](/services/dashboards) page shows the process and what's included.

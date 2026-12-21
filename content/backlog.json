@@ -2105,9 +2105,10 @@
         "what tech stack should a startup use?"
       ],
       "angle": "The same stack runs this site's AI assistant, leads and admin dashboard, so the post shows real tables, row-level security and auth from production, plus when the stack is the wrong choice.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "nextjs-and-supabase-for-startup-mvp",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-23"
     },
     {
       "keyword": "what pages a startup website needs",
