@@ -1,0 +1,122 @@
+---
+title: "Why Is My Website So Slow? 7 Causes and How to Fix Them"
+seoTitle: "Why Is My Website So Slow? 7 Causes and Fixes"
+description: "Why is my website so slow? The 7 usual causes in order of impact, the line each one shows in a free speed report, and which you can fix yourself today."
+keyword: "why is my website so slow"
+category: nextjs-websites
+cluster: website-redesign
+role: supporting
+intent: fix
+funnel: awareness
+secondary: ["slow website fix", "website loading slowly on mobile", "speed up business website", "slow website losing customers"]
+trust: "I've built 45+ live production websites in React and Next.js since 2023, including image-heavy ecommerce stores at Devrex Digital, and I built the free SEO audit tool that runs Google's mobile speed test on any page."
+tags: [page speed, website speed, core web vitals, small business, mobile]
+published: 2026-12-25
+faq:
+  - q: "Why does my website take so long to load?"
+    a: "Usually because the first screen carries too much: a large photo or slider at the top, plus plugins, chat widgets and tracking scripts that all load before the page settles. Shrinking that top image and removing scripts you don't use are the two fixes that help most sites first."
+  - q: "How do I check my website speed for free?"
+    a: "Run your busiest page through Google's PageSpeed Insights or my free SEO audit tool, on the mobile test. Then open the same page on an ordinary phone with wifi off and see how long it takes before you can read and tap."
+  - q: "Will better hosting fix a slow website?"
+    a: "Only when the server is the slow part, which shows as a long wait before anything appears at all. If the page starts quickly but fills in slowly, the cause is in the page itself (images, scripts, theme), and a bigger hosting plan won't change it."
+  - q: "Why is my website slow on mobile but fast on my computer?"
+    a: "Phones have slower processors and often slower connections, and your computer has probably cached your own site. Speed tests use a mid-range phone on a throttled connection on purpose, because that is closer to what most visitors have."
+  - q: "How much does it cost to fix a slow website?"
+    a: "Image and plugin fixes are often free if you do them yourself. If the theme or the way the site is built is the cause, a rebuild is the real fix: with me a landing page or portfolio website starts at $400 and an ecommerce store with an admin dashboard at $1,000, quoted after a free call."
+---
+
+**Why is my website so slow?** In most small business sites it's one of three things: a huge image or slider at the top of the page, too many plugins and outside scripts (chat widgets, trackers, pop-ups), or a heavy theme or page builder. Fix them in that order. Shrink the top image first, then remove every script that doesn't earn money, then test again on a phone. If the page is still slow after that, the cause is how the site was built, and the slow website fix is a rebuild rather than more patches.
+
+| Cause, by impact | Where it shows in a speed report | Who can fix it |
+| --- | --- | --- |
+| 1. Huge top image, slider or video | Largest Contentful Paint is slow; image size and format warnings | You, usually today |
+| 2. Too many plugins and outside scripts | Total Blocking Time is high; "third parties" and unused JavaScript warnings | You, by removing; a developer to load the rest later |
+| 3. Heavy theme or page builder | Unused CSS and JavaScript even on a simple page | A rebuild |
+| 4. Page built in the browser by JavaScript | Blank screen until scripts run; little or no content in the HTML | A developer (server rendering) |
+| 5. Preloader that hides the page | Largest Contentful Paint waits for the preloader to finish | A developer, often in an hour |
+| 6. Fonts from outside servers, too many weights | Text appears late or jumps; font display warnings | A developer |
+| 7. Slow hosting or no caching | A long wait before anything appears; slow server response warnings | Your host or a developer |
+
+## Why is my website so slow? The 7 causes in order
+
+**1. A huge image, slider or video at the top.** The first big thing a visitor sees is usually the last thing to load. A photo uploaded straight from a camera or a stock site can be many times larger than the space it fills on a phone. Sliders make it worse, because they load several of those photos at once. It's a very common cause, and the cheapest to fix: resize the image to the size it's shown at, save it as WebP, and make sure it isn't set to load "lazily", since it's needed first.
+
+**2. Plugins, apps and outside scripts.** Each chat widget, analytics tag, pop-up, review badge and social feed brings its own code from another company's server, and the phone has to run all of it. One is fine. A long list of them, several doing the same job, is how a simple site ends up feeling sluggish when you tap. List them all, remove the ones nobody can name a reason for, and ask a developer to load the rest after the page has appeared.
+
+**3. A heavy theme or page builder.** Multipurpose themes ship code for every layout they offer, and builders wrap each block in extra layers. Your five-page site downloads the code for dozens of features it doesn't use. You can't fix that from inside the theme, which is why this cause often decides whether to repair or rebuild.
+
+**4. Pages built in the browser.** Some newer sites, especially single-page React apps, send the phone an almost empty page and build the content with JavaScript once it arrives. On a slow phone, visitors stare at a blank or half-drawn screen. My free SEO audit tool has a check for exactly this, "content in the HTML", and the fix is server rendering, which my guide to [React vs Next.js for SEO](/blog/react-vs-nextjs-for-seo) explains.
+
+**5. A preloader.** A logo animation or spinner that covers the page "while it loads" usually makes it slower, because the content can't count as shown until the cover lifts. When my audit tool finds a weak mobile score, "avoid preloaders that hide content" is one of the fixes it suggests.
+
+**6. Fonts.** Fonts loaded from another company's server, in many weights, delay the text or make it jump when they arrive. Two or three weights, served from your own site, is plenty for a business website.
+
+**7. Hosting and caching.** The top search results for this question come from hosting companies, so they put hosting near the top. It does matter when the server is slow: you wait a long time before anything appears at all. But if the page starts quickly and then fills in slowly, the problem is one of the six causes above, and a bigger plan won't change it.
+
+## How do I check my website speed?
+
+Use a free test and a real phone, in that order:
+
+1. **Run the mobile test.** Put your busiest page (often the home page, or your top service or product page) into [Google's PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about) or my [free SEO audit tool](/tools/free-seo-audit), which runs the same Google mobile test plus a check of what Google can read.
+2. **Look at the real-user section first, if there is one.** It shows how the page has loaded for actual visitors over recent weeks. Small sites often don't have enough visits for it to appear; that's normal.
+3. **Then read the lab results.** Note which metric is marked red and match it to the table above. Largest Contentful Paint (when the biggest thing on screen appears) points to causes 1, 3, 4 and 5. Total Blocking Time (how long the page ignores taps) points to causes 2 and 3.
+4. **Open the page on an ordinary phone with wifi off.** Count until you can read the first screen and tap a button. Your own phone may have your site cached, so try a colleague's too.
+5. **Fix one cause, then test again.** Changing several things at once hides which one helped.
+
+Google's guide to [Largest Contentful Paint](https://web.dev/articles/lcp) explains that metric in more depth if you want the details behind step 3.
+
+## Why is my website loading slowly on mobile but not on my laptop?
+
+This is the most common surprise. Your laptop has a fast processor, a wired or strong wifi connection, and your site already stored from earlier visits. A visitor's phone has none of that. Speed tests deliberately copy a mid-range phone on a throttled mobile connection, which is why the score can look far worse than what you see at your desk.
+
+The causes that hit phones hardest are the ones that need processing: outside scripts (cause 2), heavy themes (cause 3) and pages built in the browser (cause 4). Images hurt on both, but more on a slow connection. If a site feels fine on your laptop and slow on your phone, start with the scripts.
+
+<FromMyWork title="A large catalogue that still has to load on a phone">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/nagina.webp"
+  alt="Nagina Jewels online jewellery store showing bridal and kundan categories"
+  width={1440}
+  height={1177}
+  caption="Nagina Jewels: a large jewellery catalogue organised so shoppers reach any category in a few taps, built at Devrex Digital."
+/>
+
+The [Nagina Jewels online jewellery store](/work/nagina-jewels) has exactly the profile that makes sites slow: a large product catalogue, bridal and kundan collections, sale campaigns on the first screen, and shoppers browsing on their phones.
+
+A catalogue like that is where speed is won or lost before any code exists, so these are the questions I settle on image-heavy stores at the design stage, not after launch:
+
+- **Is the top of the page one image or a slider?** One image sized for a phone screen loads far faster than a carousel of full-width photos.
+- **Do the product photos below the first screen wait until the shopper scrolls?** They should; the first screen should not.
+- **Is the content in the HTML?** Pre-rendered Next.js pages send the products and text with the page, instead of building them on the phone.
+- **Is there anything covering the page while it loads?** If so, it goes.
+
+It's cheaper to answer those at the start than to patch a slow store after launch.
+</FromMyWork>
+
+## Does a slow website hurt sales?
+
+It costs you in two ways, and only one of them is about Google.
+
+The direct cost is people. A visitor who taps your link from a search, an ad or Instagram and waits at a blank screen often goes back and taps the next result. You never see them in your enquiries, which is why a slow website losing customers is so hard to notice: the people who left can't complain.
+
+The Google cost is smaller than most people fear. Page experience, including the Core Web Vitals in your speed report, is one of many signals; Google still ranks the most relevant page first. A slow page won't vanish from search because of speed alone, but between two similar pages, the faster one has the edge, and it keeps more of the visitors it gets.
+
+So treat speed as a leak in your enquiries, not a score to perfect. The aim is a first screen that appears quickly and responds to taps, not a perfect number.
+
+## When does a slow website need a rebuild?
+
+Do the free fixes first: resize the top image, remove scripts you don't need, drop the preloader, and test again. If the page is now fast enough on a phone, you're done, and you've saved a project.
+
+A rebuild is the right slow website fix when:
+
+- **The report still blames code you can't touch:** unused CSS and JavaScript coming from the theme or builder.
+- **The site is built in the browser,** and the content isn't in the HTML at all.
+- **Every fix breaks something else,** because plugins depend on each other.
+- **You're paying for speed plugins** to undo the weight of other plugins.
+
+My checklist of [signs your website needs a redesign](/blog/signs-your-website-needs-a-redesign) puts "it stays slow after the easy fixes" next to the other reasons to rebuild, and my [website redesign cost guide](/blog/website-redesign-cost) shows what you'd pay. For the full process, start with the [website redesign guide for small business](/blog/website-redesign-for-small-business).
+
+<MyTake>
+I tell owners to give the free fixes one honest week. Shrink the top image, cut every script nobody can defend, delete the preloader and test on a phone. If it's fast now, keep your site and spend the money on content. If the report still points at the theme, stop buying speed plugins: you're paying to fight the way the site was built, and a lighter site will cost less than another year of patches.
+</MyTake>
+
+If you'd rather start fresh, my [Next.js website development](/services/nextjs-websites) service builds custom-coded sites with pre-rendered pages, sized images and no preloaders, so you can speed up your business website once instead of every few months.

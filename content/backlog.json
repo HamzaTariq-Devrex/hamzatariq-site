@@ -1809,9 +1809,10 @@
         "does a slow website hurt sales?"
       ],
       "angle": "Each cause is matched to what the owner sees in a free PageSpeed or SEO audit report, ordered by impact.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "why-is-my-website-so-slow",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-25"
     },
     {
       "keyword": "website redesign checklist",
