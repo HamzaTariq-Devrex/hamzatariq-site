@@ -2133,9 +2133,10 @@
         "do i need a blog on my startup website?"
       ],
       "angle": "A launch set that fits the 5 pages included in the landing page package, what to add later at $50 per page, and which pages help with search from day one.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "what-pages-a-startup-website-needs",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-25"
     },
     {
       "keyword": "code ownership with a freelance developer",
