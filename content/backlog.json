@@ -2190,9 +2190,10 @@
         "can a non-technical founder build an mvp?"
       ],
       "angle": "A decision based on stage: a freelancer with fixed quotes and 50/50 payments to reach a working MVP, and the point where a long-term technical hire makes more sense.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "technical-cofounder-vs-freelance-developer",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-27"
     },
     {
       "keyword": "how long does it take to build an mvp",
