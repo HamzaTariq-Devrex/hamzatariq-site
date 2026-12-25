@@ -1836,9 +1836,10 @@
         "what are the steps of a website redesign?"
       ],
       "angle": "A checklist split by who does each step (owner or developer) and when, built from my project process and terms: 50% upfront, 2 revision rounds, 30 days of free bug fixes after launch.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "website-redesign-checklist",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-27"
     },
     {
       "keyword": "redesign vs rebuild website",
