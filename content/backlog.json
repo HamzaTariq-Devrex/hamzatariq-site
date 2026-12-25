@@ -2401,9 +2401,10 @@
         "is a custom online store more expensive than woocommerce?"
       ],
       "angle": "Compares by who does the weekly upkeep and which features need a plugin, using real custom store prices from $1,000 and features live in client stores; says plainly when WooCommerce is the better choice. Links to the WordPress migration post instead of repeating it.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Service-page buyer questions, demand checked with web search 2026-12-21"
+      "status": "published",
+      "publishedSlug": "woocommerce-vs-custom-ecommerce-website",
+      "source": "Service-page buyer questions, demand checked with web search 2026-12-21",
+      "published": "2026-12-25"
     },
     {
       "keyword": "live chat vs ai chatbot",
