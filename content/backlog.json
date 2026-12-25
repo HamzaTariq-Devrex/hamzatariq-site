@@ -2164,7 +2164,8 @@
       "angle": "Ownership as a practical setup, not legal theory: which accounts (domain, hosting, database, GitHub) should be in the founder's name from day one and what a clean handover includes.",
       "status": "queued",
       "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "blockedBy": "TODO(owner): the planned angle (which accounts should be in the founder's name, clean handover) conflicts with the 2026-11-15 rule that Hamza keeps code and account ownership and posts never promise readers ownership; see OWNER_TODO.md"
     },
     {
       "keyword": "technical cofounder vs freelance developer",
