@@ -2219,9 +2219,10 @@
         "what delays an mvp launch?"
       ],
       "angle": "A week-by-week plan inside the 4–8 week custom web app timeline, and the founder-side decisions that keep it on schedule.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "how-long-does-it-take-to-build-an-mvp",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-29"
     },
     {
       "keyword": "waitlist page with email capture",
