@@ -1863,9 +1863,10 @@
         "can i keep my design and change the code?"
       ],
       "angle": "When to keep the design and rebuild only the code underneath, and when a full redesign pays off, with the questions to answer before choosing.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "redesign-vs-rebuild-website",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-29"
     },
     {
       "keyword": "mobile friendly website redesign",
