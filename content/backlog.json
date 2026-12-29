@@ -1891,9 +1891,10 @@
         "does google rank mobile friendly sites higher?"
       ],
       "angle": "A phone-first fix order (tap targets, text size, layout at 390px, images, menus) with the exact widths I test every page at, including laptop sizes most guides skip.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "mobile-friendly-website-redesign",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-31"
     },
     {
       "keyword": "core web vitals for business websites",

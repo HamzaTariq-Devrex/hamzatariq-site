@@ -1,0 +1,135 @@
+---
+title: "Mobile-Friendly Website Redesign: What to Fix First"
+seoTitle: "Mobile Friendly Website Redesign: Fix Order"
+description: "Mobile friendly website redesign, in the order that wins customers back: the phone fixes to make first, the screen sizes to test and when a redesign is cheaper."
+keyword: "mobile friendly website redesign"
+category: nextjs-websites
+cluster: website-redesign
+role: supporting
+intent: fix
+funnel: consideration
+secondary: ["website not mobile friendly", "fix website on phone", "mobile first redesign", "responsive website redesign"]
+trust: "I've shipped 45+ live production websites as the sole frontend developer on each build, and every Next.js site I deliver is built mobile-first with a responsive layout."
+tags: [mobile, redesign, responsive design, small business, seo]
+published: 2026-12-31
+faq:
+  - q: "Can I fix my website on my phone myself?"
+    a: "Some of it. On a website builder you can usually shorten text, swap a huge image, remove a pop-up and move the contact button up from the editor's phone view. Problems in the layout itself, like content wider than the screen or a menu that breaks, need someone who can edit the code or the theme."
+  - q: "How long does a mobile friendly website redesign take?"
+    a: "With me, a landing page or small business site of up to 5 pages takes 5–7 days, and an ecommerce store with an admin dashboard takes 2–3 weeks. Fixes to an existing site are quoted after I see it, because the time depends on how the current site is built."
+  - q: "Is responsive design the same as mobile friendly?"
+    a: "Not quite. Responsive design means one layout that adapts to any screen width. Mobile friendly means people can actually use it on a phone: readable text, buttons they can tap and a clear way to contact you. A responsive site can still be hard to use on a phone."
+  - q: "Do I need a separate mobile website?"
+    a: "No. A separate mobile site on its own address means two sets of pages to keep in sync, and Google ranks from the phone version, so anything missing there is missing in search. One responsive site is simpler and what I build."
+  - q: "What does a mobile first redesign cost?"
+    a: "With me, a landing page or portfolio site starts at $400, an ecommerce store with an admin dashboard at $1,000, and each page beyond the package is $50. Every project is quoted after a free call."
+---
+
+A **mobile friendly website redesign** should start with the problems that stop people on a phone from doing the one thing you need: calling, buying or asking for a quote. Fix them in this order: sideways scrolling, text too small to read, buttons too small to tap, the contact action out of reach, menus that break, forms and images, pop-ups, then speed. Many sites only need the first few fixes. A full redesign makes sense when the layout itself was never built for phones.
+
+The order, with what each problem looks like and what it usually takes:
+
+| Order | What you see on the phone | The fix | Small fix or redesign? |
+| --- | --- | --- | --- |
+| First | The page scrolls sideways or you have to pinch to read | Viewport tag, remove fixed widths | Small fix, unless the whole layout is fixed-width |
+| Second | Text is tiny or grey on white | Larger body text, stronger contrast | Small fix |
+| Third | You tap the wrong link or button | Bigger tap targets with space between | Small fix to medium |
+| Fourth | The call, WhatsApp or buy button is far down the page | Move it up, add a sticky bar | Small fix |
+| Fifth | The menu covers the page or won't close | Rebuild the menu | Medium |
+| Sixth | Forms are fiddly, images crop badly | Right keyboard per field, images sized per screen | Medium |
+| Seventh | A pop-up covers the page on arrival | Remove it or show it later | Small fix |
+| Eighth | Pages take long to show anything | See the speed causes | Small fix to rebuild |
+
+## Why does my website look bad on phones?
+
+Usually because it was designed on a big screen and squeezed down afterwards. The desktop layout came first, and the phone version is whatever happened when the columns stacked. That's how you get a website not mobile friendly in ways a desktop check never shows:
+
+- **No viewport tag, or fixed widths.** The page renders at desktop width and the phone shrinks it, so everything looks tiny. MDN's page on the [viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) shows the one line that tells the browser to use the phone's real width.
+- **Elements wider than the screen.** A wide table, a long word, a big image or an embedded map pushes the page sideways. One element is enough to make the whole page wobble when you scroll.
+- **Sections stacked in the wrong order.** On a laptop the photo sits beside the text. On a phone the photo goes first, and visitors scroll past a full screen of image before they read what you do.
+- **Desktop habits.** Hover menus, small links in a row and text over busy photos all work with a mouse and fail with a thumb.
+
+The fastest way to see it: take your own phone, hold it in one hand and try to contact yourself through your site with your thumb. Wherever you zoom, mis-tap or hunt for something is your fix list.
+
+## How do I make my website mobile friendly without starting over?
+
+Work through the table from the top, and check each fix on a real phone before moving on.
+
+1. **Stop the sideways scroll.** Add the viewport tag if it's missing, then find the element that sticks out (in Chrome, the device toolbar in developer tools shows it) and let it shrink or scroll inside its own box.
+2. **Make text readable.** Body text should be readable without zooming, with dark text on a light background or the reverse. Shorten long paragraphs; on a phone, three lines look like a wall.
+3. **Make buttons tappable.** Google's web.dev guide to [accessible tap targets](https://web.dev/articles/accessible-tap-targets) explains how large a target should be and how much space to leave between them. Links stacked close together in a footer are the usual culprit.
+4. **Put the contact action within reach.** On a phone, the first screen should say what you do and show one button: call, WhatsApp, book or buy. On service sites, a slim bar fixed to the bottom of the screen with that action keeps it one tap away.
+5. **Fix the menu.** It should open with one tap, cover the page cleanly, close with one tap and list only the pages people need. If it has sub-menus that only open on hover, they don't open on a phone at all.
+6. **Tidy forms and images.** Each field should open the right keyboard (numbers for phone, the @ key for email), with labels above the fields. Images should be cropped for a tall screen, not a wide one, so faces and products aren't cut off.
+7. **Drop the arrival pop-up.** A box that covers the page before people have read anything is the fastest way to lose them on a small screen. Show it later, or not at all.
+8. **Then look at speed.** On mobile data, every heavy image and script makes people wait. My guide to [why a website is so slow](/blog/why-is-my-website-so-slow) lists the causes in order and which ones a fix can solve.
+
+If you're on a website builder, steps two, four, six and seven can often be done in its phone view without a developer. That's how most owners can fix a website on the phone side themselves, at least in part.
+
+<FromMyWork title="What a phone-first store looks like">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/bitznspritz-mobile.webp"
+  alt="Bitz N Spritz beauty store on a phone with a menu icon, search, cart and a large shop now button"
+  width={780}
+  height={2706}
+  caption="Bitz N Spritz on a phone: menu, search and cart at the top, one clear button, then best sellers in one column."
+/>
+
+[The Bitz N Spritz beauty store](/work/bitz-n-spritz), built at Devrex Digital, sells perfumes, makeup and skincare, with best sellers and offers up front for quick shopping on mobile. On the phone you can see the order from the table above in practice: the menu is a single icon instead of a row of links, search and cart sit where a thumb reaches, the first screen has one big button, and products come one per row with the price and a full-width button.
+
+None of that is decoration. Each choice removes a reason to zoom, mis-tap or give up. That's the standard I hold every [custom Next.js website](/services/nextjs-websites) to: designed for the phone first, then widened for the laptop, never the reverse.
+</FromMyWork>
+
+## Which screen sizes should you test your website at?
+
+Most guides say "test on mobile and desktop". Layouts often break in between. Test these five setups:
+
+- [ ] **A small phone, held upright.** The narrowest screen your visitors use. If it works here, it works on most phones.
+- [ ] **A large phone, held upright.** Checks that images and spacing don't look stretched.
+- [ ] **A phone held sideways.** Short and wide: sticky headers and bars can cover half the page.
+- [ ] **A tablet, upright and sideways.** Upright is around 768 pixels wide; sideways is where a desktop layout often starts too early and squeezes.
+- [ ] **A small laptop.** The width where a full desktop menu often doesn't fit and wraps onto two lines, or the logo collides with the links.
+
+Then check what your own visitors use. Your analytics tool (Google Analytics, or your website builder's stats) lists screen resolutions and devices. If most of your visitors come from phones, the phone tests matter more than any desktop review. Chrome's device toolbar lets you try any width on your laptop, but finish on a real phone: it shows text size and tap accuracy honestly.
+
+## Does Google rank mobile friendly sites higher?
+
+Google indexes and ranks the phone version of your site. Its guide to [mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) says it uses the mobile version of a site's content for indexing and ranking, and asks for the same content, headings, titles, descriptions, structured data and image alt text on mobile as on desktop.
+
+So the practical answer is less "Google rewards mobile friendliness" and more "what's missing on your phone version is missing for Google". The common ways a responsive website redesign loses rankings:
+
+- Text or whole sections hidden on phones to save space.
+- Content that only loads after a tap or a swipe; Google's guide says it won't load content that needs one.
+- Different headings or a shorter title on the phone version.
+- Images removed or replaced without alt text.
+
+A good layout won't make thin pages rank. It stops a phone problem from undoing good content. If the redesign changes page addresses too, follow my plan for a [website redesign without losing SEO](/blog/website-redesign-without-losing-seo) as well.
+
+## When does a fix turn into a mobile friendly website redesign?
+
+When the fixes stop being changes to the site and start being a new layout. My rule of thumb:
+
+- **Fix it** when the site has a responsive layout and the problems are on the surface: text size, button spacing, a pop-up, a button in the wrong place, a few wide elements. That's a few days of work at most.
+- **Redesign it** when the layout is fixed-width, the menu has to be rebuilt anyway, the phone order of sections is wrong on every page, or the site is also slow, hard to edit or not bringing enquiries. Fixing each page then costs close to building it again, without the benefits of starting phone-first.
+
+The broader version of that decision, beyond phones, is in my guide to [redesign vs rebuild](/blog/redesign-vs-rebuild-website), and the full process for a small business is in the [website redesign guide for small businesses](/blog/website-redesign-for-small-business).
+
+<MyTake>
+If your site has a responsive layout and the only complaints are tiny text and a hard-to-find contact button, don't redesign. Fix those, test on your own phone and spend the rest on content. But if you have to pinch and zoom to read your home page, the layout was never built for phones, and patching it page by page is the expensive route. A mobile first redesign, built for the phone and widened for the laptop, is usually cheaper than a year of patches.
+</MyTake>
+
+## What does a mobile first redesign cost?
+
+These are my real starting prices for a mobile first redesign in custom Next.js code. Every project is quoted after a free call.
+
+| What you need | Pages included | From | Delivery |
+| --- | --- | --- | --- |
+| Landing page or small business site | Up to 5 | $400 | 5–7 days |
+| Ecommerce store with admin dashboard | Up to 10, unlimited products | $1,000 | 2–3 weeks |
+| Full ecommerce app with accounts and orders | Up to 15 | $2,000 | Quoted |
+| Extra page beyond the package | Each | $50 | Included in the timeline |
+| Content editing for your team | CMS add-on | $150 | Included in the timeline |
+
+Every site is responsive and mobile-first by default; there's no extra charge for the phone version. Payment is 50% upfront and 50% on delivery, with 2 free revision rounds and 30 days of free bug fixes after launch.
+
+Start with your own phone and the fix order above. If the list turns out to be short, fix it and move on. If it's long, the [Next.js website service](/services/nextjs-websites) has the details on a rebuild that starts from the phone.
