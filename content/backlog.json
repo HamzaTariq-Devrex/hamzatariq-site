@@ -2247,9 +2247,10 @@
         "what should a waitlist page say?"
       ],
       "angle": "The same lead flow this site uses (form, database, instant email to the founder, auto-reply to the visitor) applied to a waitlist, built on the $400 landing page package.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "waitlist-page-with-email-capture",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2026-12-31"
     },
     {
       "keyword": "build a demo app for investors",
