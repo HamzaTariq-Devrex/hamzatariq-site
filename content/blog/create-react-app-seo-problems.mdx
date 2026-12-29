@@ -100,7 +100,7 @@ A paid prerender service, which detects bots and serves them a stored copy, is a
 
 No. This is the trap I see most since **Create React App was deprecated**. The React team's notice, [Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app), says CRA is in maintenance mode with no active maintainers and lists two kinds of replacement: frameworks such as Next.js and React Router, and build tools such as Vite.
 
-Vite is a faster, maintained build tool. It still builds a client-rendered app with one `index.html` for every URL. So a CRA site moved to Vite has every SEO problem in the list above, just with quicker builds. That move is worth it for an internal dashboard. For a site that needs Google, it spends the budget without fixing the reason it doesn't rank.
+Vite is a faster, maintained build tool. It still builds a client-rendered app with one `index.html` for every URL. So a CRA site moved to Vite has every SEO problem in the list above, just with quicker builds. That move is worth it for an internal dashboard. For a site that needs Google, it spends the budget without fixing the reason it doesn't rank. Older Lovable projects are React + Vite apps too, and my guide to [Lovable sites missing from Google](/blog/lovable-website-not-showing-on-google) covers how that builder works around it.
 
 The same notice makes the point that server rendering is not only about SEO: sending finished HTML also shows content sooner, which matters on phones.
 

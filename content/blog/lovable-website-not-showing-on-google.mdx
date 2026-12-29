@@ -1,0 +1,132 @@
+---
+title: "Lovable Website Not Showing on Google? Fix It"
+description: "Lovable website not showing on Google? Find which of its two stacks you're on, the right test for each, fixes ranked by effort and when a rebuild pays off."
+keyword: "lovable website not showing on google"
+category: react-nextjs-seo
+cluster: react-seo
+role: supporting
+intent: fix
+funnel: consideration
+secondary: ["lovable seo", "ai built website seo", "lovable app not indexed", "seo for ai website builders"]
+trust: "I've shipped 45+ live production websites in React and Next.js as the sole frontend developer on each build, and I built the free SEO audit tool that reads a page's raw HTML the way a crawler does."
+tags: [lovable, seo, react, indexing, ai website builders]
+published: 2026-12-29
+faq:
+  - q: "How long does it take for a Lovable site to show on Google?"
+    a: "There is no fixed time. Google has to find the site, crawl it and decide to index it, which can take days or longer for a new domain. Connecting Search Console, submitting the sitemap and requesting indexing for your main pages is the fastest honest route."
+  - q: "Does Lovable SEO need a prerender service?"
+    a: "Not for a site hosted on Lovable. Lovable's docs say newer apps are server-rendered and older React + Vite apps get pre-rendering for verified crawlers built in. A paid prerender service only makes sense if you host the exported code somewhere else as a plain client-rendered app."
+  - q: "Do I need to rebuild my AI-built website for SEO?"
+    a: "Usually not at first. Most Lovable sites that don't show up have a publishing, domain, sitemap or content problem that takes minutes to fix. A rebuild on custom server-rendered pages is worth it when your pages are the business: many products, services or posts that change often and need to rank."
+  - q: "Why does Google show my lovable.app address instead of my domain?"
+    a: "Google found the lovable.app address first, or your custom domain isn't set as the primary one. Set the custom domain as primary in Lovable, check that the canonical tags point to it, and submit the sitemap for that domain in Search Console."
+  - q: "What does it cost to fix SEO on an AI-built website?"
+    a: "With me, an SEO audit with a prioritized fix list starts at $150 and takes 2–3 days, a technical SEO setup starts at $500, and moving the site to custom Next.js pages that are rendered on the server starts at $800. Each is quoted after a free call."
+---
+
+A **lovable website not showing on Google** is usually fixed in this order: publish it publicly, set your custom domain as the primary one, connect Google Search Console, submit the sitemap and request indexing for your main pages. If pages still don't appear, check which of Lovable's two stacks your project is on, because the test is different for each. Only then look at content, and last at a rebuild.
+
+The quick version, from the cheapest fix to the most expensive:
+
+| Fix | Time | What it solves |
+| --- | --- | --- |
+| Publish publicly, set the primary domain | Minutes | Private projects and the lovable.app address showing instead of yours |
+| Search Console, sitemap, request indexing | Under an hour | Google not knowing the pages exist |
+| Unique title, description and text per page | A few hours | Pages crawled but not chosen for the index |
+| Upgrade an older project to TanStack Start | Varies by app | Older apps where Google gets an incomplete copy |
+| Move to custom server-rendered pages | From $800 | Sites whose pages are the business and outgrow the builder |
+
+## Why is a Lovable website not showing on Google?
+
+The cause is rarely one dramatic bug. It's usually one of these, from the most basic to the hardest to spot:
+
+1. **It isn't really public.** Lovable's own [SEO and AI search docs](https://docs.lovable.dev/features/seo-aeo) say only publicly published apps can appear in search. Unpublished projects, projects with restricted access and branded workspace addresses never show up, whatever else you fix.
+2. **Google knows the wrong address.** The site went live on its lovable.app address first, then a custom domain was added. Google keeps the address it found, unless the custom domain is set as primary and the canonical tags point to it.
+3. **Google was never told.** No Search Console property and no sitemap means Google has to stumble on a link to you. Lovable gives every new project a `robots.txt`, but its docs say not always a sitemap, and the sitemap is read from the live site, so pages that only exist in unpublished code aren't in it.
+4. **Every page looks the same.** Placeholder titles, one description for the whole site, or pages with a heading and little else. Google crawls them and decides they aren't worth indexing.
+5. **Google gets an incomplete copy.** This one depends on the stack, and it's the part most articles get wrong.
+
+## Can Google index a Lovable site?
+
+Yes, but how depends on when the project was created. Lovable now runs two stacks, and the docs describe them differently:
+
+| | New apps (TanStack Start) | Older apps (React + Vite) |
+| --- | --- | --- |
+| What Google gets | Fully rendered HTML on every request | A pre-rendered copy, made on request |
+| What a person gets | The same rendered HTML | The single-page app, built in the browser |
+| What View page source shows you | Your real text | An almost empty page with a root div |
+| The test that counts | View page source | URL Inspection in Search Console |
+
+New apps use server-side rendering, which means the server builds the finished page before sending it. That is the same idea behind the [React vs Next.js for SEO comparison](/blog/react-vs-nextjs-for-seo): a crawler gets real text without running any JavaScript.
+
+Older React + Vite apps are rendered in the browser, like a classic React single-page app. Lovable makes up for it by serving a pre-rendered copy, but its docs say that copy goes only to verified crawlers such as search engines, AI search bots and link-preview bots. They also warn that content which loads late may be missing from it. So on an older app, Google might get your page, or a version with half the content gone.
+
+To tell which stack you're on, look in the project's code for files named `router.tsx` and `routeTree.gen.ts`. If they're there, it's TanStack Start.
+
+## How do I check what Google sees on my Lovable app?
+
+This is the step most guides skip, and the one that saves the most money. A founder on an older project opens View page source, sees an empty page, and assumes Google sees the same. It may not: the pre-rendered copy only goes to verified crawlers, not to your browser.
+
+Do this instead:
+
+1. **Search for `site:` plus your domain** in Google. No results means nothing is indexed yet. Results on the lovable.app address mean a domain problem, not a rendering one.
+2. **On a new app, open View page source** (right-click, not Inspect) and search for a sentence you can read on the page. If it's there, rendering is fine; skip to the content fixes.
+3. **On an older app, use URL Inspection** in Search Console. Paste a page address, run the live test and open the rendered HTML and the screenshot. That is the copy Google works with.
+4. **Compare the rendered HTML with the live page.** Look for your heading, the main text, the product or service names and the links to other pages. Anything loaded late, like a list fetched from a database, is what goes missing first.
+5. **Open the Pages report** in Search Console. "Discovered, currently not indexed" means Google hasn't crawled the page yet; "Crawled, currently not indexed" means it did and chose not to keep it, which points at thin or duplicate content.
+
+My guide to [fixing a React site not indexed by Google](/blog/react-site-not-indexed-by-google-fix) explains what each Search Console status means and what to do about it. Google's own [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) page explains why a page rendered in the browser is crawled first and rendered later.
+
+<FromMyWork title="The kind of site founders build first">
+<Figure
+  src="https://www.devrexdigital.site/images/portfolio/v2/relentra.webp"
+  alt="Relentra B2B consultancy home page with its headline and discovery call button"
+  width={1440}
+  height={1467}
+  caption="Relentra: a consultancy site where each service page is something a buyer might search for."
+/>
+
+[The Relentra consultancy website](/work/relentra), built at Devrex Digital, presents a CRM, martech and AI consultancy for B2B teams, with service pages, work and perspective sections, and discovery call booking. That is the shape of site many founders make first with an AI builder: a home page, a few service pages and a way to get in touch.
+
+On a site like that, each service page has to be its own answer for Google, with its own title, description and text. When I check one, I start with my [free SEO audit tool](/tools/free-seo-audit). It fetches the raw HTML without running JavaScript and flags an empty app shell, a missing or shared title, a missing canonical and a missing sitemap. On an older Lovable app it isn't a verified crawler, so it can show the shell even when Google gets more, which is exactly why I pair it with URL Inspection before calling anything broken.
+</FromMyWork>
+
+## Lovable SEO fixes, ranked by effort
+
+Good lovable SEO is mostly the same work as any other site, done in the right order. Tick these off before you spend money:
+
+- [ ] Publish publicly and set the custom domain as primary in the project's domain settings.
+- [ ] Connect Search Console. Lovable adds Google's verification tag to the HTML for you, but you must publish first, and you verify again after a domain change.
+- [ ] Check `robots.txt` doesn't block the site and has a `Sitemap:` line, then submit the sitemap. My guide to the [Next.js sitemap and robots.txt](/blog/nextjs-sitemap-and-robots-txt) shows what a correct pair looks like.
+- [ ] Give every page its own title and description, and replace any placeholder text Lovable wrote.
+- [ ] Put real text on each page: what you do, who for, the price or how to get one. A hero and a button isn't a page Google wants.
+- [ ] Link pages to each other with normal links, so Google can follow them from the home page.
+- [ ] Run Lovable's built-in SEO review and fix what it flags. It doesn't check speed or content quality, so run PageSpeed Insights separately.
+- [ ] Request indexing for the home page and the main service or product pages.
+
+If your lovable app is not indexed after all of that and the URL Inspection copy is missing content, the problem is rendering. On an older project, Lovable offers an upgrade to TanStack Start, and its docs say the upgrade leaves the published site unchanged until you publish again. Test the upgraded version before you publish it, because the change touches how every page is built.
+
+## Do I need to rebuild an AI-built website for SEO?
+
+Usually not first. AI built website SEO fails for the same plain reasons as hand-built sites: no sitemap, no Search Console, the wrong domain, thin pages. Those cost minutes, not a rebuild.
+
+A move to custom code is worth paying for when the site's pages are the business. That means a store with many product pages, a service business with a page per service and area, or a blog you publish to every week. At that size you want full control of every page's HTML, metadata, sitemap and internal links, and a builder's limits start to cost you more than they save. The same logic sits behind my [Create React App SEO problems](/blog/create-react-app-seo-problems) post: when pages need Google, they need real HTML per page.
+
+<MyTake>
+If your Lovable project is a five-page site for a new business, stay on Lovable. Do the checklist, write real text for each page and give Google a few weeks. If you're on an older project and URL Inspection shows content missing, try the TanStack Start upgrade before paying anyone. I'd only move a site off the builder once it has many pages that need to rank, or once you're paying a developer to work around the builder anyway. At that point a custom Next.js build is the cheaper path over a year.
+</MyTake>
+
+## What does it cost to fix SEO for AI website builders?
+
+These are my real starting prices for SEO for AI website builders and any React site. Each project is quoted after a free call, because the final price depends on the number of pages and what the site does.
+
+| Your situation | What I do | From |
+| --- | --- | --- |
+| Not sure why it isn't on Google | SEO audit: report and prioritized fix list | $150, 2–3 days |
+| Pages indexed but weak titles, sitemap or links | Technical SEO setup | $500 |
+| Many pages that need to rank, outgrowing the builder | Move to custom Next.js pages rendered on the server | $800 |
+| Small site, checklist done | Nothing: give Google time | Free |
+
+Payment is 50% upfront and 50% on delivery, with 2 free revision rounds and 30 days of free bug fixes after launch. No one can honestly promise a ranking or a date, because Google decides when to recrawl.
+
+The order never changes: make the site public on the right domain, tell Google it exists, check what Google really gets with the test that fits your stack, then fix content before code. The [React SEO guide for React and Next.js sites](/blog/react-seo-guide) covers the rest of the ground, and if you'd like me to do the check and the fixes, the [React SEO services page](/services/react-nextjs-seo) has the details.
