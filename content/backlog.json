@@ -1919,9 +1919,10 @@
         "how do i check my core web vitals?"
       ],
       "angle": "Written for owners, not developers: what each metric means for a visitor, how to read the free audit's PageSpeed section, and which fixes are a redesign job versus a small fix.",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "core-web-vitals-for-business-websites",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2027-01-02"
     },
     {
       "keyword": "website redesign timeline",

@@ -1,0 +1,125 @@
+---
+title: "Core Web Vitals for Business Websites, Explained Simply"
+seoTitle: "Core Web Vitals for Business Websites: Fixes"
+description: "Core web vitals for business websites in plain words: what LCP, INP and CLS feel like to a customer, how to read your report, and which fixes need a redesign."
+keyword: "core web vitals for business websites"
+category: nextjs-websites
+cluster: website-redesign
+role: supporting
+intent: learn
+funnel: awareness
+secondary: ["what are core web vitals", "lcp inp cls explained", "core web vitals and rankings", "pass core web vitals"]
+trust: "I've improved Core Web Vitals on client builds through image optimisation, lazy loading, route-level code splitting and Next.js caching, across 45+ live production websites, and I built the free SEO audit whose Speed section this guide explains."
+tags: [core web vitals, page speed, seo, small business, website redesign]
+published: 2027-01-02
+faq:
+  - q: "Are Core Web Vitals the same as the PageSpeed score?"
+    a: "No. The PageSpeed or Lighthouse score is a lab test Google runs once on a simulated phone. Core Web Vitals come from real Chrome visitors to your site, and those real-user results are what Google's ranking systems use."
+  - q: "Why does my report say there's no real-user data?"
+    a: "Google only reports real-user Core Web Vitals when enough Chrome visitors have loaded the page. Many small business sites don't reach that, so you only see lab results. Use those to find problems; they still point at the same causes."
+  - q: "Do I need a developer to fix Core Web Vitals?"
+    a: "Not always. Resizing a huge photo, removing a slider or deleting an unused chat or tracking script can be done by an owner on many platforms. Problems built into the theme or the way pages are rendered need a developer, and sometimes a new build."
+  - q: "How long until a fix shows up in my Core Web Vitals?"
+    a: "The lab test changes as soon as you run it again. The real-user results are an average over the previous few weeks of visits, so they improve gradually as new visits replace old ones."
+  - q: "Does a perfect score get a business more customers?"
+    a: "Not by itself. Once all three Core Web Vitals are in the good range, pushing the lab score higher brings little. Clear pages, a fast first screen and an easy way to contact you matter more after that point."
+---
+
+**Core web vitals for business websites** are Google's three measures of how your pages feel to real visitors on real phones: how fast the main content appears, how quickly the page reacts to a tap, and whether things jump around while it loads. Google collects them from Chrome users, labels each page good, needs improvement or poor, and uses them as one ranking signal among many.
+
+The three, in plain words:
+
+| Metric | What it measures | What a customer feels when it fails |
+| --- | --- | --- |
+| Largest Contentful Paint (LCP) | How long until the biggest thing on screen (photo, heading) appears | A blank or half-drawn page; they hit back |
+| Interaction to Next Paint (INP) | How long the page takes to react after a tap or click | They tap "menu" or "add to cart" and nothing happens |
+| Cumulative Layout Shift (CLS) | How much the page moves while it loads | They tap one button and hit another |
+
+The rest of this guide explains how to check yours, what they do for rankings, and which fixes are small jobs and which mean a redesign.
+
+## What are core web vitals?
+
+**What are core web vitals?** They are the part of Google's page experience signals that can be measured with a number for every page: loading (LCP), responsiveness (INP) and visual stability (CLS). Google publishes a "good" threshold for each in its Web Vitals guide.
+
+Two details most explainers skip:
+
+- **They are measured from real visits.** Google gathers the numbers from Chrome users who loaded your page over the past few weeks, then judges the slower end of those visits, not the average. A page that's fast on your office Wi-Fi can still fail if customers open it on mobile data.
+- **INP replaced an older metric.** Older guides still talk about First Input Delay. Google swapped it for Interaction to Next Paint, which checks every tap during the visit, not only the first. [Google's INP guide](https://web.dev/articles/inp) explains the change. If a report or an agency pitch still quotes First Input Delay, it's out of date.
+
+## Core web vitals for business websites: LCP, INP and CLS explained
+
+Each metric fails for a small set of reasons, and on business sites the same few keep coming back. Here are **LCP, INP and CLS explained** in terms of what's on your page.
+
+**LCP (loading).** The "largest" element is usually the top photo, a slider or the main heading. It fails when that photo is huge, when a slider loads several big images before showing one, when a preloader hides the page, or when the server is slow to send the first byte. On a service business site the hero photo is usually the largest thing, so that's where to look first.
+
+**INP (responsiveness).** The page can look ready while the phone is still busy running scripts: chat widgets, tracking tags, pop-up tools, page builders that ship far more code than the page uses. Every tap waits in line behind that work. On a store you notice it on filters, size pickers and add-to-cart buttons.
+
+**CLS (stability).** Things push the content down after it has appeared: a cookie banner that slides in at the top, an image without a set size, an announcement bar, a late font that changes the text width. The customer was about to tap "Call now" and taps an ad or a different link instead.
+
+If your site is a store, my guide to the [slow ecommerce website fix](/blog/slow-ecommerce-website-fix) goes through the store versions of these causes.
+
+## Do core web vitals affect SEO?
+
+Yes, a little. **Core web vitals and rankings** are linked through Google's page experience signals, and [Google Search Central's page on Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) recommends achieving good results for search and for users. But Google is clear that relevant, helpful content comes first. A fast page with thin content won't beat a slower page that answers the search better.
+
+What that means in practice:
+
+1. **They work like a tie-breaker.** Between two pages that answer the search equally well, the one with the better experience has the edge.
+2. **Only real-user data counts.** The lab score you see in PageSpeed Insights helps you diagnose, but it isn't what Google ranks on.
+3. **Good is enough.** Once all three are in the good range, more speed won't climb you further for search. It can still help visitors stay.
+
+The bigger cost of failing is usually people, not positions. Visitors who wait or mis-tap leave before they read your offer, which is why a slow site loses enquiries long before it loses rankings. My guide on [why a website is slow](/blog/why-is-my-website-so-slow) covers that side.
+
+## How do I check my core web vitals?
+
+Three free ways, from quickest to most complete:
+
+1. **The free SEO audit.** Enter your address in my [free SEO audit tool](/tools/free-seo-audit). It runs Google's PageSpeed test on mobile and shows the results in a section called "Speed (Core Web Vitals)".
+2. **PageSpeed Insights.** Google's own PageSpeed Insights page shows the same test with more technical detail.
+3. **Search Console.** If your site is verified, the Core Web Vitals report groups every page by status, so you can see whether a problem is on one page or a whole template.
+
+How to read the audit's Speed section:
+
+- **Lines marked "(real users)"** are the real-user results for LCP, INP and CLS. These are the ones Google uses.
+- **The other lines are lab results** from a single simulated phone visit: LCP, CLS, Total Blocking Time (a lab stand-in for slow taps), First Contentful Paint and Speed Index.
+- **Each line is labelled Good, Improve or Fix**, so you know which one to talk about first.
+- **No "(real users)" lines** means Google doesn't have enough Chrome visits for that page yet. That's normal for many small business sites. Use the lab lines to find the cause.
+
+<FromMyWork title="What I change first on a client build">
+On client sites, the Core Web Vitals work is mostly four things: optimising images, lazy loading what sits below the first screen, splitting the code by route so a page only loads what it uses, and Next.js caching. That list comes from building for mobile-first markets where many visitors are on slower networks, so a heavy first screen fails quickly.
+
+I also built the free SEO audit on this site to test any page the way Google's PageSpeed test does, on mobile. The Speed section is deliberately split into real-user and lab lines, because mixing the two up is the easiest way to misread a speed report.
+</FromMyWork>
+
+## Which fixes are small, and which need a redesign?
+
+Most failures come from a short list of causes, and only some of them need new pages. Use this to decide which conversation to have:
+
+| What the report points at | Usual cause | Size of the job |
+| --- | --- | --- |
+| LCP, one page | One oversized photo or video at the top | Small: resize and compress it, often by the owner |
+| LCP, every page | A slider, preloader or heavy theme on the shared layout | Developer job; may mean a new template |
+| INP, every page | Chat, tracking or pop-up scripts loaded on start | Small to medium: remove or delay scripts |
+| INP, every page, few scripts | Page builder or theme shipping too much code | Redesign or rebuild |
+| CLS, every page | Cookie or announcement bar pushing content down | Small: overlay it or reserve the space |
+| All three, and Google can't read the content | Site built only in the browser (React without server rendering) | Migration to Next.js, from $800 |
+
+Where a package fits, the prices are my real starting prices. A [technical SEO setup for React and Next.js](/services/react-nextjs-seo) starts at $500 and an SEO audit with a prioritized fix list costs $150. If the answer is a new site, a landing page or portfolio website on my [Next.js website development service](/services/nextjs-websites) starts at $400, built with pre-rendered pages that load fast.
+
+Before you pay for a new design, read my notes on [redesign vs rebuild](/blog/redesign-vs-rebuild-website): a speed problem underneath the page usually needs the code changed, not the look. The full guide to a [website redesign for a small business](/blog/website-redesign-for-small-business) covers the rest of that decision.
+
+<MyTake>
+I recommend aiming for "good" on all three real-user results, not for a perfect lab score. The last few lab points cost real money and rarely change what a visitor feels. Fix the first screen, the taps and the jumping, then spend the next budget on what the page says.
+</MyTake>
+
+## How do you pass core web vitals and know the fix worked?
+
+To **pass core web vitals**, fix the worst line first and then give the real-user data time to catch up:
+
+1. **Pick the metric marked Fix** on the most visited page, usually the home page.
+2. **Match it to a cause** in the table above and fix that one thing.
+3. **Re-run the lab test** straight away. The lab lines change immediately, so you know the fix did something.
+4. **Wait for the real-user lines.** They're built from the last few weeks of visits, so they improve gradually.
+5. **Validate in Search Console** if you use it: its Core Web Vitals report lets you mark an issue fixed and tracks it.
+
+If your redesign is already planned, put "good Core Web Vitals on mobile" in the brief as a launch requirement, next to the redirect plan from my guide to a [website redesign without losing SEO](/blog/website-redesign-without-losing-seo).
