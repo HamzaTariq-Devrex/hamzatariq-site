@@ -1,0 +1,148 @@
+---
+title: "Build a Demo App for Investors: What It Needs to Show"
+seoTitle: "Build a Demo App for Investors: Cost and Scope"
+description: "Build a demo app for investors that proves the right thing: when a clickable design is enough, what a working demo needs, real prices and a scope to copy."
+keyword: "build a demo app for investors"
+category: dashboards
+cluster: startups
+role: supporting
+intent: buy
+funnel: consideration
+secondary: ["investor demo prototype", "clickable prototype vs working demo", "pitch demo app", "demo before fundraising"]
+trust: "I've built Supabase-backed admin dashboards and custom-coded Next.js products as the sole frontend developer on 45+ live production websites, and I quote dashboards and web apps from a screen-by-screen scope like the one in this guide."
+tags: [startups, investor demo, prototype, mvp, dashboards]
+published: 2027-01-02
+faq:
+  - q: "Can I raise money with only a pitch deck?"
+    a: "Some founders do, especially with a strong track record or early customers. A demo helps most when the product is hard to picture from slides, or when the interesting part is how it works rather than what it looks like."
+  - q: "Should the investor demo use real customer data?"
+    a: "Use realistic sample data, not real customers' records. Seed the demo database with believable names, numbers and history so every screen looks alive, without exposing anyone's personal details in a meeting."
+  - q: "Can a no-code tool build an investor demo?"
+    a: "For a clickable design, yes. For a working demo that you plan to grow into the product, consider building it on the stack the MVP will use, so the demo isn't thrown away after the raise."
+  - q: "How long does a working investor demo take to build?"
+    a: "With me, a custom dashboard usually takes 2–4 weeks and a custom web app 4–8 weeks. A demo scoped to one user and one flow sits at the start of those ranges; the exact time comes with the quote."
+  - q: "What happens to the demo after I raise?"
+    a: "Decide before it's built. A demo built on the real stack with a clean database can be extended into the MVP. A demo full of shortcuts is cheaper now but gets rebuilt later, so budget for that."
+---
+
+To **build a demo app for investors**, first decide what they need to believe. If it's the idea and the interface, a clickable design is enough. If it's that your product really works with data, build a working demo: one user, one main flow, realistic sample data. With me, a working demo scoped as a custom dashboard starts at $1,200 and usually takes 2–4 weeks; one with its own users and workflows is a custom web app, from $2,500 in 4–8 weeks.
+
+| What investors need to believe | What to build | With me |
+| --- | --- | --- |
+| People want this | A landing page with signups | From $400, 5–7 days |
+| The product makes sense on screen | A clickable design (no code) | A design tool, no developer needed |
+| The data and logic work | A working demo with sample data | Custom dashboard from $1,200, 2–4 weeks |
+| Users can sign up and do the core job | A small working product | Custom web app from $2,500, 4–8 weeks |
+
+The rest of this guide covers what goes in the demo, what to leave out, and how to stop it breaking in the meeting.
+
+## Do I need a working product to raise money?
+
+Not always. A working product helps when your claim is about how the product works: it calculates something, matches people, reads data, saves someone hours. Slides can't prove those claims; a demo running on real sample data can.
+
+A **demo before fundraising** is less useful when the story is about the market or the team, or when the product is easy to picture. A booking tool or a store needs less proof than something new that investors have never seen.
+
+Three honest tests before you pay for a build:
+
+1. **Can you explain the product in one screen?** If yes, a clickable design may do.
+2. **Will investors ask "but does it work?"** If that's the first question, build the working demo.
+3. **Do you have early users waiting?** Then build something they can use, not only something to show. My guide to using a [landing page to validate a startup idea](/blog/landing-page-to-validate-startup-idea) covers getting those signups first.
+
+## Clickable prototype vs working demo: which one fits?
+
+The difference in one line: a clickable prototype is pictures linked together, and a working demo is software with a database behind it. This is the **clickable prototype vs working demo** question, and the answer depends on what you need to prove.
+
+| | Clickable prototype | Working demo |
+| --- | --- | --- |
+| What it is | Designed screens linked by taps | Real screens reading and saving real (sample) data |
+| What it proves | The idea and the interface | That the logic and data work |
+| What breaks it | An investor taps off the planned path | A bug, or a missing internet connection |
+| What's left after the raise | The design, reused for the build | Code that can grow into the MVP, if built for that |
+
+An **investor demo prototype** made only of linked screens is quick and safe for a tightly guided walk-through. It falls apart when an investor asks to change a number and see what happens. If your pitch depends on that moment, you need the working version.
+
+## What should an investor demo include?
+
+One person, one job, from start to finish, on screens that look alive. A **pitch demo app** isn't a smaller version of the whole product; it's the one flow that shows why the product should exist.
+
+Copy this scope and fill it in. It's what I'd quote from:
+
+```text
+INVESTOR DEMO SCOPE
+
+Who is the user in the demo: (one role only)
+The one job they do: (start → end, in a sentence)
+
+Screens, in the order shown:
+1.
+2.
+3.
+
+The moment that matters: (the screen where investors should react)
+
+Sample data: (what records, how many, how much history)
+Login: one demo account, prepared in advance
+
+Left out on purpose:
+- Sign-up, password reset, billing
+- Settings and admin screens not shown in the walk-through
+- Other user roles
+
+After the raise: extend into the MVP / replace
+```
+
+The "left out on purpose" list keeps the cost down. Billing, sign-up flows, settings pages and extra user roles are real work, and none of them is what an investor came to see. A single demo login prepared in advance is enough.
+
+The sample data matters more than founders expect. Empty tables and "Test User 1" make a product look unfinished. Seed the database with believable records and history before the meeting; [Supabase's guide to seeding a database](https://supabase.com/docs/guides/local-development/seeding-your-database) shows how a developer loads that data in one step. For more on deciding what goes in and what waits, see my guide on [how to scope an MVP web app](/blog/how-to-scope-an-mvp-web-app).
+
+<FromMyWork title="The public screen and the working side behind it">
+<Figure
+  src="/images/work/nakhra-mobile.webp"
+  alt="Nakhrabys clothing store shown on a phone screen with product sets"
+  width={390}
+  height={1400}
+  caption="Nakhrabys on a phone: a store built at Devrex Digital, with an admin dashboard for orders and stock behind it."
+/>
+
+The dashboards I build follow the same steps as any project: a free call where you walk me through how the business runs, a map of the screens, user roles and data before anything is built, then React and Next.js on a real database, tested part by part. On stores like [the Nakhrabys women's clothing store](/work/nakhrabys), the Supabase layer holds auth, the Postgres data and the access rules, and the React admin dashboard for orders and stock sits on top.
+
+A working investor demo is that same structure with one role and one flow. That's why I scope it as a dashboard or web app rather than as a separate "demo" product: the screens, data and logins are the same work, only fewer of them.
+</FromMyWork>
+
+## What does an investor demo app cost?
+
+Price it by what it has to do, using the same packages as any build. My real starting prices:
+
+- **Landing page with signups:** from $400, usually 5–7 days. Proves demand, not the product. A [waitlist page with email capture](/blog/waitlist-page-with-email-capture) is the usual version.
+- **Custom dashboard:** from $1,200, usually 2–4 weeks. Fits a demo with one role working on data: records, charts, a calculation, a status that changes.
+- **Custom web app:** from $2,500, usually 4–8 weeks. Fits a demo where users sign up and do the core job themselves.
+
+Every project is quoted after a free call, and the final price depends on features. Payment is 50% upfront and 50% on delivery, with 2 free revision rounds and 30 days of free bug fixes after launch. Founders often ask how long the full first version takes after the demo; my guide on [how long it takes to build an MVP](/blog/how-long-does-it-take-to-build-an-mvp) answers that week by week.
+
+<MyTake>
+I recommend building a working demo on the stack you'd use for the MVP, with a clean database from day one. The screens, data and logins are needed either way, and after the raise you extend them instead of starting again. The one thing to skip is polish on screens investors won't see.
+</MyTake>
+
+## When you build a demo app for investors, what happens to it after the raise?
+
+Decide this before the first line of code, because it changes how the demo is built. There are two honest options, and both are fine if you choose them on purpose.
+
+**Extend it into the MVP.** The demo is built on the stack the product will use, with a real database design, proper logins behind the single demo account, and the access rules written down. After the raise, the next steps are the pieces you left out: sign-up, billing, settings, the other user roles. Nothing shown to investors has to be rebuilt.
+
+**Replace it.** The demo takes shortcuts: data typed straight into the screens, one hard-coded account, no access rules. It's faster to make, and it's thrown away once the real build starts. That's reasonable when the raise decides whether the product exists at all, as long as the budget for the real build doesn't assume the demo is reusable.
+
+What to avoid is the middle: a shortcut demo that the team then tries to grow into a product. Those shortcuts end up underneath every new feature. If you're weighing the stack for the version after the demo, my notes on [Next.js and Supabase for a startup MVP](/blog/nextjs-and-supabase-for-startup-mvp) cover what that pairing handles and where it stops.
+
+## How do you keep a demo from breaking in the meeting?
+
+Treat the meeting like a launch. Many demo failures come from things around the code: the wrong account, an empty table, a weak connection, a change pushed the night before.
+
+- [ ] Run the demo from its own copy of the app, separate from anything you're still building. [Vercel's preview deployments](https://vercel.com/docs/deployments/preview-deployments) give each version its own address, so the demo link doesn't change under you.
+- [ ] Freeze changes a few days before the meeting.
+- [ ] Log in with the prepared demo account before the call starts.
+- [ ] Reset the sample data to its starting state.
+- [ ] Rehearse the walk-through end to end, including the moment that matters.
+- [ ] Record a screen video of the full flow as a backup.
+- [ ] Have the demo open on a second device in case one fails.
+
+When you're ready to brief a build, my [custom dashboard and web app development](/services/dashboards) page shows what's included, and the guide to working with a [freelance web developer for startups](/blog/freelance-web-developer-for-startups) covers how to manage the project if you can't code. If you're still deciding who builds it, read my comparison of a [technical cofounder vs a freelance developer](/blog/technical-cofounder-vs-freelance-developer).

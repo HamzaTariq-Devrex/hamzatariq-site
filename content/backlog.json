@@ -2275,9 +2275,10 @@
         "what should an investor demo include?"
       ],
       "angle": "The difference between a clickable design and a working demo with real data, what to build for each, and how to scope it as a custom dashboard (from $1,200, 2–4 weeks).",
-      "status": "queued",
-      "publishedSlug": null,
-      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)"
+      "status": "published",
+      "publishedSlug": "build-a-demo-app-for-investors",
+      "source": "Buyer questions, checked with web search 2026-11-07 (owner request: new cluster)",
+      "published": "2027-01-02"
     },
     {
       "keyword": "what to do after launching an mvp",
