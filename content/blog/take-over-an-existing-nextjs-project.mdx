@@ -1,0 +1,157 @@
+---
+title: "Take Over an Existing Next.js Project: What It Takes"
+seoTitle: "Take Over an Existing Next.js Project: Cost"
+description: "Take over an existing Next.js project without paying for a rewrite: the access to collect, one small paid first task, and when a rebuild costs less than repair."
+keyword: "take over an existing next.js project"
+category: hiring
+cluster: hire-developer
+role: supporting
+intent: hire
+funnel: decision
+secondary: ["new developer for existing website", "inherited next.js codebase", "developer disappeared mid project", "fix or rebuild existing code"]
+trust: "I've built 45+ live production websites in Next.js, React and TypeScript as the sole frontend developer on each, with the Supabase layer and Vercel deployment set up by me, so I know every place a Next.js project keeps its pieces."
+tags: [hiring, next.js, handover, web developer]
+published: 2026-12-31
+faq:
+  - q: "Can any React developer take over a Next.js project?"
+    a: "A React developer can read the code, but a Next.js project also has server rendering, routing, caching and deployment settings. Ask for someone who has shipped Next.js sites to production, and ask them to explain one of those parts in plain words."
+  - q: "What if I don't have access to the code?"
+    a: "Then the takeover can't start yet. Check your contract for what was agreed about handover, ask the old developer for an invite to the repository and hosting, and look for any copy of the code you or a staff member received. If nothing exists, the site can only be rebuilt, though the live pages show the design and content to keep."
+  - q: "How long does a takeover take before real work starts?"
+    a: "It depends on the access more than the code. When the repository, hosting and environment variables are handed over cleanly, a developer can usually run the project and report on it as part of a small first task. Missing access is what stretches it."
+  - q: "Should a new developer update Next.js straight away?"
+    a: "Not as the first job. They should get the current version running and deployed first, then upgrade in a separate, tested step, following the official Next.js upgrade guide. Mixing an upgrade with feature work makes it hard to tell what broke."
+  - q: "Do I need to tell my old developer I'm hiring someone new?"
+    a: "If they still hold any account the site depends on, yes, politely and in writing, so they can hand over access before anything expires. Ask for the handover your agreement describes, not for anything beyond it."
+---
+
+**Yes, a new developer can take over an existing Next.js project**, as long as you can give them four things: the code repository, the hosting project (usually Vercel) with its environment variables, the database or backend project, and the domain settings. With those, a good developer runs the site, does one small paid task to see the state of the code, and tells you in writing whether to repair it or rebuild it.
+
+What to collect, in order:
+
+| Order | What | Why it comes here |
+| --- | --- | --- |
+| 1 | Git repository (GitHub, GitLab, Bitbucket) | Without the code there is nothing to take over |
+| 2 | Hosting project and its environment variables | Keys and settings often live only here |
+| 3 | Database or backend project (for example Supabase) | Your content, orders and logins are here |
+| 4 | Domain registrar and DNS | Needed to deploy changes to the live address |
+| 5 | Outside services (payments, email, forms, analytics) | Each one has its own login and keys |
+
+The rest of this post covers what to look for in the developer, the first task to give them, and when a rebuild is the cheaper answer.
+
+## What to look for in a developer who will take over an existing Next.js project
+
+Look for someone who has shipped Next.js sites to production and who asks about access before they talk about price. A takeover is a different job from a new build: the developer has to read someone else's decisions before making their own.
+
+Signs you have the right person:
+
+- **They ask for read access first,** not your passwords. Good developers want an invite to the repository and a look at the live site before quoting.
+- **They name the parts they'll check:** how pages render, where data comes from, which environment variables exist, how a change reaches the live site.
+- **They offer a small fixed first task** instead of a big estimate based on screenshots.
+- **They explain in plain words.** If you can't follow their summary of your own project, you won't be able to judge their later advice either.
+
+The general vetting steps are in my guide to [hiring a Next.js developer](/blog/hire-nextjs-developer), and if you can't read code yourself, my notes on [how to interview a React developer](/blog/how-to-interview-a-react-developer) give you questions that still work.
+
+## Can a new developer take over my website?
+
+In most cases, yes. Next.js projects follow a shared structure (pages in folders, settings in a few known files), so a **new developer for an existing website** can find their way around code they didn't write. What blocks a takeover is almost never the code itself. It's missing access.
+
+Three situations, from easiest to hardest:
+
+1. **The old developer finished and moved on.** You have the accounts, or they hand them over. This is a normal takeover.
+2. **The old developer is still around but slow or unhappy.** Ask for the handover your agreement describes, in writing, with a date. Keep it friendly; you need their cooperation for the last few logins.
+3. **The developer disappeared mid project.** Covered in its own section below. Recovery here depends on what you already hold.
+
+An **inherited Next.js codebase** can be in good shape and still feel strange to the next person. A developer saying "I would have done this differently" isn't a reason to rebuild. A developer saying "I can't run this, and here's why" is useful information.
+
+## What does a developer need to take over a project?
+
+Access to every place the project lives, plus any notes the old developer left. Copy this list and tick it off before you hire:
+
+- [ ] Repository: an invite for the new developer, and you know who holds the account
+- [ ] Hosting: an invite to the Vercel (or other) project, not just the domain
+- [ ] Environment variables: the full list, for production and preview
+- [ ] Database or backend: an invite to the Supabase (or other) project
+- [ ] Domain registrar and DNS records
+- [ ] Payment provider, email sending service, forms, analytics, maps or any other outside service
+- [ ] Content editing system (CMS), if the site has one
+- [ ] Design files, if they exist
+- [ ] Any written notes: how to run it, what was unfinished, known bugs
+
+Environment variables deserve their own line. They are the secret settings (API keys, database addresses) that a Next.js app reads when it starts. They usually live only in the hosting dashboard, not in the code, so a developer with the repository alone can't run your site. [Vercel's guide to environment variables](https://vercel.com/docs/environment-variables) shows where they sit, and [Vercel's team roles](https://vercel.com/docs/accounts/team-members-and-roles) explain how to invite someone without handing over the whole account.
+
+Who holds each account after the handover is something to agree in writing at the start, whatever you decide. Settle it before the first payment, the same way you settle price and scope; my [web development contract terms checklist](/blog/web-development-contract-terms-checklist) lists the clauses.
+
+<FromMyWork title="Where a Next.js project of mine keeps its pieces">
+Across the 45+ live production websites I've built as the sole frontend developer, the pieces are always in the same places. The code is in a Git repository. The site deploys on Vercel, where the environment variables live. On stores and dashboards, the Supabase layer holds auth, the Postgres database, file storage and the access rules, and the React admin dashboard for orders and products sits on top of it. Then the domain, and any outside service the site sends data to.
+
+That's why my access list above has the order it does. If a project of mine changes hands, those are the invites that matter, and the environment variables are the one item people forget, because nobody ever sees them on the live site.
+</FromMyWork>
+
+## What should a small paid first task look like?
+
+Before any big quote, pay for one small, fixed piece of work. It shows you how the developer works, and it shows them the real state of the code. Something you need anyway works best: a bug that annoys customers, a page that needs one new section, a form that stopped sending.
+
+Ask for this, in writing, when the task is done:
+
+1. **The fix itself,** live on the site.
+2. **How they ran the project:** what was missing, what they had to ask for.
+3. **What they found on the way:** outdated packages, errors in the build, parts with no clear owner.
+4. **A short repair or rebuild opinion,** with reasons you can follow.
+
+If the worry is Google rather than the code, my SEO audit is a ready-made first task: a report on how Google sees the site and a prioritized fix list, $150, usually 2–3 days, and usable with any developer. The [free SEO audit tool](/tools/free-seo-audit) gives you a first look before that. For more on setting up a test job with any freelancer, see [how to run a paid trial project with a developer](/blog/paid-trial-project-with-a-freelance-developer).
+
+<MyTake>
+I recommend starting every takeover with one task you would pay for even if you never hired the developer again. A big estimate written before anyone has run the code is a guess. A small fixed task gives you a working fix, a written picture of the project, and a clear sense of whether you want to keep working together.
+</MyTake>
+
+## Is it cheaper to rebuild or take over old code?
+
+Taking over is cheaper when the site works and the problems are local: a slow page, a broken form, a missing feature. Rebuilding is cheaper when every change breaks something else, or when the repair quote comes close to what a new build of the same scope costs.
+
+To **fix or rebuild existing code**, compare the repair quote with a rebuild at real starting prices. Mine, for the same scope:
+
+| What you have | Rebuild with me starts at | Repair is likely cheaper when |
+| --- | --- | --- |
+| Landing page or portfolio site | $400 | One or two pages need changes |
+| Ecommerce store with admin dashboard | $1,000 | Checkout and orders work, the rest needs fixes |
+| Full ecommerce app (user logins, accounts, orders) | $2,000 | Accounts and orders work; new features are needed |
+| Custom dashboard | $1,200 | The data model is sound and screens are missing |
+| Custom web app | $2,500 | The core flow works for real users |
+| React (Vite or CRA) site that Google can't read | Migration to Next.js from $800 | The design is fine and only rendering needs to change |
+
+Signs a rebuild is the cheaper path:
+
+- **Nobody can run it.** The build fails and the missing pieces can't be recovered.
+- **The repair quote is close to the rebuild price** in the table above.
+- **The framework is far behind.** Upgrading many major versions can take longer than rebuilding a small site; the [official Next.js upgrade guides](https://nextjs.org/docs/app/guides/upgrading) show how much changes between versions.
+- **You want different features anyway.** If half the site is changing, keep the content and design, not the code.
+
+My post on [redesign vs rebuild](/blog/redesign-vs-rebuild-website) covers the same decision for a site's look rather than its code.
+
+## What should you do if your developer disappeared mid project?
+
+Secure what you can before you hire anyone. When a **developer disappeared mid project**, the work you've paid for is only useful if you can reach it.
+
+1. **List what you hold.** Logins, invites, any zip of the code, preview links, the contract.
+2. **Read the contract** for what was agreed about handover and unfinished work.
+3. **Write to the developer once more,** politely, asking for the handover by a set date.
+4. **Save what's live.** Note every page address and keep copies of your content and images.
+5. **Then hire,** with the access list above as your brief.
+
+If you can't get the code back at all, the job becomes a rebuild, and the live pages are your best brief for the design and content. My [checklist of what to prepare before hiring a web developer](/blog/what-to-prepare-before-hiring-a-web-developer) helps you write it.
+
+## What does taking over a project cost, and what are the red flags?
+
+There is no package price for a takeover, because the work depends on the state of the code and the access. Every project with me is quoted after a free call, and the final price depends on features; ongoing maintenance is quoted separately. The terms are the same as a new build: 50% upfront, 50% on delivery, 2 free revision rounds and 30 days of free bug fixes after launch. My breakdown of the [cost to hire a Next.js developer](/blog/cost-to-hire-a-nextjs-developer) explains what fixed prices include.
+
+Red flags when a developer quotes a takeover:
+
+- **A full rewrite proposed before they've opened the code.** Sometimes right, but only after a look.
+- **A large fixed estimate from screenshots alone.** They can't know the work yet.
+- **Asking you to paste passwords into chat** instead of inviting them to each account.
+- **No written findings** after the first task, only "it's all bad".
+- **Upgrading everything and adding features in one step,** so nobody can tell what broke.
+- **Dismissing the old developer's work** without naming a specific problem and what it costs you.
+
+For the warning signs in any hire, see my list of [red flags when hiring a React developer](/blog/red-flags-when-hiring-a-react-developer). If your project is a Next.js site or store and you want a second pair of eyes on it, my [Next.js website development service](/services/nextjs-websites) is where to start.
